@@ -70,9 +70,11 @@ function renderAuthState() {
   byId("g801-authenticated").hidden = !loggedIn;
   if (loggedIn) {
     byId("g801-login-display").textContent = G801.user.login_id;
-    byId("g801-open").textContent = `账号 · ${G801.user.login_id}`;
+    const en = Boolean(window.__G6C_I18N__?.isEn());
+    byId("g801-open").textContent = en ? `Account · ${G801.user.login_id}` : `账号 · ${G801.user.login_id}`;
   } else {
-    byId("g801-open").textContent = "登录 / 历史";
+    const en = Boolean(window.__G6C_I18N__?.isEn());
+    byId("g801-open").textContent = en ? "Sign In / History" : "登录 / 历史";
     byId("g801-history").replaceChildren();
     byId("g801-load-more").hidden = true;
     G801.nextCursor = null;

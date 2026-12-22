@@ -1549,6 +1549,7 @@ class H(BaseHTTPRequestHandler):
                 "application/json; charset=utf-8",
             )
             return
+        lang = "zh"
         try:
             req = json.loads(self.rfile.read(n).decode("utf-8"))
             birth = req.get("birth") or {}
@@ -1591,7 +1592,14 @@ class H(BaseHTTPRequestHandler):
             self._send(
                 400,
                 json.dumps(
-                    {"ok": False, "error": "请填写完整的出生日期、出生时间（HH:MM）和出生地点。"},
+                    {
+                        "ok": False,
+                        "error": (
+                            "Please enter birth date, birth time (HH:MM), and birthplace."
+                            if lang == "en"
+                            else "请填写完整的出生日期、出生时间（HH:MM）和出生地点。"
+                        ),
+                    },
                     ensure_ascii=False,
                 ).encode("utf-8"),
                 "application/json; charset=utf-8",
@@ -1622,9 +1630,11 @@ class H(BaseHTTPRequestHandler):
                 "application/json; charset=utf-8",
             )
             return
+        lang = "zh"
         try:
             req = json.loads(self.rfile.read(n).decode("utf-8"))
             birth = req.get("birth") or {}
+            lang = str(req.get("lang") or "zh").strip().lower()
             date_text = str(birth.get("d", ""))
             if not re.match(r"^\d{4}-\d{2}-\d{2}$", date_text):
                 raise ValueError("date")
@@ -1664,7 +1674,14 @@ class H(BaseHTTPRequestHandler):
             self._send(
                 400,
                 json.dumps(
-                    {"ok": False, "error": "请填写完整的出生日期、出生时间（HH:MM）和出生地点。"},
+                    {
+                        "ok": False,
+                        "error": (
+                            "Please enter birth date, birth time (HH:MM), and birthplace."
+                            if lang == "en"
+                            else "请填写完整的出生日期、出生时间（HH:MM）和出生地点。"
+                        ),
+                    },
                     ensure_ascii=False,
                 ).encode("utf-8"),
                 "application/json; charset=utf-8",
@@ -1694,6 +1711,7 @@ class H(BaseHTTPRequestHandler):
                 "application/json; charset=utf-8",
             )
             return
+        lang = "zh"
         try:
             req = json.loads(self.rfile.read(n).decode("utf-8"))
             lang = str(req.get("lang") or "zh").strip().lower()
@@ -1738,7 +1756,14 @@ class H(BaseHTTPRequestHandler):
             self._send(
                 400,
                 json.dumps(
-                    {"ok": False, "error": "请完整填写双方的出生日期、出生时间（HH:MM）和出生地点。"},
+                    {
+                        "ok": False,
+                        "error": (
+                            "Please enter birth date, birth time (HH:MM), and birthplace for both people."
+                            if lang == "en"
+                            else "请完整填写双方的出生日期、出生时间（HH:MM）和出生地点。"
+                        ),
+                    },
                     ensure_ascii=False,
                 ).encode("utf-8"),
                 "application/json; charset=utf-8",

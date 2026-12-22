@@ -25,10 +25,14 @@ def _claim_texts(item: dict[str, Any], kinds: tuple[str, ...], limit: int) -> li
 
 
 def build_pair_sync(payload: dict[str, Any]) -> dict[str, Any]:
+    lang = "en" if str(payload.get("lang") or "zh").strip().lower().startswith("en") else "zh"
     a_payload = payload.get("a")
     b_payload = payload.get("b")
     if not isinstance(a_payload, dict) or not isinstance(b_payload, dict):
-        raise G805Error("请提供双方出生参数。", code="invalid_request")
+        raise G805Error(
+            "Please provide birth details for both people." if lang == "en" else "请提供双方出生参数。",
+            code="invalid_request",
+        )
     source_a, birth_a, method_a = normalize_person(
         a_payload.get("birth"),
         method_raw=a_payload.get("method"),
@@ -48,8 +52,8 @@ def build_pair_sync(payload: dict[str, Any]) -> dict[str, Any]:
     relation = skill.main(
         {"mode": "partner", "self": birth_a, "partner": birth_b}
     )
-    report_a = report13.build_13dim_report(profile_a, birth_a, lang="zh")
-    report_b = report13.build_13dim_report(profile_b, birth_b, lang="zh")
+    report_a = report13.build_13dim_report(profile_a, birth_a, lang=lang)
+    report_b = report13.build_13dim_report(profile_b, birth_b, lang=lang)
     pillars_a = dict((report_a.get("bazi") or {}).get("pillars") or {})
     pillars_b = dict((report_b.get("bazi") or {}).get("pillars") or {})
     if not source_a.get("t"):
@@ -68,7 +72,7 @@ def build_pair_sync(payload: dict[str, Any]) -> dict[str, Any]:
         birth_a,
         birth_b,
         relation,
-        lang="zh",
+        lang=lang,
     )
     love = (pair_report.get("dimensions") or {}).get("love") or {}
     shared = _claim_texts(love, ("interaction", "joint_review"), 3)
@@ -90,16 +94,37 @@ def build_pair_sync(payload: dict[str, Any]) -> dict[str, Any]:
         claims_per_dimension=2,
         evidence_per_dimension=2,
     )
-    if not shared:
-        shared = ["双方共同互动需要回到完整双盘报告核对，当前没有额外共同线索。"]
-    if not complementary:
-        complementary = ["双方各自机制暂未形成可展示的互补项。"]
-    if not friction:
-        friction = ["当前没有额外的摩擦项，仍需结合真实沟通核对。"]
-    if not actions:
-        actions = ["先约定一个可撤回、可复查的小行动，再观察两周。"]
+    if lang == "en":
+        if not shared:
+            shared = ["Review the full two-chart report to verify shared interaction cues."]
+        if not complementary:
+            complementary = ["No additional complementary cues returned beyond the full report."]
+        if not friction:
+            friction = ["No extra friction points listed; verify against real communication."]
+        if not actions:
+            actions = ["Agree on one small, reversible action and review it together after two weeks."]
+        boundaries = [
+            "Sync highlights structural similarity, complement, and friction — never a relationship verdict.",
+            "No compatibility score is generated, and no person is blamed as incompatible.",
+            "Never replace safety, medical, financial, or legal advice with chart readings.",
+        ]
+    else:
+        if not shared:
+            shared = ["双方共同互动需要回到完整双盘报告核对，当前没有额外共同线索。"]
+        if not complementary:
+            complementary = ["双方各自机制暂未形成可展示的互补项。"]
+        if not friction:
+            friction = ["当前没有额外的摩擦项，仍需结合真实沟通核对。"]
+        if not actions:
+            actions = ["先约定一个可撤回、可复查的小行动，再观察两周。"]
+        boundaries = [
+            "同频只表示命盘结构相似、互补或摩擦，不代表关系结果。",
+            "不提供婚配评分，也不判断谁克谁、谁必须修复。",
+            "关系安全、医疗、财务和法律问题不使用命盘替代专业意见。",
+        ]
     return {
         "ok": True,
+        "language": lang,
         "pillars": {
             "a": pillars_a,
             "b": pillars_b,
@@ -131,9 +156,5 @@ def build_pair_sync(payload: dict[str, Any]) -> dict[str, Any]:
             "a": {"birth": source_a, "method": method_a},
             "b": {"birth": source_b, "method": method_b},
         },
-        "boundaries": [
-            "同频只表示命盘结构相似、互补或摩擦，不代表关系结果。",
-            "不提供婚配评分，也不判断谁克谁、谁必须修复。",
-            "关系安全、医疗、财务和法律问题不使用命盘替代专业意见。",
-        ],
+        "boundaries": boundaries,
     }

@@ -329,9 +329,86 @@ def build_pair13_report(
         spec = PAIR_COPY[key]
         a_signal = _dimension_signal(profile_a, key)
         b_signal = _dimension_signal(profile_b, key)
+        a_mech = a_signal or f"Person A approaches {dimension['label'].lower()} through a {a_day} day chart."
+        b_mech = b_signal or f"Person B approaches {dimension['label'].lower()} through a {b_day} day chart."
         interaction = spec["interaction"].format(
             a="Person A", b="Person B", a_day=a_day, b_day=b_day
         )
+        joint_review = (
+            f"After two weeks, check together whether the shared action for {dimension['label']} "
+            f"made the recurring friction easier to spot without turning it into blame."
+        )
+        ev_a = profile_a["dimensions"][key].get("evidence") or {"items": []}
+        ev_b = profile_b["dimensions"][key].get("evidence") or {"items": []}
+        ev_a_ids = [
+            f"A:{item['evidence_id']}"
+            for item in (ev_a.get("items") or [])
+            if item.get("evidence_id")
+        ][:2]
+        ev_b_ids = [
+            f"B:{item['evidence_id']}"
+            for item in (ev_b.get("items") or [])
+            if item.get("evidence_id")
+        ][:2]
+        code = dimension["code"]
+        claims = [
+            {
+                "claim_id": f"EN-PAIR-{code}-A",
+                "kind": "a_mechanism",
+                "basis": "rule",
+                "basis_label": "Your Mechanism",
+                "text": a_mech,
+                "evidence_refs": ev_a_ids,
+            },
+            {
+                "claim_id": f"EN-PAIR-{code}-B",
+                "kind": "b_mechanism",
+                "basis": "rule",
+                "basis_label": "Partner's Mechanism",
+                "text": b_mech,
+                "evidence_refs": ev_b_ids,
+            },
+            {
+                "claim_id": f"EN-PAIR-{code}-INT",
+                "kind": "interaction",
+                "basis": "rule",
+                "basis_label": "Shared Interaction",
+                "text": interaction,
+                "evidence_refs": ev_a_ids[:1] + ev_b_ids[:1],
+            },
+            {
+                "claim_id": f"EN-PAIR-{code}-FRI",
+                "kind": "friction",
+                "basis": "rule",
+                "basis_label": "Friction Point",
+                "text": spec["friction"],
+                "evidence_refs": ev_a_ids[:1] + ev_b_ids[:1],
+            },
+            {
+                "claim_id": f"EN-PAIR-{code}-ACT",
+                "kind": "action",
+                "basis": "practice",
+                "basis_label": "Shared Action",
+                "text": spec["action"],
+                "evidence_refs": [],
+            },
+            {
+                "claim_id": f"EN-PAIR-{code}-REV",
+                "kind": "joint_review",
+                "basis": "practice",
+                "basis_label": "Joint Review",
+                "text": joint_review,
+                "evidence_refs": [],
+            },
+            {
+                "claim_id": f"EN-PAIR-{code}-BND",
+                "kind": "boundary",
+                "basis": "boundary",
+                "basis_label": "Reading Boundary",
+                "text": spec["boundary"],
+                "evidence_refs": [],
+            },
+        ]
         text = "\n\n".join(
             [
                 interaction,
@@ -340,23 +417,31 @@ def build_pair13_report(
                 "Boundary: " + spec["boundary"],
             ]
         )
+        word_count = len(re.findall(r"[A-Za-z][A-Za-z'’\-]*", text))
         dimensions[key] = {
             "key": key,
-            "code": dimension["code"],
+            "code": code,
             "label": dimension["label"],
+            "a_mechanism": a_mech,
+            "b_mechanism": b_mech,
             "a_signal": a_signal,
             "b_signal": b_signal,
             "interaction": interaction,
             "friction": spec["friction"],
             "action": spec["action"],
+            "joint_review": joint_review,
             "boundary": spec["boundary"],
+            "claims": claims,
+            "claim_ids": [c["claim_id"] for c in claims],
+            "evidence": {"a": ev_a, "b": ev_b},
             "legacy_signal": _legacy_signal(relation, key),
             "source_pages": {
                 "a": profile_a["dimensions"][key].get("page_id", ""),
                 "b": profile_b["dimensions"][key].get("page_id", ""),
             },
             "text": text,
-            "word_count": len(re.findall(r"[A-Za-z][A-Za-z'’\-]*", text)),
+            "character_count": word_count,
+            "word_count": word_count,
         }
     if len(dimensions) != 13 or any(not item["text"] for item in dimensions.values()):
         raise AssertionError("pair report must contain 13 complete dimensions")
@@ -398,6 +483,12 @@ def build_pair13_report(
         "metadata": {
             "dimension_count": len(dimensions),
             "word_count": sum(item["word_count"] for item in dimensions.values()),
+            "claim_items": sum(len(item.get("claims") or []) for item in dimensions.values()),
+            "evidence_items": sum(
+                len(((item.get("evidence") or {}).get("a") or {}).get("items") or [])
+                + len(((item.get("evidence") or {}).get("b") or {}).get("items") or [])
+                for item in dimensions.values()
+            ),
             "text_unit": "words",
             "language": "en",
             "legacy_six_dim_coverage": {

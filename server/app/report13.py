@@ -13,6 +13,88 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+import report_evidence
+
+
+CLASSIC_WORK_EN: dict[str, str] = {
+    "《三命通会》": "Sanming Tonghui (《三命通会》)",
+    "《滴天髓》": "Ditian Sui (《滴天髓》)",
+    "《滴天髓阐微》": "Ditian Sui Chanwei (《滴天髓阐微》)",
+    "《子平真诠》": "Ziping Zhenquan (《子平真诠》)",
+    "《子平真诠评注》": "Ziping Zhenquan Commentary (《子平真诠评注》)",
+    "《穷通宝鉴》": "Qiongtong Baojian (《穷通宝鉴》)",
+    "《渊海子平》": "Yuanhai Ziping (《渊海子平》)",
+    "《神峰通考》": "Shenfeng Tongkao (《神峰通考》)",
+    "《栏江网》": "Lanjiang Wang (《栏江网》)",
+    "《命理约言》": "Mingli Yueyan (《命理约言》)",
+    "《星平会海》": "Xingping Huihai (《星平会海》)",
+}
+
+UPSTREAM_DIM_EN: dict[str, str] = {
+    "自我认知": "Self-Awareness",
+    "稳定程度": "Stability",
+    "恢复能力": "Recovery & Resilience",
+    "情绪模式": "Emotional Rhythm",
+    "需求表达": "Needs Expression",
+    "社交能量": "Social Energy",
+}
+
+MAPPING_NOTE_EN: dict[str, str] = {
+    "overview": "Classical chart signals for baseline orientation, stability under pressure, and recovery pace.",
+    "personality": "Classical signals for self-regulation, emotional bounce-back, and day-to-day behavioural habits.",
+    "love": "Classical signals for emotional triggers, expressing needs, and repair patterns in close bonds.",
+    "career": "Classical signals for role positioning, boundary expression, and steadiness under work demands.",
+    "wealth": "Classical signals for long-term resource discipline, risk tolerance, and allocation habits.",
+    "health": "Classical signals for workload, recovery, and seasonal rhythm only — never medical diagnosis.",
+    "family": "Classical signals for family obligations, asking for help, and long-term caregiving load.",
+    "children": "Classical signals for caregiving style, setting boundaries, and avoiding over-responsibility.",
+    "relocation": "Classical signals for adapting to movement, change, and building support in new settings.",
+    "friends": "Classical signals for social energy, reciprocity, and long-term boundaries with peers.",
+    "home": "Classical signals for shared living rhythms, recovery space, and domestic steadiness.",
+    "inner_life": "Classical signals for reflection, emotional settling, and restoring inner attention.",
+    "parents": "Classical signals for authority templates, clear boundaries, and handling expectations.",
+}
+
+
+def _work_en(source_work: str) -> str:
+    raw = str(source_work or "").strip()
+    if raw in CLASSIC_WORK_EN:
+        return CLASSIC_WORK_EN[raw]
+    for zh, en in CLASSIC_WORK_EN.items():
+        if zh.strip("《》") in raw:
+            return en
+    return f"Classical Text ({raw})" if raw else "Classical Source"
+
+
+def _en_evidence_box(self_report: dict[str, Any], dimension: dict[str, Any]) -> dict[str, Any]:
+    key = dimension["key"]
+    raw_box = report_evidence.select_evidence_with_g804(self_report, key)
+    items: list[dict[str, Any]] = []
+    for item in raw_box.get("items") or []:
+        work_en = _work_en(item.get("source_work") or item.get("source") or "")
+        upstream_en = UPSTREAM_DIM_EN.get(
+            str(item.get("upstream_dimension") or ""),
+            dimension["label"],
+        )
+        items.append(
+            {
+                **item,
+                "source_work_en": work_en,
+                "upstream_dimension_en": upstream_en,
+                "plain_en": (
+                    f"Matched classical rule in {work_en} ({item.get('rule_id', '')}) "
+                    f"mapped via {upstream_en} to {dimension['label']}. "
+                    f"{MAPPING_NOTE_EN.get(key, '')}"
+                ).strip(),
+                "mapping_note_en": MAPPING_NOTE_EN.get(key, ""),
+            }
+        )
+    return {
+        **raw_box,
+        "items": items,
+        "mapping_basis_en": MAPPING_NOTE_EN.get(key, ""),
+    }
+
 
 REPORT_VERSION = "report13-v0.1"
 APP = Path(__file__).resolve().parent
@@ -355,6 +437,41 @@ def build_dimension(
             "or urgent symptoms require a qualified medical professional."
         )
     text = "\n\n".join(piece for piece in pieces if piece)
+    evidence_box = _en_evidence_box(self_report, dimension)
+    evidence_ids = [
+        str(ev.get("evidence_id") or "")
+        for ev in evidence_box.get("items") or []
+        if ev.get("evidence_id")
+    ]
+    raw_paragraphs = [part.strip() for part in text.split("\n\n") if part.strip()]
+    claims: list[dict[str, Any]] = []
+    for idx, para in enumerate(raw_paragraphs, 1):
+        if idx == 1:
+            kind, basis, basis_label = "chart_fact", "fact", "Chart Facts"
+            refs: list[str] = []
+        elif para.startswith(("Boundary:", "Health boundary:")):
+            kind, basis, basis_label = "boundary", "boundary", "Reading Boundary"
+            refs = []
+        elif para.startswith("Source:"):
+            kind, basis, basis_label = "source", "rule", "Source Note"
+            refs = evidence_ids[:2]
+        elif idx == 2:
+            kind, basis, basis_label = "portrait", "rule", "Core Pattern"
+            refs = evidence_ids[:2]
+        else:
+            kind, basis, basis_label = "decision", "rule", "Practical Reading"
+            refs = evidence_ids[:2]
+        claims.append(
+            {
+                "claim_id": f"EN-{dimension['code']}-{idx:02d}",
+                "kind": kind,
+                "basis": basis,
+                "basis_label": basis_label,
+                "text": para,
+                "evidence_refs": refs,
+            }
+        )
+    word_count = len(re.findall(r"[A-Za-z][A-Za-z'’\-]*", text))
     return {
         "key": dimension["key"],
         "code": dimension["code"],
@@ -363,7 +480,11 @@ def build_dimension(
         "source_slug": page["meta"].get("slug", ""),
         "selected_sections": selected_headings,
         "text": text,
-        "word_count": len(re.findall(r"[A-Za-z][A-Za-z'’\-]*", text)),
+        "claims": claims,
+        "claim_ids": [c["claim_id"] for c in claims],
+        "evidence": evidence_box,
+        "character_count": word_count,
+        "word_count": word_count,
     }
 
 
@@ -392,6 +513,11 @@ def build_13dim_report(
     if len(dimensions) != 13 or any(not item["text"] for item in dimensions.values()):
         raise AssertionError("one or more of the 13 dimensions is empty")
     total_words = sum(item["word_count"] for item in dimensions.values())
+    total_claims = sum(len(item.get("claims") or []) for item in dimensions.values())
+    total_evidence = sum(
+        len((item.get("evidence") or {}).get("items") or [])
+        for item in dimensions.values()
+    )
     report = {
         "version": REPORT_VERSION,
         "language": "en",
@@ -405,6 +531,9 @@ def build_13dim_report(
         "metadata": {
             "dimension_count": len(dimensions),
             "word_count": total_words,
+            "character_count": total_words,
+            "claim_items": total_claims,
+            "evidence_items": total_evidence,
             "text_unit": "words",
             "language": "en",
             "source_pages": [item["page_id"] for item in dimensions.values()],

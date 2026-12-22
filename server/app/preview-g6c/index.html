@@ -26,9 +26,11 @@
   document.addEventListener("DOMContentLoaded", () => {
     const button = document.querySelector("#theme");
     function label() {
-      const next = root.dataset.theme === "paper" ? "深墨" : "宣纸";
+      const en = window.__G6C_I18N__?.isEn();
+      const paper = root.dataset.theme === "paper";
+      const next = en ? (paper ? "Ink" : "Paper") : (paper ? "深墨" : "宣纸");
       button.querySelector("span").textContent = next;
-      button.setAttribute("aria-label", "切换至" + next + "主题");
+      button.setAttribute("aria-label", en ? ("Switch to " + next + " theme") : ("切换至" + next + "主题"));
     }
     label();
     button.onclick = () => {
@@ -67,7 +69,7 @@
         </div>
       </div>
     </nav>
-    <div class="nav__actions"><button id="theme" type="button" aria-label="切换深墨与宣纸主题">◐ <span>宣纸</span></button><button class="btn btn--secondary" id="g801-open" type="button">登录 / 历史</button><a class="btn btn--primary" href="/preview/g6c/form" data-route="form">开始免费排盘</a></div>
+    <div class="nav__actions"><button id="lang-toggle" type="button" aria-label="Switch to English">EN</button><button id="theme" type="button" aria-label="切换深墨与宣纸主题">◐ <span>宣纸</span></button><button class="btn btn--secondary" id="g801-open" type="button">登录 / 历史</button><a class="btn btn--primary" href="/preview/g6c/form" data-route="form">开始免费排盘</a></div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="打开菜单"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
@@ -390,6 +392,7 @@
 <footer class="g6c-footer"><div class="wrap"><span>子平命盘 · 13 维综合分析（传统文化研究与自我反思参考）</span><span>非医疗、法律、财务、婚恋决定或安全建议；未登录输入仅留当次会话。</span><a class="g6c-footer__link" href="/preview/g6c/privacy">隐私与免责声明</a></div></footer>
 <script type="module" src="/preview/g6a/assets/system.js"></script>
 <script src="/preview/g6c/locations.js"></script>
+<script src="/preview/g6c/i18n.js"></script>
 <script type="module" src="/preview/g6c/g6c.js"></script>
 <script type="module" src="/preview/g6c/g8_01.js"></script>
 <script type="module" src="/preview/g6c/g8_05.js"></script>
@@ -410,7 +413,7 @@
       if (!source || source.querySelector("button")) continue;
       const open = document.createElement("button");
       open.type = "button";
-      open.textContent = "放大阅读";
+      open.textContent = window.__G6C_I18N__?.isEn() ? "Zoom" : "放大阅读";
       open.setAttribute("aria-haspopup", "dialog");
       source.append(open);
     }
@@ -504,14 +507,20 @@
   }
   document.addEventListener("click", event => {
     if (event.target.closest("#theme")) {
-      notify(document.documentElement.dataset.theme === "paper" ? "已切换至宣纸昼间" : "已切换至深墨星历");
+      const en = window.__G6C_I18N__?.isEn();
+      const paper = document.documentElement.dataset.theme === "paper";
+      const sp = document.querySelector("#theme span");
+      if (sp) sp.textContent = en ? (paper ? "Ink" : "Paper") : (paper ? "深墨" : "宣纸");
+      notify(en ? (paper ? "Switched to Paper theme" : "Switched to Ink theme") : (paper ? "已切换至宣纸昼间" : "已切换至深墨星历"));
     }
   });
 
   const homeLabel = document.querySelector("#home-preview-label");
   new MutationObserver(() => {
+    const homeView = document.querySelector('[data-view="home"]');
+    if (!document.documentElement.dataset.ready || homeView?.hidden) return;
     const number = document.querySelector("[data-preview-dim].is-on span");
-    if (number) notify("已定位至 " + number.textContent + " · " + homeLabel.textContent);
+    if (number) notify((window.__G6C_I18N__?.isEn() ? "Viewing " : "已定位至 ") + number.textContent + " · " + homeLabel.textContent);
   }).observe(homeLabel, {childList:true});
 
   // Observe rendered outcomes, including failed exports. Never echo a private link.
@@ -532,7 +541,7 @@
       const label = button.querySelector("span").textContent;
       requestAnimationFrame(() => {
         if (nav.querySelector('[aria-pressed="true"]')?.dataset.dim === button.dataset.dim) {
-          notify("已定位至 " + label);
+          notify((window.__G6C_I18N__?.isEn() ? "Viewing " : "已定位至 ") + label);
         }
       });
     }, true);

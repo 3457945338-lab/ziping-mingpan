@@ -5,6 +5,8 @@ const KEYS = {
   pair: "g6c_pair",
   pairBirth: "g6c_pair_birth",
   mode: "g6c_mode",
+  singleSample: "g6c_single_sample",
+  pairSample: "g6c_pair_sample",
   aiKey: "g8_03_api_key",
   aiProvider: "g8_03_provider",
   aiModel: "g8_03_model",
@@ -16,6 +18,20 @@ const AI_PROVIDER_MODELS = {
   anthropic: ["claude-sonnet-4-5", "claude-haiku-4-5"],
   google: ["gemini-2.5-pro", "gemini-2.5-flash"],
   deepseek: ["deepseek-chat", "deepseek-reasoner"],
+};
+
+const SAMPLE_A = {
+  d: "1992-09-12",
+  t: "10:00",
+  c: "beijing",
+  gender: "female",
+};
+
+const SAMPLE_B = {
+  d: "1990-05-20",
+  t: "10:00",
+  c: "shanghai",
+  gender: "male",
 };
 
 const DIMENSION_LABELS = {
@@ -115,6 +131,10 @@ const state = {
 
 const qs = (selector, root = document) => root.querySelector(selector);
 const qsa = (selector, root = document) => [...root.querySelectorAll(selector)];
+const I18N = () => window.__G6C_I18N__;
+const currentLang = () => (I18N()?.isEn() ? "en" : "zh");
+const isEn = () => currentLang() === "en";
+const tr = (zh, en) => (isEn() ? en : zh);
 const esc = (value) =>
   String(value ?? "")
     .replaceAll("&", "&amp;")
@@ -257,7 +277,9 @@ function setAiBusy(busy) {
 let homePreviewTimer = 0;
 
 function setHomePreview(dimensionKey) {
-  const item = HOME_DIMENSION_PREVIEW[dimensionKey];
+  const item = isEn()
+    ? (I18N()?.HOME_PREVIEW_EN?.[dimensionKey] || HOME_DIMENSION_PREVIEW[dimensionKey])
+    : HOME_DIMENSION_PREVIEW[dimensionKey];
   if (!item) return;
   const preview = qs(".home-preview");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -268,9 +290,9 @@ function setHomePreview(dimensionKey) {
   const update = () => {
     qs("#home-preview-label").textContent = item.label;
     qs("#home-preview-summary").textContent = item.summary;
-    qs("#home-preview-fact").textContent = "命盘依据 · 四柱与旺衰";
-    qs("#home-preview-rule").textContent = "解读依据 · 古籍规则";
-    qs("#home-preview-evidence").textContent = "原文溯源 · 可回查";
+    qs("#home-preview-fact").textContent = tr("命盘依据 · 四柱与旺衰", "Chart Basis · Pillars & Balance");
+    qs("#home-preview-rule").textContent = tr("解读依据 · 古籍规则", "Rule Basis · Classical Texts");
+    qs("#home-preview-evidence").textContent = tr("原文溯源 · 可回查", "Original Text · Traceable");
     qsa("[data-preview-dim]").forEach((button) => {
       const active = button.dataset.previewDim === dimensionKey;
       button.classList.toggle("is-on", active);
@@ -286,9 +308,9 @@ function setHomePreview(dimensionKey) {
 
 function aiChannelLabel(payload = null) {
   if (payload?.channel === "byok") {
-    return `用户自带模型 · ${payload.provider || state.ai.providerId}`;
+    return `${tr("用户自带模型", "BYOK")} · ${payload.provider || state.ai.providerId}`;
   }
-  return "本地证据引擎";
+  return tr("本地证据引擎", "Local Evidence Engine");
 }
 
 function syncProviderModels() {
@@ -353,19 +375,22 @@ async function applyAiChannel(channel) {
   }
   aiStatus(
     channel === "byok"
-      ? "填写供应商 Key 后发送；回答前会先做隐私脱敏。"
-      : "已切换到本地证据引擎。",
+      ? tr("填写供应商 Key 后发送；回答前会先做隐私脱敏。", "Enter your provider API key before sending; sensitive fields are scrubbed automatically.")
+      : tr("已切换到本地证据引擎。", "Switched to Local Evidence Engine."),
   );
 }
 
 function aiUsageText(payload) {
   const usage = payload?.usage;
-  if (!usage) return "等待建立会话";
+  if (!usage) return tr("等待建立会话", "Ready to start session");
   const daily =
     usage.daily_remaining === null || usage.daily_remaining === undefined
-      ? "自带模型额度由供应商账户决定"
-      : `今日剩余 ${usage.daily_remaining} 轮`;
-  return `${aiChannelLabel(payload)} · 第 ${usage.turn}/${usage.turn_limit} 轮 · ${daily}`;
+      ? tr("自带模型额度由供应商账户决定", "BYOK usage billed by your provider")
+      : tr(`今日剩余 ${usage.daily_remaining} 轮`, `${usage.daily_remaining} turns left today`);
+  return tr(
+    `${aiChannelLabel(payload)} · 第 ${usage.turn}/${usage.turn_limit} 轮 · ${daily}`,
+    `${aiChannelLabel(payload)} · Turn ${usage.turn}/${usage.turn_limit} · ${daily}`,
+  );
 }
 
 function aiCitations(payload) {
@@ -384,7 +409,7 @@ function aiCitations(payload) {
   if (!citations.length) return "";
   return `
     <div class="g7ai-citations">
-      <span>逐句回查</span>
+      <span>${tr("逐句回查", "Citations")}</span>
       <div>
         ${citations
           .map(
@@ -396,8 +421,8 @@ function aiCitations(payload) {
                 data-citation-id="${esc(item.id)}"
                 data-citation-dimension="${esc(item.dimension)}"
                 data-citation-side="${esc(item.side || "single")}"
-                aria-label="查看${item.kind === "evidence" ? "证据" : "正文"}：${esc(item.label)}">
-                ${item.kind === "evidence" ? "证据" : "正文"} · ${esc(item.label)}
+                aria-label="${tr("查看", "View ")}${item.kind === "evidence" ? tr("证据", "Evidence") : tr("正文", "Reading")}: ${esc(item.label)}">
+                ${item.kind === "evidence" ? tr("证据", "Source") : tr("正文", "Reading")} · ${esc(item.label)}
               </button>`,
           )
           .join("")}
@@ -412,15 +437,15 @@ function renderAiMessages() {
         .map(
           (message) => `
             <article class="g7ai-message g7ai-message--${message.role}">
-              <span>${message.role === "user" ? "你" : "报告助手"}</span>
+              <span>${message.role === "user" ? tr("你", "You") : tr("报告助手", "Report Assistant")}</span>
               <p>${esc(message.role === "assistant" ? displayText(message.text) : message.text).replaceAll("\n", "<br>")}</p>
-              ${message.payload?.degraded ? `<p class="g8ai-message-note">外部模型暂时不可用，这条回答已切回本地证据引擎。</p>` : ""}
-              ${message.payload?.privacy_blocked ? `<p class="g8ai-message-note">隐私保护校验未通过，本次没有向外部模型发送数据。</p>` : ""}
+              ${message.payload?.degraded ? `<p class="g8ai-message-note">${tr("外部模型暂时不可用，这条回答已切回本地证据引擎。", "External model unavailable; fell back to Local Evidence Engine.")}</p>` : ""}
+              ${message.payload?.privacy_blocked ? `<p class="g8ai-message-note">${tr("隐私保护校验未通过，本次没有向外部模型发送数据。", "Privacy check blocked outbound sending.")}</p>` : ""}
               ${message.role === "assistant" ? aiCitations(message.payload || {}) : ""}
             </article>`,
         )
         .join("")
-    : `<article class="g7ai-message g7ai-message--assistant"><span>报告助手</span><p>可以问当前 13 维报告里的事实、规则依据或现实落点。会话只保存在服务器内存中。</p></article>`;
+    : `<article class="g7ai-message g7ai-message--assistant"><span>${tr("报告助手", "Report Assistant")}</span><p>${tr("可以问当前 13 维报告里的事实、规则依据或现实落点。会话只保存在服务器内存中。", 'Ask about facts, classical evidence, or practical steps in this 13-dimension report. Example: "What should I focus on in my career?"')}</p></article>`;
   root.scrollTop = root.scrollHeight;
   const body = root.closest(".g8ai-body");
   if (body) {
@@ -706,6 +731,9 @@ function renderNav(root, report, selected, onSelect) {
 }
 
 function genderLabel(value) {
+  if (isEn()) {
+    return { female: "Female", male: "Male", f: "Female", m: "Male", 女: "Female", 男: "Male" }[value] || "N/A";
+  }
   return { female: "女", male: "男", f: "女", m: "男", 女: "女", 男: "男" }[value] || "未提供";
 }
 
@@ -716,12 +744,20 @@ function formatBirthHour(value) {
   const totalMinutes = Math.round(numeric * 60) % 1440;
   const hour = Math.floor(totalMinutes / 60);
   const minute = totalMinutes % 60;
+  if (isEn()) return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
   return minute ? `${hour}时${String(minute).padStart(2, "0")}分` : `${hour}时`;
 }
 
 function birthLine(birth) {
-  if (!birth) return "真实排盘";
-  return `${birth.y}年${birth.m}月${birth.d}日${birth.h !== null && birth.h !== undefined ? formatBirthHour(birth.h) : " · 时辰未提供"} · ${birth.地点 || "地点未提供"} · ${genderLabel(birth.gender)}`;
+  if (!birth) return tr("真实排盘", "Four Pillars Chart");
+  const place = I18N()?.placeLabel(birth.地点 || birth.c || "") || birth.地点 || tr("地点未提供", "N/A");
+  if (isEn()) {
+    const mm = String(birth.m).padStart(2, "0");
+    const dd = String(birth.d).padStart(2, "0");
+    const tm = birth.h !== null && birth.h !== undefined ? formatBirthHour(birth.h) : "Time N/A";
+    return `${birth.y}-${mm}-${dd} ${tm} · ${place} · ${genderLabel(birth.gender)}`;
+  }
+  return `${birth.y}年${birth.m}月${birth.d}日${birth.h !== null && birth.h !== undefined ? formatBirthHour(birth.h) : " · 时辰未提供"} · ${place} · ${genderLabel(birth.gender)}`;
 }
 
 const METHOD_FIELDS = {
@@ -779,7 +815,7 @@ const LOCATION_CATALOG = window.__G6C_LOCATIONS__ || null;
 const LOCATION_GROUPS = (() => {
   if (!LOCATION_CATALOG) return [];
   const groups = [
-    { group: "常用快捷", items: LOCATION_CATALOG.quick || [] },
+    { group: "常用快捷", groupEn: "Popular", items: LOCATION_CATALOG.quick || [] },
     ...(LOCATION_CATALOG.china || []),
     ...(LOCATION_CATALOG.world || []),
   ];
@@ -794,15 +830,19 @@ const LOCATION_GROUPS = (() => {
   return groups;
 })();
 
-const LOCATION_DEFAULT_HINT =
-  "含全国地级市/港澳台与全球国家（美/加/澳/俄/巴/墨/印尼按时区分区）";
+const LOCATION_DEFAULT_HINT = () =>
+  tr(
+    "含全国地级市/港澳台与全球国家（美/加/澳/俄/巴/墨/印尼按时区分区）",
+    "Includes 195 countries (multi-timezone nations grouped by zone) & all 389 China prefecture cities",
+  );
 
 function populateTimezoneSelect(prefix) {
   const select = qs(`#${prefix}-timezone`);
   if (!select || !LOCATION_CATALOG?.timezones?.length) return;
   const current = select.value || "Asia/Shanghai";
+  const en = isEn();
   select.innerHTML = LOCATION_CATALOG.timezones
-    .map(([value, label]) => `<option value="${esc(value)}">${esc(label)}</option>`)
+    .map(([value, zhLabel, enLabel]) => `<option value="${esc(value)}">${esc(en ? (enLabel || zhLabel) : zhLabel)}</option>`)
     .join("");
   select.value = current;
 }
@@ -811,7 +851,9 @@ function renderCityOptions(prefix, query = "", preferValue = null) {
   const select = qs(`#${prefix}-city`);
   const hint = qs(`#${prefix}-city-hint`);
   if (!select || !LOCATION_GROUPS.length) return 0;
-  const current = preferValue ?? select.value ?? "";
+  const fallback = "";
+  const current = preferValue ?? select.value ?? fallback;
+  const en = isEn();
   const tokens = String(query || "")
     .trim()
     .toLowerCase()
@@ -823,42 +865,42 @@ function renderCityOptions(prefix, query = "", preferValue = null) {
   const matched = [];
   const seenWhenSearching = new Set();
 
-  if (!tokens.length) {
-    html.push('<option value="">请选择出生地</option>');
-  }
-
   LOCATION_GROUPS.forEach((section) => {
     const picked = [];
-    section.items.forEach(([value, label, tz, keywords]) => {
+    const grpLabel = en ? (section.groupEn || section.group) : section.group;
+    section.items.forEach(([value, zhLabel, tz, keywords, enLabel]) => {
+      const shownLabel = en ? (enLabel || zhLabel) : zhLabel;
       if (!tokens.length) {
-        picked.push([value, label]);
+        picked.push([value, shownLabel]);
         return;
       }
-      const haystack = `${section.group} ${label} ${value} ${keywords || ""}`.toLowerCase();
+      const haystack = `${section.group} ${section.groupEn || ""} ${zhLabel} ${enLabel || ""} ${value} ${keywords || ""}`.toLowerCase();
       const compactHay = haystack.replace(/[（）()·\s]+/g, "");
       const ok =
         tokens.every((token) => haystack.includes(token)) ||
         (compactQuery && compactHay.includes(compactQuery));
       if (!ok) return;
-      const dedupKey = `${label}|${tz}`;
+      const dedupKey = `${zhLabel}|${tz}`;
       if (seenWhenSearching.has(dedupKey)) return;
       seenWhenSearching.add(dedupKey);
-      const labelNorm = label.toLowerCase().replace(/[（）()·\s]+/g, "");
+      const labelNorm = shownLabel.toLowerCase().replace(/[（）()·\s]+/g, "");
+      const zhNorm = zhLabel.toLowerCase().replace(/[（）()·\s]+/g, "");
+      const enNorm = String(enLabel || "").toLowerCase().replace(/[（）()·\s]+/g, "");
       const queryNorm = compactQuery.replace(/[（）()·\s]+/g, "");
       const score =
-        labelNorm === queryNorm || value.toLowerCase() === queryNorm
+        labelNorm === queryNorm || zhNorm === queryNorm || enNorm === queryNorm || value.toLowerCase() === queryNorm
           ? 4
-          : labelNorm.startsWith(queryNorm)
+          : labelNorm.startsWith(queryNorm) || zhNorm.startsWith(queryNorm) || enNorm.startsWith(queryNorm)
             ? 3
-            : labelNorm.includes(queryNorm)
+            : labelNorm.includes(queryNorm) || zhNorm.includes(queryNorm) || enNorm.includes(queryNorm)
               ? 2
               : 1;
-      picked.push([value, label]);
-      matched.push({ value, label, score });
+      picked.push([value, shownLabel]);
+      matched.push({ value, label: shownLabel, score });
     });
     if (picked.length) {
       html.push(
-        `<optgroup label="${esc(section.group)}">${picked
+        `<optgroup label="${esc(grpLabel)}">${picked
           .map(([value, label]) => `<option value="${esc(value)}">${esc(label)}</option>`)
           .join("")}</optgroup>`,
       );
@@ -867,25 +909,34 @@ function renderCityOptions(prefix, query = "", preferValue = null) {
 
   if (!html.length) {
     if (hint) {
-      hint.textContent = "未找到匹配地名，请改搜省名、地级市或国家名（清空可恢复全部）";
+      hint.textContent = tr(
+        "未找到匹配地名，请改搜省名、地级市或国家名（清空可恢复全部）",
+        "No matching place found — try a country or prefecture city name (clear to show all)",
+      );
     }
     return 0;
   }
 
-  select.innerHTML = html.join("");
+  const placeholderOpt = !tokens.length
+    ? `<option value="">${esc(tr("请选择出生地", "Select Birthplace"))}</option>`
+    : "";
+  select.innerHTML = placeholderOpt + html.join("");
   if (tokens.length) {
     matched.sort((a, b) => b.score - a.score);
     const chosen = matched[0];
     select.value = chosen.value;
     if (hint) {
-      hint.textContent = `已匹配 ${matched.length} 项，当前已选：${chosen.label}`;
+      hint.textContent = tr(
+        `已匹配 ${matched.length} 项，当前已选：${chosen.label}`,
+        `Matched ${matched.length} · Selected: ${chosen.label}`,
+      );
     }
     return matched.length;
   }
 
   const values = new Set([...select.options].map((opt) => opt.value));
-  select.value = values.has(current) ? current : "";
-  if (hint) hint.textContent = LOCATION_DEFAULT_HINT;
+  select.value = values.has(current) ? current : fallback;
+  if (hint) hint.textContent = LOCATION_DEFAULT_HINT();
   return select.options.length;
 }
 
@@ -916,13 +967,27 @@ function setMethodPreset(preset) {
     qs(selector).value = METHOD_DEFAULTS[key];
   });
   qs("#method-summary").textContent = custom
-    ? "自定义口径 · 将重排四柱与运程"
-    : "当前默认 · 精确节气与时区";
+    ? tr("自定义口径 · 将重排四柱与运程", "Custom · Recalculates pillars & luck")
+    : tr("当前默认 · 精确节气与时区", "Default · Exact Solar Terms & Timezone");
+  if (!custom) {
+    ["a", "b"].forEach((prefix) => {
+      const search = qs(`#${prefix}-city-search`);
+      if (search) search.value = "";
+      renderCityOptions(prefix, "", prefix === "b" ? "shanghai" : "beijing");
+    });
+    qs("#a-city").value = "beijing";
+    qs("#a-timezone").value = "Asia/Shanghai";
+    qs("#b-city").value = "shanghai";
+    qs("#b-timezone").value = "Asia/Shanghai";
+  }
 }
 
 function selectCustomMethod() {
   state.methodPreset = "custom";
-  qs("#method-summary").textContent = "自定义口径 · 将重排四柱与运程";
+  qs("#method-summary").textContent = tr(
+    "自定义口径 · 将重排四柱与运程",
+    "Custom · Recalculates pillars & luck",
+  );
 }
 
 function syncCityToTimezone(prefix) {
@@ -939,7 +1004,7 @@ function syncCityToTimezone(prefix) {
   const search = qs(`#${prefix}-city-search`);
   if (hint && (!search || !search.value.trim())) {
     const label = select.selectedOptions?.[0]?.textContent || city;
-    hint.textContent = city ? `当前已选：${label}（已自动联动时区）` : LOCATION_DEFAULT_HINT;
+    hint.textContent = `当前已选：${label}（已自动联动时区）`;
   }
   selectCustomMethod();
 }
@@ -947,7 +1012,7 @@ function syncCityToTimezone(prefix) {
 function syncTimezoneToCity(prefix) {
   const timezone = qs(`#${prefix}-timezone`).value;
   const citySelect = qs(`#${prefix}-city`);
-  if (citySelect.value && CITY_TIMEZONE[citySelect.value] === timezone) {
+  if (CITY_TIMEZONE[citySelect.value] === timezone) {
     selectCustomMethod();
     return;
   }
@@ -1022,38 +1087,38 @@ function pillarCompare(changes, label) {
 function methodBadge(report, mode = "single") {
   if (mode === "pair") {
     const methods = report?.methods || {};
-    const a = methods.a?.label || "当前默认";
-    const b = methods.b?.label || "当前默认";
+    const a = methods.a?.label || tr("当前默认", "Default");
+    const b = methods.b?.label || tr("当前默认", "Default");
     const changes = report?.method_changes || {};
-    return `<details class="method-badge pair-method"><summary>排盘口径</summary><span>你：${esc(a)}</span><span>对方：${esc(b)}</span>${pillarCompare(changes.a, "你")}${pillarCompare(changes.b, "对方")}</details>`;
+    return `<details class="method-badge pair-method"><summary>${tr("排盘口径", "Calculation Settings")}</summary><span>${tr("你", "You")}: ${esc(a)}</span><span>${tr("对方", "Partner")}: ${esc(b)}</span>${pillarCompare(changes.a, tr("你", "You"))}${pillarCompare(changes.b, tr("对方", "Partner"))}</details>`;
   }
   const method = report?.method_used;
-  return `<div class="method-badge"><b>排盘口径</b><span>${esc(method?.label || "当前默认 · 精确节气与时区")}</span>${method ? pillarCompare(report?.method_changes, "本盘") : ""}</div>`;
+  return `<div class="method-badge"><b>${tr("排盘口径", "Calculation Settings")}</b><span>${esc(isEn() ? (method?.preset === "custom" ? "Custom Calculation" : "Default · Exact Solar Terms & Timezone") : (method?.label || "当前默认 · 精确节气与时区"))}</span>${method ? pillarCompare(report?.method_changes, tr("本盘", "Chart")) : ""}</div>`;
 }
 
 function exportPanel(mode) {
   return `
     <details class="export-panel" data-export-panel="${mode}">
-      <summary><span>导出与分享</span><small>HTML · 打印 PDF · 命盘 PNG · 24 小时脱敏链接</small></summary>
+      <summary><span>${tr("导出与分享", "Export & Share")}</span><small>${tr("HTML · 打印 PDF · 命盘 PNG · 24 小时脱敏链接", "HTML · Print PDF · Chart PNG · 24h Scrubbed Link")}</small></summary>
       <div class="export-panel__body">
-        <p>下载文件可离线打开；PNG 在本机生成；分享只保存脱敏副本，24 小时后自动失效。</p>
+        <p>${tr("下载文件可离线打开；PNG 在本机生成；分享只保存脱敏副本，24 小时后自动失效。", "Downloads open offline; PNG renders locally; shared links store a scrubbed copy that expires after 24 hours.")}</p>
         <div class="export-panel__actions">
-          <button class="btn btn--secondary" type="button" data-export-action="html">下载离线报告</button>
-          <button class="btn btn--secondary" type="button" data-export-action="print">打印 / 保存 PDF</button>
-          <button class="btn btn--secondary" type="button" data-export-action="png">下载命盘 PNG</button>
-          <label class="export-panel__mode">分享范围
+          <button class="btn btn--secondary" type="button" data-export-action="html">${tr("下载离线报告", "Download HTML")}</button>
+          <button class="btn btn--secondary" type="button" data-export-action="print">${tr("打印 / 保存 PDF", "Print / Save PDF")}</button>
+          <button class="btn btn--secondary" type="button" data-export-action="png">${tr("下载命盘 PNG", "Download Chart PNG")}</button>
+          <label class="export-panel__mode">${tr("分享范围", "Share Scope")}
             <select data-share-mode>
-              <option value="full">完整脱敏版</option>
-              <option value="summary">仅文字摘要</option>
+              <option value="full">${tr("完整脱敏版", "Full Scrubbed")}</option>
+              <option value="summary">${tr("仅文字摘要", "Summary Only")}</option>
             </select>
           </label>
-          <button class="btn btn--secondary" type="button" data-export-action="share">生成脱敏分享</button>
-          <button class="btn btn--secondary" type="button" data-export-action="revoke" hidden>撤销当前分享</button>
+          <button class="btn btn--secondary" type="button" data-export-action="share">${tr("生成脱敏分享", "Create Share Link")}</button>
+          <button class="btn btn--secondary" type="button" data-export-action="revoke" hidden>${tr("撤销当前分享", "Revoke Link")}</button>
         </div>
         <div class="export-panel__result" data-share-result hidden>
-          <span>分享链接</span>
+          <span>${tr("分享链接", "Share Link")}</span>
           <a href="#" target="_blank" rel="noopener noreferrer" data-share-url></a>
-          <button type="button" data-export-action="copy">复制链接</button>
+          <button type="button" data-export-action="copy">${tr("复制链接", "Copy Link")}</button>
         </div>
         <p class="export-panel__status" role="status" aria-live="polite"></p>
       </div>
@@ -1074,6 +1139,7 @@ function pairClaimSide(claim) {
 }
 
 function evidenceCards(items, defaultSide = "single", dimension = "") {
+  const en = isEn();
   return items.length
     ? items
         .map((item) => {
@@ -1082,50 +1148,58 @@ function evidenceCards(items, defaultSide = "single", dimension = "") {
             item.owner ||
             item._side ||
             (/^([AB]):/.exec(evidenceId)?.[1] || defaultSide);
-          const interpretation = String(
-            item.claim || item.reading || item.logic || "",
-          ).trim();
+          const interpretation = en
+            ? String(item.plain_en || item.mapping_note_en || "Matched classical Bazi rule for this chart dimension.").trim()
+            : String(item.claim || item.reading || item.logic || "").trim();
           const readableInterpretation =
             interpretation ||
-            "这条古籍线索提示一种可能的结构，是否成立还要结合整盘与其他证据。";
-          const readableInterpretationText = displayText(readableInterpretation);
-          const sourceWork = String(item.source_work || item.source || "").trim();
+            tr(
+              "这条古籍线索提示一种可能的结构，是否成立还要结合整盘与其他证据。",
+              "This classical cue highlights a conditional structural pattern to verify against the full chart.",
+            );
+          const readableInterpretationText = en ? readableInterpretation : displayText(readableInterpretation);
+          const sourceWork = en
+            ? String(item.source_work_en || item.source_work || item.source || "").trim()
+            : String(item.source_work || item.source || "").trim();
           const sourceSection = String(item.source_section || "").trim();
-          const sourceLabel = sourceSection && sourceSection !== "原表未细分篇章"
+          const sourceLabel = !en && sourceSection && sourceSection !== "原表未细分篇章"
             ? `${sourceWork}·${sourceSection}`
             : sourceWork;
           return `
             <article class="evidence-card" data-evidence-id="${esc(evidenceId)}" data-dimension="${esc(dimension)}" data-side="${esc(side)}" data-source-locator="${esc(item.source_locator || item.source || "")}">
-              <span class="evidence-card__eyebrow">这段在说什么</span>
+              <span class="evidence-card__eyebrow">${tr("这段在说什么", "What This Cites")}</span>
               <p class="evidence-card__claim">${esc(readableInterpretationText)}</p>
-              <span class="evidence-card__quote-label">古籍原文</span>
+              <span class="evidence-card__quote-label">${tr("古籍原文", "Classical Chinese Original")}</span>
               <q>${esc(item.quote)}</q>
-              <span class="evidence-card__source">出处：${esc(sourceLabel)}</span>
+              <span class="evidence-card__source">${tr("出处：", "Source: ")}${esc(sourceLabel)}</span>
             </article>`;
         })
         .join("")
-    : `<p class="muted">当前维度没有可展开的规则证据。</p>`;
+    : `<p class="muted">${tr("当前维度没有可展开的规则证据。", "No expandable classical citations in this dimension.")}</p>`;
 }
 
 function miniChart() {
   if (!state.chart?.chart) return "";
+  const en = isEn();
+  const tg = (v) => (en ? (I18N()?.tenGodEn(v) || v) : v);
   return `
-    <div class="mini-chart" aria-label="四柱摘要">
+    <div class="mini-chart" aria-label="${tr("四柱摘要", "Four Pillars Summary")}">
       ${state.chart.chart.pillars
         .map((item) => {
           const hasPillar = Boolean(item.stem && item.branch);
           const role = !hasPillar
-            ? item.position === "时" ? "时辰未知" : "未提供"
-            : item.position === "日" ? "日主" : item.gender || "十神未返回";
+            ? item.position === "时" ? tr("时辰未知", "Hour N/A") : tr("未提供", "N/A")
+            : item.position === "日" ? tr("日主", "Day Master") : tg(item.gender || tr("十神未返回", "N/A"));
+          const posLabel = en ? `${I18N()?.pillarPosEn(item.position) || item.position}` : `${item.position}柱`;
           return `
             <div class="mini-pillar">
-              <span>${esc(item.position)}柱</span>
+              <span>${esc(posLabel)}</span>
               <em>${esc(role)}</em>
               <div class="mini-pillar__chars">
-                <b class="${item.position==="日"?"self-stem":""}">${esc(hasPillar ? item.stem : "未")}</b>
-                <b>${esc(hasPillar ? item.branch : "提供")}</b>
+                <b class="${item.position==="日"?"self-stem":""}">${esc(hasPillar ? item.stem : tr("未", "—"))}</b>
+                <b>${esc(hasPillar ? item.branch : tr("提供", "—"))}</b>
               </div>
-              <small>${hasPillar ? `藏干<br>${(item.hidden||[]).map(h=>esc(h.stem+" "+h.ten_god)).join("<br>")}` : "输入完整出生信息后显示"}</small>
+              <small>${hasPillar ? `${tr("藏干", "Hidden")}<br>${(item.hidden||[]).map(h=>esc(h.stem+" "+tg(h.ten_god))).join("<br>")}` : tr("输入完整出生信息后显示", "Enter complete birth info")}</small>
             </div>`;
         })
         .join("")}
@@ -1463,7 +1537,11 @@ function renderLuck(report) {
     root.textContent = "未返回起运年龄 · " + luck.join(" ");
     return;
   }
-  const god = s => gods[bazi.pillars.日[0]]?.[s] || "";
+  const en = isEn();
+  const god = s => {
+    const g = gods[bazi.pillars.日[0]]?.[s] || "";
+    return en ? (I18N()?.tenGodEn(g) || g) : g;
+  };
   const now = Date.now()/1000;
   const civil = new Date(now*1000).getUTCFullYear();
   const current = now < jieSeconds[civil-1900]?.[0] ? civil-1 : civil;
@@ -1476,36 +1554,44 @@ function renderLuck(report) {
   const card = (kind,id,label,name,isNow,isSelected) =>
     `<button type="button" data-${kind}="${id}" aria-pressed="${isSelected}">
       ${label}<b>${esc(name)}</b>${esc(god(name[0]))}
-      <small>${[isNow?"当前":"",isSelected?"选中":""].filter(Boolean).join("·")}</small></button>`;
-  root.innerHTML = `<h3>大运 <small>${age} 岁起运 · ${exact?"按交节时差":"固定起运"}</small></h3>
-    <div class="cycles"></div><h3>流年 <small></small></h3><div class="years"></div>
-    <h3>流月 <small></small></h3><div class="months"></div>
-    <details><summary>展开细盘 · 大运、流年与四柱</summary><div class="six"></div></details>
-    <p>按整年归组，起运年龄向上取整列首年，不代表实际交运日。立春换年，交节换月，日期为北京时间。切换仅更新盘面。</p>`;
+      <small>${[isNow?tr("当前","Now"):"",isSelected?tr("选中","Active"):""].filter(Boolean).join("·")}</small></button>`;
+  root.innerHTML = `<h3>${tr("大运","Luck Cycles")} <small>${en ? `Starts age ${age} · ${exact ? "Exact Solar Terms" : "Standard"}` : `${age} 岁起运 · ${exact?"按交节时差":"固定起运"}`}</small></h3>
+    <div class="cycles"></div><h3>${tr("流年","Annual Cycles")} <small></small></h3><div class="years"></div>
+    <h3>${tr("流月","Monthly Cycles")} <small></small></h3><div class="months"></div>
+    <details><summary>${tr("展开细盘 · 大运、流年与四柱","Expand Full Grid · Luck, Annual & Pillars")}</summary><div class="six"></div></details>
+    <p>${tr("按整年归组，起运年龄向上取整列首年，不代表实际交运日。立春换年，交节换月，日期为北京时间。切换仅更新盘面。","Grouped by solar year from Lichun (Start of Spring). Switching updates the cycle view only.")}</p>`;
   function draw() {
     const start = first+step*10;
     root.querySelector(".cycles").innerHTML = range(luck.length,i=>{
       const y = first+10*i;
-      return card("step",i,`${y}–${y+9}<br>${+(age+i*10).toFixed(4)}岁起`,luck[i],i===active,i===step);
+      return card("step",i,`${y}–${y+9}<br>${en ? `Age ${+(age+i*10).toFixed(2)}` : `${+(age+i*10).toFixed(4)}岁起`}`,luck[i],i===active,i===step);
     });
-    root.querySelector(".years").previousElementSibling.lastElementChild.textContent =
-      luck[step]+"运 · "+(active<0?"尚未起运":active>=luck.length?"当前超出八运":"选中 "+year);
+    root.querySelector(".years").previousElementSibling.lastElementChild.textContent = en
+      ? `${luck[step]} Cycle · ${active<0?"Pre-Cycle":active>=luck.length?"Beyond 8th Cycle":"Selected "+year}`
+      : luck[step]+"运 · "+(active<0?"尚未起运":active>=luck.length?"当前超出八运":"选中 "+year);
     root.querySelector(".years").innerHTML = range(10,i=>
       card("year",start+i,start+i,yearName(start+i),start+i===current,start+i===year));
     const terms = jieSeconds[year-1900];
     const months = root.querySelector(".months");
-    months.previousElementSibling.lastElementChild.textContent = year+" "+yearName(year)+" · 立春至次年立春";
+    months.previousElementSibling.lastElementChild.textContent = en
+      ? `${year} ${yearName(year)} · Lichun to Lichun`
+      : year+" "+yearName(year)+" · 立春至次年立春";
     months.innerHTML = range(12,i=>{
       const date = terms ? new Date((terms[i]+28800)*1000).toISOString().slice(5,10) : "—";
       const live = year===current && terms && now>=terms[i] && (i===11 || now<terms[i+1]);
       const name = monthName(year,i);
-      return card("month",i,`${jieNames[i]}<br>${date}`,name,live,false);
+      const termLabel = en ? (I18N()?.jieEn(jieNames[i]) || jieNames[i]) : jieNames[i];
+      return card("month",i,`${termLabel}<br>${date}`,name,live,false);
     });
-    const columns = [["大运",luck[step]],["流年",yearName(year)],...pillars.map(p=>[p.position+"柱",p.stem?p.stem+p.branch:""])];
-    root.querySelector(".six").innerHTML = columns.map(([title,name])=>
-      `<div>${esc(title)}<br>${title==="日柱"?"日主":esc(bazi.shishen?.[title[0]] || god(name[0]))}
-      <b class="${title==="日柱"?"self-stem":""}">${esc(name[0]||"—")}</b><b>${esc(name[1]||"—")}</b>
-      ${(hiddenStems[name[1]]||[]).map(s=>esc(s+god(s))).join("<br>")}</div>`).join("");
+    const columns = [
+      [tr("大运","Luck"),luck[step],"大运"],
+      [tr("流年","Year"),yearName(year),"流年"],
+      ...pillars.map(p=>[en ? (I18N()?.pillarPosEn(p.position) || p.position) : p.position+"柱", p.stem?p.stem+p.branch:"", p.position+"柱"]),
+    ];
+    root.querySelector(".six").innerHTML = columns.map(([title,name,rawTitle])=>
+      `<div>${esc(title)}<br>${rawTitle==="日柱"?tr("日主","Day Master"):esc(en ? (I18N()?.tenGodEn(bazi.shishen?.[rawTitle[0]] || gods[bazi.pillars.日[0]]?.[name[0]] || "") || "") : (bazi.shishen?.[rawTitle[0]] || god(name[0])))}
+      <b class="${rawTitle==="日柱"?"self-stem":""}">${esc(name[0]||"—")}</b><b>${esc(name[1]||"—")}</b>
+      ${(hiddenStems[name[1]]||[]).map(s=>esc(s+" "+god(s))).join("<br>")}</div>`).join("");
   }
   root.onclick = event => {
     const button = event.target.closest("[data-step],[data-year]");
@@ -1522,44 +1608,65 @@ function renderLuck(report) {
   draw();
 }
 
+function sampleBanner(mode) {
+  const isSample = mode === "pair"
+    ? Boolean(readJson(KEYS.pairSample))
+    : Boolean(readJson(KEYS.singleSample));
+  if (!isSample) return "";
+  return `
+    <div class="sample-banner" role="note" data-sample-banner="${mode}">
+      <div>
+        <strong>${tr("当前为演示样例（仅供功能预览，非本人命盘）", "Demo Sample Chart (Preview Only — Not Your Birth Chart)")}</strong>
+        <span>${tr("排盘须填写完整公历出生日期与出生时间，确保四柱齐全。", "Enter your solar birth date, birth time, and birthplace to generate all four pillars.")}</span>
+      </div>
+      <a class="btn btn--primary" href="/preview/g6c/form" data-route="form">${tr("填写我的真实生辰", "Enter My Birth Info")}</a>
+    </div>`;
+}
+
 function renderSingle(dimKey) {
   if (!state.single) return;
   const report = state.single;
+  const en = isEn();
   const dimensions = report.dimensions;
   const selected = dimKey && dimensions[dimKey] ? dimKey : Object.keys(dimensions)[0];
   const item = dimensions[selected];
-  qs("#single-person").innerHTML = `<b>${esc(birthLine(report.birth))}</b><span>${esc(report.day_master)}日主 · ${esc(report.metadata.word_count)} 字 · ${esc(report.metadata.evidence_items)} 条证据</span>`;
+  const claims = item.claims || [];
+  const evItems = item.evidence?.items || [];
+  const dmLabel = en ? `${I18N()?.stemEn(report.day_master) || report.day_master} Day Master` : `${report.day_master}日主`;
+  const unitLabel = en ? "words" : "字";
+  qs("#single-person").innerHTML = `<b>${esc(birthLine(report.birth))}</b><span>${esc(dmLabel)} · ${esc(report.metadata.word_count)} ${unitLabel} · ${esc(report.metadata.evidence_items ?? evItems.length)} ${tr("条证据", "citations")}</span>`;
   renderNav(qs("#single-nav"), report, selected, (key) =>
     navigate("single", `dim=${encodeURIComponent(key)}`, true),
   );
   qs("#single-main").innerHTML = `
-    ${selected==="overview"?`<div class="luck-birth">命格总览 · ${esc(birthLine(report.birth))}</div>${miniChart()}<section id="luck"></section>`:""}
+    ${sampleBanner("single")}
+    ${selected==="overview"?`<div class="luck-birth">${tr("命格总览","Life Overview")} · ${esc(birthLine(report.birth))}</div>${miniChart()}<section id="luck"></section>`:""}
     <div class="report-head">
       <div>
-        <span class="app-kicker">十三维综合报告</span>
+        <span class="app-kicker">${tr("十三维综合报告", "13-Dimension Report")}</span>
         <h1>${esc(item.label)}</h1>
-        <p>本维共 ${item.claims.length} 个正文段；每一段保留命盘事实、规则依据或编辑边界。</p>
+        <p>${tr(`本维共 ${claims.length} 个正文段；每一段保留命盘事实、规则依据或编辑边界。`, `${claims.length} structured sections in this dimension — each grounded in chart facts, classical rules, or clear boundaries.`)}</p>
         <div class="report-actions">
-          <a class="btn btn--primary" href="/preview/g6b/">打开完整命盘事实图</a>
-          <button class="btn btn--secondary" type="button" data-open-ai="single">连续追问</button>
-          <button class="btn btn--secondary" type="button" data-g801-save="single">${window.__G801_LOGGED_IN__ ? "保存当前报告" : "登录后保存到云端"}</button>
-          <a class="btn btn--secondary" href="${evidenceLink("single", selected, "")}" data-route="evidence">查看本维证据</a>
-          <a class="btn btn--secondary" href="/preview/g6c/form" data-route="form">返回修改</a>
+          <a class="btn btn--primary" href="/preview/g6b/">${tr("打开完整命盘事实图", "Open Chart Fact Map")}</a>
+          <button class="btn btn--secondary" type="button" data-open-ai="single">${tr("连续追问", "Follow-up Q&A")}</button>
+          <button class="btn btn--secondary" type="button" data-g801-save="single">${window.__G801_LOGGED_IN__ ? tr("保存当前报告", "Save Report") : tr("登录后保存到云端", "Sign In to Save")}</button>
+          <a class="btn btn--secondary" href="${evidenceLink("single", selected, "")}" data-route="evidence">${tr("查看本维证据", "View Citations")}</a>
+          <a class="btn btn--secondary" href="/preview/g6c/form" data-route="form">${tr("返回修改", "Edit Birth Info")}</a>
           ${exportPanel("single")}
         </div>
       </div>
-      <span class="status-chip">${item.character_count} 字</span>
+      <span class="status-chip">${item.character_count ?? item.word_count} ${unitLabel}</span>
     </div>
     ${methodBadge(report)}
     ${selected==="overview"?"":miniChart()}
     <div class="claim-stack">
-      ${item.claims
+      ${claims
         .map(
           (claim) => `
             <article class="claim-card" data-claim-id="${esc(claim.claim_id)}" data-dimension="${esc(selected)}" data-side="single">
-              <div class="claim-card__meta"><span>${esc(claim.basis_label || "正文解读")}</span><span>可回查依据</span></div>
+              <div class="claim-card__meta"><span>${esc(claim.basis_label || tr("正文解读", "Reading"))}</span><span>${tr("可回查依据", "Source-Backed")}</span></div>
               <p>${esc(displayText(claim.text))}</p>
-              <a class="evidence-link" href="${evidenceLink("single", selected, claim.claim_id)}" data-route="evidence">查看这一段证据</a>
+              <a class="evidence-link" href="${evidenceLink("single", selected, claim.claim_id)}" data-route="evidence">${tr("查看这一段证据", "Inspect Citations")}</a>
             </article>`,
         )
         .join("")}
@@ -1579,13 +1686,24 @@ function renderSingle(dimKey) {
     };
   });
   qs("#single-evidence").innerHTML = `
-    <span class="app-kicker">本维证据</span>
+    <span class="app-kicker">${tr("本维证据", "Dimension Citations")}</span>
     <h2>${esc(item.label)}</h2>
-    <p class="muted">本维 ${esc(item.evidence.items.length)} 条可回查依据（全盘共 ${esc(report.metadata.evidence_items)} 条），先看白话解读，再核古籍原文与出处。</p>
-    <div class="evidence-cards">${evidenceCards(item.evidence.items, "single", selected)}</div>`;
+    <p class="muted">${tr(`本维 ${evItems.length} 条可回查依据（全盘共 ${report.metadata.evidence_items} 条），先看白话解读，再核古籍原文与出处。`, `${evItems.length} verifiable citations here (${report.metadata.evidence_items ?? evItems.length} total) — classical Chinese source paired with English notes.`)}</p>
+    <div class="evidence-cards">${evidenceCards(evItems, "single", selected)}</div>`;
 }
 
 function pairOverviewText(item) {
+  if (isEn()) {
+    const sentences = displayText(item.interaction).match(/[^.!?]+[.!?]?/gu) || [];
+    const outlook = (sentences.at(-1) || "").trim();
+    const caution = displayText(item.friction);
+    return {
+      summary: [outlook, caution].filter(Boolean).join(" "),
+      shared: displayText(item.action),
+      complement: sentences.at(-2)?.trim() || outlook,
+      caution,
+    };
+  }
   const sentences = displayText(item.interaction).match(/[^。！？]+[。！？]?/gu) || [];
   const outlook = (sentences.at(-1) || "").trim()
     .replace(/^(?:你们需要的|关键)不是[^。！？]+?，而是/, "")
@@ -1603,15 +1721,18 @@ function pairOverviewText(item) {
 
 function pairPillars(person, label) {
   const pillars = person?.report?.bazi?.pillars || {};
+  const en = isEn();
+  const dm = person?.day_master ? (en ? (I18N()?.stemEn(person.day_master) || person.day_master) : `${person.day_master}日主`) : "";
   return `<div class="pair-structure__person">
-    <h3>${label}<small>${person?.day_master ? `${esc(person.day_master)}日主` : ""}</small></h3>
+    <h3>${label}<small>${esc(dm)}</small></h3>
     <div class="pair-structure__pillars">
       ${["年", "月", "日", "时"].map((position) => {
         const chars = [...String(pillars[position] || "")];
-        return `<div class="pair-structure__pillar"><small>${position}柱</small>${
+        const posLabel = en ? (I18N()?.pillarPosEn(position) || position) : `${position}柱`;
+        return `<div class="pair-structure__pillar"><small>${esc(posLabel)}</small>${
           chars.length === 2
             ? `<b>${esc(chars[0])}</b><b>${esc(chars[1])}</b>`
-            : `<span aria-label="未提供">—</span>`
+            : `<span aria-label="${tr("未提供", "N/A")}">—</span>`
         }</div>`;
       }).join("")}
     </div>
@@ -1624,29 +1745,31 @@ function pairStructure(report, overview) {
   const countsB = elementCounts(people.b?.report?.bazi);
   const hasA = Object.values(countsA).some(Boolean);
   const hasB = Object.values(countsB).some(Boolean);
+  const en = isEn();
   const elementBar = (count, hasData, element, who) => {
-    const label = who === "you" ? "你" : "对方";
+    const label = who === "you" ? tr("你", "You") : tr("对方", "Partner");
+    const elName = en ? (I18N()?.elementEn(element) || element) : element;
     return hasData
-      ? `<span class="pair-elements__${who}"><span><span class="pair-elements__label">${label}的${element}有</span>${count}</span><i aria-hidden="true" style="--count:${count}"></i></span>`
-      : `<span class="pair-elements__${who}" aria-label="${label}未提供五行数据">—</span>`;
+      ? `<span class="pair-elements__${who}"><span><span class="pair-elements__label">${en ? `${label} ${elName} ` : `${label}的${element}有`}</span>${count}</span><i aria-hidden="true" style="--count:${count}"></i></span>`
+      : `<span class="pair-elements__${who}" aria-label="${label} N/A">—</span>`;
   };
   return `
     <section class="pair-structure" aria-labelledby="pair-structure-title">
-      <h2 id="pair-structure-title">两张命盘对照</h2>
-      <div class="pair-structure__people">${pairPillars(people.a, "你")}${pairPillars(people.b, "对方")}</div>
+      <h2 id="pair-structure-title">${tr("两张命盘对照", "Side-by-Side Chart Comparison")}</h2>
+      <div class="pair-structure__people">${pairPillars(people.a, tr("你", "You"))}${pairPillars(people.b, tr("对方", "Partner"))}</div>
       <figure class="pair-elements">
-        <figcaption><b>五行分布</b><small>按四柱天干、地支所属的五行计数</small></figcaption>
+        <figcaption><b>${tr("五行分布", "Five Elements Balance")}</b><small>${tr("按四柱天干、地支所属的五行计数", "Counted across visible Heavenly Stems and Earthly Branches")}</small></figcaption>
         ${Object.entries(countsA).map(([element, count]) => `
           <div class="pair-elements__row">
             ${elementBar(count, hasA, element, "you")}
-            <b>${element}</b>
+            <b>${esc(en ? (I18N()?.elementEn(element) || element) : element)}</b>
             ${elementBar(countsB[element], hasB, element, "other")}
           </div>`).join("")}
       </figure>
       <dl class="pair-structure__notes">
-        <div><dt>同步点</dt><dd>${esc(overview.shared)}</dd></div>
-        <div><dt>互补点</dt><dd>${esc(overview.complement)}</dd></div>
-        <div><dt>摩擦留意点</dt><dd>${esc(overview.caution)}</dd></div>
+        <div><dt>${tr("同步点", "Alignment")}</dt><dd>${esc(overview.shared)}</dd></div>
+        <div><dt>${tr("互补点", "Complement")}</dt><dd>${esc(overview.complement)}</dd></div>
+        <div><dt>${tr("摩擦留意点", "Friction Watch")}</dt><dd>${esc(overview.caution)}</dd></div>
       </dl>
     </section>`;
 }
@@ -1654,45 +1777,51 @@ function pairStructure(report, overview) {
 function renderPair(dimKey) {
   if (!state.pair) return;
   const report = state.pair;
+  const en = isEn();
   const dimensions = report.dimensions;
   const selected = dimKey && dimensions[dimKey] ? dimKey : Object.keys(dimensions)[0];
   const item = dimensions[selected];
   const overview = pairOverviewText(item);
-  qs("#pair-person").innerHTML = `<b>${esc(report.people.a.day_master)}日主 × ${esc(report.people.b.day_master)}日主</b><span>${esc(report.metadata.word_count)} 字共同互动 · ${report.metadata.dimension_count} 维</span>`;
+  const dmA = en ? (I18N()?.stemEn(report.people.a.day_master) || report.people.a.day_master) : `${report.people.a.day_master}日主`;
+  const dmB = en ? (I18N()?.stemEn(report.people.b.day_master) || report.people.b.day_master) : `${report.people.b.day_master}日主`;
+  qs("#pair-person").innerHTML = `<b>${esc(dmA)} × ${esc(dmB)}</b><span>${esc(report.metadata.word_count)} ${tr("字共同互动", "words")} · ${report.metadata.dimension_count} ${tr("维", "dims")}</span>`;
   renderNav(qs("#pair-nav"), report, selected, (key) =>
     navigate("pair", `dim=${encodeURIComponent(key)}`, true),
   );
+  const evA = item.evidence?.a?.items || [];
+  const evB = item.evidence?.b?.items || [];
   qs("#pair-main").innerHTML = `
+    ${sampleBanner("pair")}
     <div class="report-head pair-head">
-      <div><span class="app-kicker">双盘关系报告</span><h1>${esc(item.label)}</h1></div>
+      <div><span class="app-kicker">${tr("双盘关系报告", "Two-Chart Relationship Report")}</span><h1>${esc(item.label)}</h1></div>
     </div>
     <p class="pair-summary">${esc(overview.summary)}</p>
     ${pairStructure(report, overview)}
     ${methodBadge(report, "pair")}
-    <div class="report-actions"><button class="btn btn--secondary" type="button" data-open-ai="pair">连续追问</button><button class="btn btn--secondary" type="button" data-g801-save="pair">${window.__G801_LOGGED_IN__ ? "保存当前报告" : "登录后保存到云端"}</button><a class="btn btn--secondary" href="${evidenceLink("pair", selected, "")}" data-route="evidence">查看双方证据</a><a class="btn btn--secondary" href="/preview/g6c/form" data-route="form">返回修改</a>${exportPanel("pair")}</div>
+    <div class="report-actions"><button class="btn btn--secondary" type="button" data-open-ai="pair">${tr("连续追问", "Follow-up Q&A")}</button><button class="btn btn--secondary" type="button" data-g801-save="pair">${window.__G801_LOGGED_IN__ ? tr("保存当前报告", "Save Report") : tr("登录后保存到云端", "Sign In to Save")}</button><a class="btn btn--secondary" href="${evidenceLink("pair", selected, "")}" data-route="evidence">${tr("查看双方证据", "View Citations")}</a><a class="btn btn--secondary" href="/preview/g6c/form" data-route="form">${tr("返回修改", "Edit Both Charts")}</a>${exportPanel("pair")}</div>
     <div class="pair-grid">
-      <article class="pair-card"><span class="pair-owner">你的机制</span><h3>${esc(report.people.a.day_master)}日主</h3><p>${esc(displayText(item.a_mechanism))}</p></article>
-      <article class="pair-card"><span class="pair-owner">对方的机制</span><h3>${esc(report.people.b.day_master)}日主</h3><p>${esc(displayText(item.b_mechanism))}</p></article>
-      <article class="pair-card pair-card--wide"><span class="pair-owner">共同互动</span><h3>两套机制怎么碰在一起</h3><p>${esc(displayText(item.interaction))}</p></article>
-      <article class="pair-card"><span class="pair-owner">摩擦</span><p>${esc(displayText(item.friction))}</p></article>
-      <article class="pair-card"><span class="pair-owner">共同行动</span><p>${esc(displayText(item.action))}</p></article>
-      <article class="pair-card pair-card--wide"><span class="pair-owner">共同复盘</span><p>${esc(displayText(item.joint_review))}</p></article>
-      <article class="pair-card pair-card--wide"><span class="pair-owner">边界</span><p>${esc(displayText(item.boundary))}</p></article>
+      <article class="pair-card"><span class="pair-owner">${tr("你的机制", "Your Mechanism")}</span><h3>${esc(dmA)}</h3><p>${esc(displayText(item.a_mechanism || item.a_signal))}</p></article>
+      <article class="pair-card"><span class="pair-owner">${tr("对方的机制", "Partner's Mechanism")}</span><h3>${esc(dmB)}</h3><p>${esc(displayText(item.b_mechanism || item.b_signal))}</p></article>
+      <article class="pair-card pair-card--wide"><span class="pair-owner">${tr("共同互动", "Shared Interaction")}</span><h3>${tr("两套机制怎么碰在一起", "How Both Charts Interact")}</h3><p>${esc(displayText(item.interaction))}</p></article>
+      <article class="pair-card"><span class="pair-owner">${tr("摩擦", "Friction")}</span><p>${esc(displayText(item.friction))}</p></article>
+      <article class="pair-card"><span class="pair-owner">${tr("共同行动", "Shared Action")}</span><p>${esc(displayText(item.action))}</p></article>
+      <article class="pair-card pair-card--wide"><span class="pair-owner">${tr("共同复盘", "Joint Review")}</span><p>${esc(displayText(item.joint_review || ""))}</p></article>
+      <article class="pair-card pair-card--wide"><span class="pair-owner">${tr("边界", "Boundary")}</span><p>${esc(displayText(item.boundary))}</p></article>
     </div>
     <div class="claim-stack">
       ${(item.claims || [])
         .map(
           (claim) => `
             <article class="claim-card" data-claim-id="${esc(claim.claim_id)}" data-dimension="${esc(selected)}" data-side="${esc(pairClaimSide(claim))}">
-              <div class="claim-card__meta"><span>${esc(claim.basis_label || "正文解读")}</span><span>可回查依据</span></div>
+              <div class="claim-card__meta"><span>${esc(claim.basis_label || tr("正文解读", "Reading"))}</span><span>${tr("可回查依据", "Source-Backed")}</span></div>
               <p>${esc(displayText(claim.text))}</p>
             </article>`,
         )
         .join("")}
     </div>
     <div class="evidence-cards">${evidenceCards([
-      ...item.evidence.a.items.slice(0, 2).map((entry) => ({ ...entry, _side: "A" })),
-      ...item.evidence.b.items.slice(0, 2).map((entry) => ({ ...entry, _side: "B" })),
+      ...evA.slice(0, 2).map((entry) => ({ ...entry, _side: "A" })),
+      ...evB.slice(0, 2).map((entry) => ({ ...entry, _side: "B" })),
     ], "A", selected)}</div>`;
 }
 
@@ -1712,27 +1841,27 @@ function renderEvidence() {
   }
   const backLink = qs("#evidence-back");
   if (!report) {
-    qs("#evidence-person").innerHTML = "<b>暂无命盘证据</b><span>当前会话还没有可回查的命盘报告</span>";
+    qs("#evidence-person").innerHTML = `<b>${tr("暂无命盘证据", "No Report Citations Yet")}</b><span>${tr("当前会话还没有可回查的命盘报告", "Generate a report first to inspect citations")}</span>`;
     qs("#evidence-nav").innerHTML = "";
     if (backLink) {
       backLink.dataset.route = "form";
       backLink.href = "/preview/g6c/form";
-      backLink.textContent = "去填写出生信息";
+      backLink.textContent = tr("去填写出生信息", "Enter Birth Info");
     }
     qs("#evidence-main").innerHTML = `
       <div class="report-head">
         <div>
-          <span class="app-kicker">原文与出处回查</span>
-          <h1>证据回查</h1>
-          <p>先生成单盘或双盘报告，再在这里逐条核对每段判断的古籍原文与出处。</p>
+          <span class="app-kicker">${tr("原文与出处回查", "Classical Source Verification")}</span>
+          <h1>${tr("证据回查", "Evidence & Citations")}</h1>
+          <p>${tr("先生成单盘或双盘报告，再在这里逐条核对每段判断的古籍原文与出处。", "Generate a single or two-chart report first, then verify every claim against classical sources here.")}</p>
         </div>
-        <span class="status-chip">等待生成</span>
+        <span class="status-chip">${tr("等待生成", "Pending")}</span>
       </div>
       <article class="evidence-empty" id="evidence-empty">
-        <h2>当前会话还没有可回查的命盘报告</h2>
-        <p>请先填写出生信息生成自己的报告，再在这里逐条核对古籍原文与出处。</p>
+        <h2>${tr("当前会话还没有可回查的命盘报告", "No Chart Report in This Session Yet")}</h2>
+        <p>${tr("请先填写出生信息生成自己的报告，再在这里逐条核对古籍原文与出处。", "Enter your birth details to generate your report first, then verify classical citations here.")}</p>
         <div class="report-actions">
-          <a class="btn btn--primary" href="/preview/g6c/form" data-route="form">去填写出生信息</a>
+          <a class="btn btn--primary" href="/preview/g6c/form" data-route="form">${tr("去填写出生信息", "Enter Birth Info")}</a>
         </div>
       </article>`;
     return;
@@ -1743,34 +1872,34 @@ function renderEvidence() {
   const item = dimensions[selected];
   const targetClaim = params.get("claim") || "";
   const back = mode === "pair" ? "pair" : "single";
-  qs("#evidence-person").innerHTML = `<b>${mode === "pair" ? "双盘证据" : "单盘证据"}</b><span>${esc(item.label)} · 原文与出处可回查</span>`;
+  qs("#evidence-person").innerHTML = `<b>${mode === "pair" ? tr("双盘证据", "Pair Citations") : tr("单盘证据", "Single Citations")}</b><span>${esc(item.label)} · ${tr("原文与出处可回查", "Source-Backed")}</span>`;
   if (backLink) {
     backLink.dataset.route = back;
     backLink.href = `/preview/g6c/${back}?dim=${encodeURIComponent(selected)}`;
-    backLink.textContent = "返回报告正文";
+    backLink.textContent = tr("返回报告正文", "Back to Report");
   }
   renderNav(qs("#evidence-nav"), report, selected, (key) =>
     navigate("evidence", `mode=${mode}&dim=${encodeURIComponent(key)}`, true),
   );
   const claims =
     mode === "pair"
-      ? item.claims
-      : item.claims.filter((claim) => !targetClaim || claim.claim_id === targetClaim);
+      ? (item.claims || [])
+      : (item.claims || []).filter((claim) => !targetClaim || claim.claim_id === targetClaim);
   const evidence =
     mode === "pair"
       ? [
-          ...item.evidence.a.items.map((entry) => ({ ...entry, _side: "A" })),
-          ...item.evidence.b.items.map((entry) => ({ ...entry, _side: "B" })),
+          ...(item.evidence?.a?.items || []).map((entry) => ({ ...entry, _side: "A" })),
+          ...(item.evidence?.b?.items || []).map((entry) => ({ ...entry, _side: "B" })),
         ]
-      : item.evidence.items;
+      : (item.evidence?.items || []);
   qs("#evidence-main").innerHTML = `
-    <div class="report-head"><div><span class="app-kicker">原文与出处回查</span><h1>${esc(item.label)}</h1><p>先看正文，再看每段判断的命盘依据、古籍原文和干净出处。</p><div class="report-actions"><a class="btn btn--secondary" href="/preview/g6c/${back}?dim=${encodeURIComponent(selected)}" data-route="${back}">返回报告正文</a></div></div><span class="status-chip">${evidence.length} 条依据</span></div>
+    <div class="report-head"><div><span class="app-kicker">${tr("原文与出处回查", "Classical Source Verification")}</span><h1>${esc(item.label)}</h1><p>${tr("先看正文，再看每段判断的命盘依据、古籍原文和干净出处。", "Review each reading alongside its classical Chinese quotation and source reference.")}</p><div class="report-actions"><a class="btn btn--secondary" href="/preview/g6c/${back}?dim=${encodeURIComponent(selected)}" data-route="${back}">${tr("返回报告正文", "Back to Report")}</a></div></div><span class="status-chip">${evidence.length} ${tr("条依据", "citations")}</span></div>
     <div class="claim-stack">
       ${claims
         .map(
           (claim) => `
             <article class="claim-card" data-claim-id="${esc(claim.claim_id)}" data-dimension="${esc(selected)}" data-side="${esc(mode === "pair" ? pairClaimSide(claim) : "single")}">
-              <div class="claim-card__meta"><span>${esc(claim.basis_label || "正文解读")}</span><span>可回查依据</span></div>
+              <div class="claim-card__meta"><span>${esc(claim.basis_label || tr("正文解读", "Reading"))}</span><span>${tr("可回查依据", "Source-Backed")}</span></div>
               <p>${esc(displayText(claim.text))}</p>
             </article>`,
         )
@@ -1789,15 +1918,128 @@ function hydrateCachedReports() {
   }
 }
 
+async function loadSampleEvidence(button) {
+  if (button.disabled) return;
+  button.disabled = true;
+  const status = qs("#evidence-empty-status");
+  if (status) status.textContent = "正在加载样例命盘并准备证据…";
+  try {
+    await loadSampleSingle();
+    history.replaceState({ view: "evidence" }, "", "/preview/g6c/evidence?mode=single");
+    renderEvidence();
+  } catch {
+    if (status) status.textContent = "样例命盘加载失败，请稍后再试或先去填写出生信息。";
+    button.disabled = false;
+  }
+}
+
+async function loadSampleSingle() {
+  setLoading(true, tr("正在读取真实样例命盘…", "Loading demo sample chart..."));
+  try {
+    const [report, chart] = await Promise.all([
+      postJson("/api/report13", { birth: SAMPLE_A, lang: currentLang() }),
+      postJson("/api/g6b/chart", { birth: SAMPLE_A }),
+    ]);
+    state.single = report;
+    state.chart = chart;
+    writeJson(KEYS.single, report);
+    writeJson(KEYS.chart, chart);
+    writeJson(KEYS.birth, SAMPLE_A);
+    writeJson(KEYS.singleSample, true);
+    writeJson(KEYS.mode, "single");
+    state.mode = "single";
+    await discardAiSession();
+  } finally {
+    setLoading(false);
+  }
+}
+
+async function loadSamplePair() {
+  setLoading(true, tr("正在读取真实样例双盘…", "Loading demo pair chart..."));
+  try {
+    state.pair = await postJson("/api/pair13", { a: SAMPLE_A, b: SAMPLE_B, lang: currentLang() });
+    writeJson(KEYS.pair, state.pair);
+    writeJson(KEYS.pairBirth, { a: SAMPLE_A, b: SAMPLE_B });
+    writeJson(KEYS.pairSample, true);
+    writeJson(KEYS.mode, "pair");
+    state.mode = "pair";
+    await discardAiSession();
+  } finally {
+    setLoading(false);
+  }
+}
+
+function reportMatchesLang(report) {
+  const rLang = String(report?.language || "zh").toLowerCase();
+  return isEn() ? rLang.startsWith("en") : rLang.startsWith("zh");
+}
+
+async function syncSingleReportLanguage() {
+  if (!state.single || reportMatchesLang(state.single)) return;
+  const saved = readJson(KEYS.birth) || reportBirthToForm(state.single.birth || {});
+  setLoading(true, tr("正在切换报告语言…", "Switching report language..."));
+  try {
+    const report = await postJson("/api/report13", {
+      birth: saved,
+      method: saved.method,
+      lang: currentLang(),
+    });
+    state.single = report;
+    writeJson(KEYS.single, report);
+    await discardAiSession();
+  } finally {
+    setLoading(false);
+  }
+}
+
+async function syncPairReportLanguage() {
+  if (!state.pair || reportMatchesLang(state.pair)) return;
+  const saved = readJson(KEYS.pairBirth);
+  const a = saved?.a || reportBirthToForm(state.pair.people?.a?.birth || {});
+  const b = saved?.b || reportBirthToForm(state.pair.people?.b?.birth || {});
+  setLoading(true, tr("正在切换双盘报告语言…", "Switching pair report language..."));
+  try {
+    state.pair = await postJson("/api/pair13", {
+      a,
+      b,
+      method: a.method,
+      lang: currentLang(),
+    });
+    writeJson(KEYS.pair, state.pair);
+    await discardAiSession();
+  } finally {
+    setLoading(false);
+  }
+}
+
+function renderEmptyReport(mode) {
+  const isPair = mode === "pair";
+  qs(`#${mode}-person`).innerHTML = `<b>${isPair ? tr("尚未生成双盘报告", "No Pair Report Yet") : tr("尚未生成单盘报告", "No Single Report Yet")}</b><span>${tr("请先填写完整出生信息", "Enter complete birth details first")}</span>`;
+  qs(`#${mode}-nav`).innerHTML = "";
+  qs(`#${mode}-main`).innerHTML = `
+    <article class="evidence-empty">
+      <h2>${isPair ? tr("当前会话还没有双盘报告", "No Two-Chart Report in This Session") : tr("当前会话还没有单盘报告", "No Single-Chart Report in This Session")}</h2>
+      <p>${tr("为了保持八字排盘严谨，系统不会自动捏造示例生辰。请填写公历出生日期、出生时间和出生地点后生成报告。", "To keep Bazi charting rigorous, this app never fabricates sample birth charts automatically. Enter solar birth date, time, and birthplace to generate your report.")}</p>
+      <div class="report-actions">
+        <a class="btn btn--primary" href="/preview/g6c/form" data-route="form">${tr("填写出生信息开始排盘", "Enter Birth Details")}</a>
+      </div>
+    </article>`;
+  if (!isPair && qs("#single-evidence")) {
+    qs("#single-evidence").innerHTML = "";
+  }
+}
+
 async function ensureSingle() {
   if (state.single) return true;
   state.single = readJson(KEYS.single);
   state.chart = readJson(KEYS.chart);
   if (!state.single) return false;
   if (!state.chart?.chart) {
+    const rawHour = Number(state.single.birth.h);
+    const fallbackMinutes = Number.isFinite(rawHour) ? Math.round(rawHour * 60) % 1440 : 600;
     const savedBirth = readJson(KEYS.birth) || {
       d: `${state.single.birth.y}-${String(state.single.birth.m).padStart(2, "0")}-${String(state.single.birth.d).padStart(2, "0")}`,
-      t: state.single.birth.h ? `${String(state.single.birth.h).padStart(2, "0")}:00` : "",
+      t: `${String(Math.floor(fallbackMinutes / 60)).padStart(2, "0")}:${String(fallbackMinutes % 60).padStart(2, "0")}`,
       c: "beijing",
       gender: state.single.birth.gender,
     };
@@ -2296,8 +2538,31 @@ function setMode(mode) {
   qs(".partner-fields").hidden = mode !== "pair";
   qs("#b-date").required = mode === "pair";
   qs("#b-time").required = mode === "pair";
-  qs("#b-city").required = mode === "pair";
-  qs("#birth-form h2").textContent = mode === "pair" ? "你的出生信息" : "你的出生信息";
+  qs("#birth-form h2").textContent = tr("你的出生信息", "Your Birth Information");
+}
+
+function fillSampleBirth() {
+  ["a", "b"].forEach((prefix) => {
+    const search = qs(`#${prefix}-city-search`);
+    if (search) search.value = "";
+    renderCityOptions(prefix, "", prefix === "b" ? SAMPLE_B.c : SAMPLE_A.c);
+  });
+  qs("#a-date").value = SAMPLE_A.d;
+  qs("#a-time").value = SAMPLE_A.t;
+  qs("#a-city").value = SAMPLE_A.c;
+  qs("#a-timezone").value = "Asia/Shanghai";
+  setGender("a", SAMPLE_A.gender);
+  if (state.mode === "pair") {
+    qs("#b-date").value = SAMPLE_B.d;
+    qs("#b-time").value = SAMPLE_B.t;
+    qs("#b-city").value = SAMPLE_B.c;
+    qs("#b-timezone").value = "Asia/Shanghai";
+    setGender("b", SAMPLE_B.gender);
+  }
+  const status = qs("#form-status");
+  if (status) {
+    status.textContent = "已填入演示样例（非本人真实生辰），可直接修改或点击生成免费报告。";
+  }
 }
 
 function setGender(which, value) {
@@ -2327,54 +2592,55 @@ async function submitForm(event) {
   const a = formPerson("a");
   const b = formPerson("b");
   if (!a.d) {
-    status.textContent = "请填写你的出生日期。";
+    status.textContent = tr("请填写你的出生日期（公历年月日）。", "Please enter your solar birth date.");
     qs("#a-date").focus();
     return;
   }
   if (!a.t) {
-    status.textContent = "请填写你的出生时间。";
+    status.textContent = tr("请填写你的出生时间（八字须年、月、日、时四柱齐全方可排盘）。", "Please enter your birth time (all four pillars are required).");
     qs("#a-time").focus();
     return;
   }
   if (!a.c) {
-    status.textContent = "请选择你的出生地点。";
+    status.textContent = tr("请选择你的出生地点。", "Please select your birthplace.");
     qs("#a-city").focus();
     return;
   }
   if (state.mode === "pair" && !b.d) {
-    status.textContent = "请填写对方的出生日期。";
+    status.textContent = tr("请填写对方的出生日期（公历年月日）。", "Please enter partner's solar birth date.");
     qs("#b-date").focus();
     return;
   }
   if (state.mode === "pair" && !b.t) {
-    status.textContent = "请填写对方的出生时间。";
+    status.textContent = tr("请填写对方的出生时间（八字须年、月、日、时四柱齐全方可排盘）。", "Please enter partner's birth time (all four pillars are required).");
     qs("#b-time").focus();
     return;
   }
   if (state.mode === "pair" && !b.c) {
-    status.textContent = "请选择对方的出生地点。";
+    status.textContent = tr("请选择对方的出生地点。", "Please select partner's birthplace.");
     qs("#b-city").focus();
     return;
   }
   status.textContent = "";
   try {
     if (state.mode === "pair") {
-      setLoading(true, "正在生成双盘报告和共同互动…");
+      setLoading(true, tr("正在生成双盘报告和共同互动…", "Generating two-chart report..."));
       state.pair = await postJson("/api/pair13", {
         a,
         b,
         method: a.method,
-        lang: "zh",
+        lang: currentLang(),
       });
       writeJson(KEYS.pair, state.pair);
       writeJson(KEYS.pairBirth, { a, b });
+      writeJson(KEYS.pairSample, false);
       writeJson(KEYS.mode, "pair");
       await discardAiSession();
       navigate("pair");
     } else {
-      setLoading(true, "正在生成单盘报告、证据和命盘图…");
+      setLoading(true, tr("正在生成单盘报告、证据和命盘图…", "Generating 13-dimension report & citations..."));
       const [report, chart] = await Promise.all([
-        postJson("/api/report13", { birth: a, method: a.method, lang: "zh" }),
+        postJson("/api/report13", { birth: a, method: a.method, lang: currentLang() }),
         postJson("/api/g6b/chart", { birth: a, method: a.method }),
       ]);
       state.single = report;
@@ -2382,12 +2648,13 @@ async function submitForm(event) {
       writeJson(KEYS.single, report);
       writeJson(KEYS.chart, chart);
       writeJson(KEYS.birth, a);
+      writeJson(KEYS.singleSample, false);
       writeJson(KEYS.mode, "single");
       await discardAiSession();
       navigate("single");
     }
   } catch (error) {
-    status.textContent = `生成失败：${error.message}`;
+    status.textContent = `${tr("生成失败：", "Generation failed: ")}${error.message}`;
   } finally {
     setLoading(false);
   }
@@ -2514,6 +2781,8 @@ async function restoreCloudReport(mode, report, birthPayload, methodPayload) {
     });
   }
   writeJson(KEYS.mode, mode);
+  if (mode === "pair") writeJson(KEYS.pairSample, false);
+  else writeJson(KEYS.singleSample, false);
   await discardAiSession();
   navigate(mode);
 }
@@ -2537,19 +2806,25 @@ async function render() {
   setView(view);
   const params = new URLSearchParams(location.search);
   if (view === "single") {
-    if (!(await ensureSingle())) {
-      navigate("form", "", true);
-      return;
+    const ok = await ensureSingle();
+    if (ok) {
+      await syncSingleReportLanguage();
+      renderSingle(params.get("dim"));
+    } else {
+      renderEmptyReport("single");
     }
-    renderSingle(params.get("dim"));
   } else if (view === "pair") {
-    if (!(await ensurePair())) {
-      navigate("form", "", true);
-      return;
+    const ok = await ensurePair();
+    if (ok) {
+      await syncPairReportLanguage();
+      renderPair(params.get("dim"));
+    } else {
+      renderEmptyReport("pair");
     }
-    renderPair(params.get("dim"));
   } else if (view === "evidence") {
     hydrateCachedReports();
+    await syncSingleReportLanguage();
+    await syncPairReportLanguage();
     renderEvidence();
   } else if (view === "tools" || view === "academy") {
     window.dispatchEvent(
@@ -2563,6 +2838,12 @@ async function render() {
 }
 
 document.addEventListener("click", (event) => {
+  const sampleEvidenceButton = event.target.closest("[data-evidence-sample]");
+  if (sampleEvidenceButton) {
+    event.preventDefault();
+    loadSampleEvidence(sampleEvidenceButton);
+    return;
+  }
   const citation = event.target.closest(".g8ai-citation");
   if (citation) {
     event.preventDefault();
@@ -2596,6 +2877,7 @@ document.addEventListener("click", (event) => {
 
 window.addEventListener("popstate", render);
 qs("#birth-form").addEventListener("submit", submitForm);
+qs("#fill-sample-birth")?.addEventListener("click", fillSampleBirth);
 qsa("[data-mode]").forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
 qsa("[data-gender]").forEach((button) => button.addEventListener("click", () => setGender("a", button.dataset.gender)));
 qsa("[data-partner-gender]").forEach((button) => button.addEventListener("click", () => setGender("b", button.dataset.partnerGender)));
@@ -2670,10 +2952,29 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+qs("#lang-toggle")?.addEventListener("click", () => {
+  I18N()?.toggleLang();
+});
+window.addEventListener("ziping:langchange", async () => {
+  ["a", "b"].forEach((prefix) => {
+    const savedTz = qs(`#${prefix}-timezone`)?.value;
+    const savedCity = qs(`#${prefix}-city`)?.value;
+    const searchVal = qs(`#${prefix}-city-search`)?.value || "";
+    populateTimezoneSelect(prefix);
+    if (savedTz && qs(`#${prefix}-timezone`)) qs(`#${prefix}-timezone`).value = savedTz;
+    renderCityOptions(prefix, searchVal, savedCity);
+  });
+  setMode(state.mode);
+  const activePreview = qs("[data-preview-dim].is-on")?.dataset.previewDim || "overview";
+  setHomePreview(activePreview);
+  renderAiMessages();
+  await render();
+});
+I18N()?.applyStaticI18n();
 initLocationSelectors();
 setMode(routeView() === "pair" ? "pair" : "single");
 render().catch((error) => {
   const status = qs("#form-status");
-  if (status) status.textContent = `页面读取失败：${error.message}`;
+  if (status) status.textContent = `${tr("页面读取失败：", "Failed to load page: ")}${error.message}`;
   document.documentElement.dataset.ready = "1";
 });

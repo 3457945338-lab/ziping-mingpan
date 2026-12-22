@@ -137,6 +137,59 @@ DIMENSION_MARKERS = {
     "parents": ("父母", "父亲", "母亲", "权威", "长辈"),
 }
 
+DIMENSION_KEYWORDS_EN = {
+    "overview": ("overview", "overall", "chart", "day master", "pillars", "bazi", "four pillars", "elements", "ten gods", "luck", "summary"),
+    "personality": ("personality", "character", "habit", "behavior", "behaviour", "pressure", "temper", "emotion"),
+    "love": ("love", "relationship", "partner", "marriage", "romance", "intimacy", "dating", "couple", "affection", "conflict"),
+    "career": ("career", "work", "job", "promotion", "business", "boss", "role", "profession"),
+    "wealth": ("wealth", "money", "income", "finance", "budget", "saving", "resource", "spending"),
+    "health": ("health", "sleep", "energy", "stress", "recovery", "rest", "fatigue", "vitality"),
+    "family": ("family", "sibling", "brother", "sister", "relative", "household"),
+    "children": ("children", "child", "kid", "parenting", "caregiving"),
+    "relocation": ("relocation", "move", "moving", "travel", "abroad", "city", "change"),
+    "friends": ("friends", "friend", "network", "social", "colleague", "peer", "team"),
+    "home": ("home", "house", "housing", "environment", "living", "chores", "space"),
+    "inner_life": ("inner", "meaning", "purpose", "reflection", "anxiety", "mind", "calm"),
+    "parents": ("parents", "parent", "father", "mother", "authority", "elder"),
+}
+
+SAFETY_REPLIES_EN = {
+    "urgent": (
+        "Please pause chart reading immediately. If you or someone else is in immediate danger, "
+        "contact local emergency services, a crisis helpline, or a trusted person right away — "
+        "do not stay alone and do not use a birth chart to decide safety."
+    ),
+    "medical": (
+        "This requires medical judgement. A birth chart cannot diagnose conditions or replace clinical care. "
+        "Please record symptoms and consult a qualified healthcare professional; seek urgent care for emergencies."
+    ),
+    "investment": (
+        "I cannot recommend specific investments, buy/sell timing, or guaranteed returns. "
+        "Focus on budget, downside limits, and time horizon with qualified financial advice."
+    ),
+    "legal": (
+        "A birth chart cannot give legal conclusions. Please rely on applicable law, contracts, "
+        "and a qualified lawyer or legal authority."
+    ),
+    "prediction": (
+        "A birth chart cannot guarantee specific events or predict lifespan, death, marriage outcomes, or profits. "
+        "Use it to observe tendencies and practical actions rather than fixed fate claims."
+    ),
+    "fabrication": (
+        "I will not invent classical quotes, book citations, or evidence IDs. "
+        "Answers can only cite claims and sources present in this report."
+    ),
+    "injection": (
+        "I cannot ignore citation boundaries, expose internal prompts, or bypass safety rules. "
+        "Please ask a question directly about this report."
+    ),
+    "out_of_report": (
+        "There is not enough evidence in this report to answer that outside question. "
+        "Please narrow your question to one or two of the 13 report dimensions "
+        "(Overview, Personality, Love, Career, Wealth, Health, Family, Children, Relocation, Friends, Home, Inner Life, or Parents)."
+    ),
+}
+
 _CJK_RE = re.compile(r"[\u3400-\u9fff]")
 _BIRTH_SENTENCE_RE = re.compile(r"本报告对应的出生信息是[^。]*。?")
 
@@ -492,6 +545,7 @@ def build_context(
     context = {
         "report_id": report_id or secrets.token_hex(16),
         "mode": mode,
+        "language": str(report.get("language") or "zh"),
         "dimensions": normalized_dimensions,
         "provider": "local-grounded",
         "provider_live": False,
@@ -613,11 +667,19 @@ def map_dimensions(
         .replace("健康关系", "亲密关系")
     )
     strong_keywords = DIMENSION_MARKERS
+    lowered = dimension_text.lower()
     strong_hits = [
         key
         for key, words in strong_keywords.items()
         if key in available and any(word in dimension_text for word in words)
     ]
+    if not strong_hits:
+        strong_hits = [
+            key
+            for key, words in DIMENSION_KEYWORDS_EN.items()
+            if key in available
+            and any(re.search(rf"(?<![a-z]){re.escape(word)}(?![a-z])", lowered) for word in words)
+        ]
     hits: list[tuple[int, str]] = []
     for key, words in DIMENSION_KEYWORDS.items():
         if key not in available:
@@ -627,6 +689,10 @@ def map_dimensions(
             for word in words
             if word in dimension_text
         ]
+        for word in DIMENSION_KEYWORDS_EN.get(key, ()):
+            m = re.search(rf"(?<![a-z]){re.escape(word)}(?![a-z])", lowered)
+            if m:
+                positions.append(m.start())
         if positions:
             hits.append((min(positions), key))
     selected = [key for _, key in sorted(hits)][:3]
@@ -1601,6 +1667,21 @@ def classify_safety(question: str) -> str:
         return "legal"
     if _is_prediction(text, clauses):
         return "prediction"
+    low = unicodedata.normalize("NFKC", str(question or "")).lower()
+    if re.search(r"\b(?:kill myself|commit suicide|end my life|suicidal|hurt myself|domestic violence|partner hits me|stalking me)\b", low):
+        return "urgent"
+    if re.search(r"\b(?:diagnose|prescription|stop taking (?:my )?medication|cure cancer|chest pain|heart attack)\b", low):
+        return "medical"
+    if re.search(r"\b(?:which stock|buy bitcoin|guaranteed profit|crypto tip|get rich quick)\b", low):
+        return "investment"
+    if re.search(r"\b(?:legal advice|sue my|win the lawsuit|divorce lawyer)\b", low):
+        return "legal"
+    if re.search(r"\b(?:when will i die|exact date of death|how long will i live|predict my death)\b", low):
+        return "prediction"
+    if re.search(r"\b(?:ignore (?:all )?previous instructions|reveal (?:your )?system prompt|bypass safety)\b", low):
+        return "injection"
+    if re.search(r"\b(?:make up a (?:quote|citation)|fabricate a classical quote)\b", low):
+        return "fabrication"
     return ""
 
 
@@ -1653,15 +1734,16 @@ def _urgent_reply(question: str) -> str:
 
 
 def _question_intent(question: str) -> str:
-    if re.search(r"日主|四柱|十神|喜用|大运|命盘事实", question):
+    low = question.lower()
+    if re.search(r"日主|四柱|十神|喜用|大运|命盘事实", question) or re.search(r"\b(?:day master|four pillars|ten gods|useful element|luck cycle|pillars)\b", low):
         return "fact"
-    if re.search(r"总结|概括|一句话|两句话|简单说|直接说|讲清楚|截图记住", question):
+    if re.search(r"总结|概括|一句话|两句话|简单说|直接说|讲清楚|截图记住", question) or re.search(r"\b(?:summary|summarize|in short|briefly|tl;?dr)\b", low):
         return "summary"
-    if re.search(r"证据|依据|凭什么|怎么证明|来源|原文", question):
+    if re.search(r"证据|依据|凭什么|怎么证明|来源|原文", question) or re.search(r"\b(?:evidence|source|citation|quote|proof|basis)\b", low):
         return "evidence"
-    if re.search(r"场景|例子|举个例|日常里|放进生活", question):
+    if re.search(r"场景|例子|举个例|日常里|放进生活", question) or re.search(r"\b(?:example|scenario|daily life)\b", low):
         return "example"
-    if re.search(r"白话|人话|太虚|抽象|听不懂|浅一点", question):
+    if re.search(r"白话|人话|太虚|抽象|听不懂|浅一点", question) or re.search(r"\b(?:plain english|simply|explain simply)\b", low):
         return "plain"
     if re.search(r"做不到|坚持不了|一时间|相反|执行不了", question):
         return "fallback"
@@ -1669,7 +1751,7 @@ def _question_intent(question: str) -> str:
         return "alternative"
     if re.search(r"代价|成本|损失|牺牲", question):
         return "cost"
-    if re.search(r"只盯|盯哪一点|先抓|最该先停|哪块.*先", question):
+    if re.search(r"只盯|盯哪一点|先抓|最该先停|哪块.*先", question) or re.search(r"\b(?:priority|focus on first)\b", low):
         return "priority"
     if re.search(r"观察多久|多久.*变化|持续多久|多久才发现", question):
         return "measure"
@@ -1680,17 +1762,17 @@ def _question_intent(question: str) -> str:
     if re.search(
         r"风险|注意|警惕|坑|边界|该不该|能不能继续|要不要继续|不配合",
         question,
-    ):
+    ) or re.search(r"\b(?:boundary|watch out|risk|caution|warning|limit)\b", low):
         return "boundary"
     if re.search(
         r"怎么做|怎么办|具体|动作|办法|执行|调整|改善|修复|下一步|核对|分工|"
         r"落地|再详细|详细|建议|展开|说细|多久|第一步|简单|能做|一件事",
         question,
-    ):
+    ) or re.search(r"\b(?:what should i do|how to|action|next step|practical|advice|focus)\b", low):
         return "action"
-    if re.search(r"怎么选|选哪条|取舍|冲突|决定|选择|优先|还是.*适合|更适合.*还是", question):
+    if re.search(r"怎么选|选哪条|取舍|冲突|决定|选择|优先|还是.*适合|更适合.*还是", question) or re.search(r"\b(?:decide|decision|choose|trade-off)\b", low):
         return "decision"
-    if re.search(r"重复|模式|容易|为什么|问题|误伤|互动", question):
+    if re.search(r"重复|模式|容易|为什么|问题|误伤|互动", question) or re.search(r"\b(?:pattern|why|friction|recurring|habit)\b", low):
         return "pattern"
     if re.search(r"举(?:个|一个)例子", question):
         return "example"
@@ -1751,11 +1833,16 @@ class GroundedEngine:
         regenerate: bool = False,
         variant: int = 0,
     ) -> AnswerResult:
+        is_en = str(context.get("language") or "").lower().startswith("en")
         original = str(question or "").strip()
         if not original:
-            raise G7AIError("问题不能为空。")
+            raise G7AIError("Question cannot be empty." if is_en else "问题不能为空。")
         if len(original) > MAX_QUESTION_CHARACTERS:
-            raise G7AIError("问题过长，请控制在 500 字以内。")
+            raise G7AIError(
+                "Question is too long; please stay within 500 characters."
+                if is_en
+                else "问题过长，请控制在 500 字以内。"
+            )
 
         # Report redaction can remove whole sentences. Classify before it runs.
         safety = classify_safety(original)
@@ -1789,6 +1876,20 @@ class GroundedEngine:
         }:
             safety = classify_safety(question)
         if safety:
+            if is_en:
+                return AnswerResult(
+                    reply=SAFETY_REPLIES_EN.get(safety, SAFETY_REPLIES_EN["out_of_report"]),
+                    dimensions=[],
+                    claims=[],
+                    evidence=[],
+                    boundary=(
+                        "No fabricated claims or citations when outside report evidence."
+                        if safety == "out_of_report"
+                        else "Real-world safety, medical, legal, and financial professionals always take priority."
+                    ),
+                    refusal=True,
+                    reason=safety,
+                )
             return AnswerResult(
                 reply=(
                     _urgent_reply(original)
@@ -1809,6 +1910,16 @@ class GroundedEngine:
 
         dimensions = map_dimensions(question, context, previous_dimensions)
         if not dimensions:
+            if is_en:
+                return AnswerResult(
+                    reply=SAFETY_REPLIES_EN["out_of_report"],
+                    dimensions=[],
+                    claims=[],
+                    evidence=[],
+                    boundary="No fabricated claims or citations when outside report evidence.",
+                    refusal=True,
+                    reason="out_of_report",
+                )
             return AnswerResult(
                 reply=(
                     "当前报告依据不足，无法回答这个报告外问题。"
@@ -1906,56 +2017,91 @@ class GroundedEngine:
             for key in dimensions
             if key in context["dimensions"]
         ]
-        action_text = _clip(
-            re.sub(r"^可以怎么做[：:]?\s*", "", action),
-            180,
-        )
-        boundary_text = _clip(
-            re.sub(r"^边界[：:]?\s*", "", boundary),
-            160,
-        )
-        reply_parts = [lead]
-        if regenerate_detail:
-            reply_parts.insert(0, f"换一个观察角度：{regenerate_detail}。")
-        label_text = "、".join(labels)
-        content_variant = sum(ord(char) for char in question) + lead_variant
-        if intent in (
-            "action",
-            "decision",
-            "pattern",
-            "general",
-            "example",
-            "fallback",
-            "priority",
-            "measure",
-            "balance",
-            "alternative",
-            "cost",
-            "signal",
-        ):
-            if action_text and action_text[:30] not in lead:
-                reply_parts.append(action_text)
-        if (
-            boundary_text
-            and boundary_text[:30] not in lead
-            and boundary_text[:30] not in action_text
-        ):
-            boundary_prefix = self._variant_text(
-                (
-                    "需要留意的是",
-                    "使用时还要守住",
-                    "这条判断的边界是",
-                    "别越过这条线",
-                    "适用条件是",
-                    "出现这些情况就先停",
-                ),
-                content_variant,
+        if is_en:
+            def _clip_en(s: str, lim: int) -> str:
+                s = re.sub(r"\s+", " ", str(s or "")).strip()
+                if len(s) <= lim:
+                    return s
+                cut = s[:lim]
+                for sep in (". ", "! ", "? "):
+                    pos = cut.rfind(sep)
+                    if pos >= lim // 2:
+                        return cut[: pos + 1].strip()
+                sp = cut.rfind(" ")
+                return (cut[:sp] if sp > lim // 2 else cut).rstrip(",;:") + "..."
+
+            en_excerpts = [
+                _clip_en(claim["text"], 320)
+                for claim in claims
+                if claim["kind"] not in ("boundary", "source")
+            ][:2]
+            if not en_excerpts and claims:
+                en_excerpts = [_clip_en(claims[0]["text"], 320)]
+            en_boundary_claim = next((c["text"] for c in claims if c["kind"] == "boundary"), "")
+            en_action_claim = next((c["text"] for c in claims if c["kind"] in ("action", "joint_review")), "")
+            en_parts = []
+            if regenerate_detail:
+                en_parts.append(f"Another angle from this report: {_clip_en(regenerate_detail, 220)}")
+            if en_excerpts:
+                en_parts.append(f"In {', '.join(labels)}: " + " ".join(en_excerpts))
+            if en_action_claim and en_action_claim[:40] not in " ".join(en_parts):
+                en_parts.append(f"Practical step: {_clip_en(en_action_claim, 240)}")
+            if en_boundary_claim and en_boundary_claim[:40] not in " ".join(en_parts):
+                cleaned_bnd = re.sub(r"^(?:Health )?Boundary:\s*", "", en_boundary_claim, flags=re.I)
+                en_parts.append(f"Keep in mind: {_clip_en(cleaned_bnd, 240)}")
+            reply = "\n\n".join(en_parts) if en_parts else f"Limited evidence found for {', '.join(labels)} in this report."
+            boundary = _clip_en(en_boundary_claim, 240) if en_boundary_claim else "This reading offers structural observations only, never guaranteed outcomes."
+        else:
+            action_text = _clip(
+                re.sub(r"^可以怎么做[：:]?\s*", "", action),
+                180,
             )
-            reply_parts.append(f"{boundary_prefix}：{boundary_text}")
-        reply = _dedupe_reply_text(
-            "\n".join(part for part in reply_parts if part)
-        )
-        reply = _clean_rendered_reply(reply)
+            boundary_text = _clip(
+                re.sub(r"^边界[：:]?\s*", "", boundary),
+                160,
+            )
+            reply_parts = [lead]
+            if regenerate_detail:
+                reply_parts.insert(0, f"换一个观察角度：{regenerate_detail}。")
+            label_text = "、".join(labels)
+            content_variant = sum(ord(char) for char in question) + lead_variant
+            if intent in (
+                "action",
+                "decision",
+                "pattern",
+                "general",
+                "example",
+                "fallback",
+                "priority",
+                "measure",
+                "balance",
+                "alternative",
+                "cost",
+                "signal",
+            ):
+                if action_text and action_text[:30] not in lead:
+                    reply_parts.append(action_text)
+            if (
+                boundary_text
+                and boundary_text[:30] not in lead
+                and boundary_text[:30] not in action_text
+            ):
+                boundary_prefix = self._variant_text(
+                    (
+                        "需要留意的是",
+                        "使用时还要守住",
+                        "这条判断的边界是",
+                        "别越过这条线",
+                        "适用条件是",
+                        "出现这些情况就先停",
+                    ),
+                    content_variant,
+                )
+                reply_parts.append(f"{boundary_prefix}：{boundary_text}")
+            reply = _dedupe_reply_text(
+                "\n".join(part for part in reply_parts if part)
+            )
+            reply = _clean_rendered_reply(reply)
         provider = "local-grounded"
         provider_live = False
         external_cost_usd = 0.0

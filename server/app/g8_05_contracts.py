@@ -200,6 +200,8 @@ def normalize_person(
 def build_single(
     birth_raw: Any,
     method_raw: Any,
+    *,
+    lang: str = "zh",
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any]]:
     source, birth, method = normalize_person(
         birth_raw,
@@ -209,7 +211,8 @@ def build_single(
         default_gender="女",
     )
     profile = skill.main({"mode": "self", "self": birth})
-    report = report13.build_13dim_report(profile, birth, lang="zh")
+    report_lang = "en" if str(lang or "zh").strip().lower().startswith("en") else "zh"
+    report = report13.build_13dim_report(profile, birth, lang=report_lang)
     return source, birth, method, report
 
 

@@ -86,7 +86,12 @@ def _report_key(mode: str, report: dict[str, Any]) -> str:
     return hashlib.sha256(_canonical_json(stable).encode("utf-8")).hexdigest()
 
 
-def _hardblock_reply(reason: str, question: str) -> str:
+def _hardblock_reply(reason: str, question: str, *, is_en: bool = False) -> str:
+    if is_en:
+        return g7ai.SAFETY_REPLIES_EN.get(
+            reason,
+            "This question is outside the safe scope of this report.",
+        )
     if reason == "urgent":
         return g7ai._urgent_reply(question)
     return g7ai.SAFETY_REPLIES.get(
@@ -214,10 +219,15 @@ class G803Service:
                 "turn_limit": turn_limit,
             }
 
+        is_en = str(context.get("language") or "").lower().startswith("en")
         provider_label = (
-            "本地证据引擎"
+            ("Local Evidence Engine" if is_en else "本地证据引擎")
             if channel == "local"
-            else f"用户自带模型 · {provider_spec(provider_id).label}"
+            else (
+                f"BYOK · {provider_spec(provider_id).label}"
+                if is_en
+                else f"用户自带模型 · {provider_spec(provider_id).label}"
+            )
         )
         return {
             "ok": True,
@@ -898,9 +908,10 @@ class G803Service:
         question: str,
         turn: int,
     ) -> dict[str, Any]:
+        is_en = str((session.get("context") or {}).get("language") or "").lower().startswith("en")
         response = {
             "ok": True,
-            "reply": _hardblock_reply(reason, question),
+            "reply": _hardblock_reply(reason, question, is_en=is_en),
             "channel": session["channel"],
             "provider": (
                 session["provider_id"]
@@ -947,9 +958,14 @@ class G803Service:
         *,
         turn: int,
     ) -> dict[str, Any]:
+        is_en = str((session.get("context") or {}).get("language") or "").lower().startswith("en")
         response = {
             "ok": True,
-            "reply": "隐私保护校验未通过，本条未发送。",
+            "reply": (
+                "Privacy check blocked this request before sending."
+                if is_en
+                else "隐私保护校验未通过，本条未发送。"
+            ),
             "channel": "byok",
             "provider": session["provider_id"],
             "provider_live": False,

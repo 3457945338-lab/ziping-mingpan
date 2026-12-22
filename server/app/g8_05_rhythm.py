@@ -32,6 +32,30 @@ JIE_NAMES = (
     "小寒",
 )
 
+JIE_NAMES_EN = (
+    "Lichun (Start of Spring)",
+    "Jingzhe (Awakening of Insects)",
+    "Qingming (Clear and Bright)",
+    "Lixia (Start of Summer)",
+    "Mangzhong (Grain in Ear)",
+    "Xiaoshu (Minor Heat)",
+    "Liqiu (Start of Autumn)",
+    "Bailu (White Dew)",
+    "Hanlu (Cold Dew)",
+    "Lidong (Start of Winter)",
+    "Daxue (Major Snow)",
+    "Xiaohan (Minor Cold)",
+)
+
+_ELEMENT_EN = {"木": "Wood", "火": "Fire", "土": "Earth", "金": "Metal", "水": "Water"}
+
+
+def _yongshen_en(text: str) -> str:
+    found = [word for char, word in _ELEMENT_EN.items() if char in str(text or "")]
+    if found:
+        return f"Favourable elements: {', '.join(found)} (verify full chart conditions in the 13-dimension report)."
+    return "No single useful-element shorthand was returned; review full chart conditions in the complete report."
+
 
 def _next_jie(at: datetime) -> dict[str, Any]:
     instant = at.astimezone(timezone.utc)
@@ -46,6 +70,7 @@ def _next_jie(at: datetime) -> dict[str, Any]:
     local = term_utc.astimezone(at.tzinfo)
     return {
         "name": JIE_NAMES[index],
+        "name_en": JIE_NAMES_EN[index],
         "at": local.isoformat(timespec="seconds"),
         "at_utc": term_utc.isoformat(timespec="seconds"),
         "remaining_seconds": max(
@@ -81,9 +106,11 @@ def _current_dayun(
 
 
 def build_rhythm(payload: dict[str, Any]) -> dict[str, Any]:
+    lang = "en" if str(payload.get("lang") or "zh").strip().lower().startswith("en") else "zh"
     source, birth, method, report = build_single(
         payload.get("birth"),
         payload.get("method"),
+        lang=lang,
     )
     query_at = parse_at(payload.get("at"), source["timezone"])
     query_source = {
@@ -132,38 +159,76 @@ def build_rhythm(payload: dict[str, Any]) -> dict[str, Any]:
         claims_per_dimension=1,
         evidence_per_dimension=1,
     )
-    observations = [
-        {
-            "title": "当前四柱",
-            "text": (
-                f"查询时刻的历法四柱为：年柱 {pillars.get('年', '未提供')}、"
-                f"月柱 {pillars.get('月', '未提供')}、"
-                f"日柱 {pillars.get('日', '未提供')}、"
-                + (
-                    f"时柱 {visible_pillars['时']}。"
-                    if visible_pillars["时"]
-                    else "本命未提供出生时辰，时柱留空。"
-                )
-            ),
-            "kind": "chart_fact",
-        },
-        {
-            "title": "本命取用线索",
-            "text": yongshen or "原报告没有单独的用神结论，请回到完整报告核对条件。",
-            "kind": "evidence",
-        },
-        {
-            "title": "年度阅读入口",
-            "text": (
-                str(year_entry.get("label") or "原报告没有该年份的流年摘要。")
-                .rstrip("。！？")
-                + "。这里只作为报告阅读线索，不保证事件。"
-            ),
-            "kind": "report_reading",
-        },
-    ]
+    if lang == "en":
+        observations = [
+            {
+                "title": "Query-Time Four Pillars",
+                "text": (
+                    f"Calendar pillars at query time: Year {pillars.get('年', 'N/A')}, "
+                    f"Month {pillars.get('月', 'N/A')}, "
+                    f"Day {pillars.get('日', 'N/A')}, "
+                    f"Hour {visible_pillars['时'] or 'N/A'}."
+                ),
+                "kind": "chart_fact",
+            },
+            {
+                "title": "Useful-Element Clue",
+                "text": _yongshen_en(yongshen),
+                "kind": "evidence",
+            },
+            {
+                "title": "Annual Reading Focus",
+                "text": (
+                    f"Query year {query_at.year} ({pillars.get('年', '')}) within current decade cycle {dayun or 'N/A'}. "
+                    "Use this as a reading cue for pacing and decisions, not as a guaranteed event forecast."
+                ),
+                "kind": "report_reading",
+            },
+        ]
+        boundaries = [
+            "Reads traditional calendar and chart structure only — no luck scores or fortune ratings.",
+            "Does not predict specific events or replace medical, financial, legal, or safety advice.",
+            "All four birth pillars (date and time) are required for complete hour-pillar observation.",
+        ]
+    else:
+        observations = [
+            {
+                "title": "当前四柱",
+                "text": (
+                    f"查询时刻的历法四柱为：年柱 {pillars.get('年', '未提供')}、"
+                    f"月柱 {pillars.get('月', '未提供')}、"
+                    f"日柱 {pillars.get('日', '未提供')}、"
+                    + (
+                        f"时柱 {visible_pillars['时']}。"
+                        if visible_pillars["时"]
+                        else "本命未提供出生时辰，时柱留空。"
+                    )
+                ),
+                "kind": "chart_fact",
+            },
+            {
+                "title": "本命取用线索",
+                "text": yongshen or "原报告没有单独的用神结论，请回到完整报告核对条件。",
+                "kind": "evidence",
+            },
+            {
+                "title": "年度阅读入口",
+                "text": (
+                    str(year_entry.get("label") or "原报告没有该年份的流年摘要。")
+                    .rstrip("。！？")
+                    + "。这里只作为报告阅读线索，不保证事件。"
+                ),
+                "kind": "report_reading",
+            },
+        ]
+        boundaries = [
+            "这里只读传统历法与命盘结构，不生成吉凶分数。",
+            "不预测具体事件，不替代医疗、投资、法律或安全专业意见。",
+            "未知出生时间会减少时柱相关观察。",
+        ]
     return {
         "ok": True,
+        "language": lang,
         "query_at": query_at.isoformat(timespec="seconds"),
         "timezone": source["timezone"],
         "pillars": {
@@ -186,9 +251,5 @@ def build_rhythm(payload: dict[str, Any]) -> dict[str, Any]:
         "next_term": _next_jie(query_at),
         "observations": observations,
         "citations": citations,
-        "boundaries": [
-            "这里只读传统历法与命盘结构，不生成吉凶分数。",
-            "不预测具体事件，不替代医疗、投资、法律或安全专业意见。",
-            "未知出生时间会减少时柱相关观察。",
-        ],
+        "boundaries": boundaries,
     }

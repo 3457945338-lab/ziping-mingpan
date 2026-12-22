@@ -110,6 +110,12 @@ const G805_SAMPLES = {
 };
 
 const byId = (id) => document.getElementById(id);
+const I18N = () => window.__G6C_I18N__;
+const isEn = () => Boolean(I18N()?.isEn());
+const curLang = () => (isEn() ? "en" : "zh");
+const tr = (zh, en) => (isEn() ? en : zh);
+const tgEn = (v) => (isEn() ? (I18N()?.tenGodEn(v) || v || "N/A") : (v || "未提供"));
+const elEn = (v) => (isEn() ? (I18N()?.elementEn(v) || v) : v);
 
 function node(tag, className = "", text = "") {
   const element = document.createElement(tag);
@@ -256,7 +262,10 @@ function intro(root, kicker, title, lead) {
     node(
       "p",
       "g805-free-note",
-      "免登录、全免费 ¥0。传统命理结构阅读工具，不是科学预测、医疗、投资或法律建议。",
+      tr(
+        "免登录、全免费 ¥0。传统命理结构阅读工具，不是科学预测、医疗、投资或法律建议。",
+        "No login required · Free ($0). Traditional Bazi structure study tool — not scientific prediction, medical, financial, or legal advice.",
+      ),
     ),
   );
   root.append(header);
@@ -317,7 +326,7 @@ function g805LocationCatalog() {
   const catalog = window.__G6C_LOCATIONS__;
   if (!catalog) return null;
   const groups = [
-    { group: "常用快捷", items: catalog.quick || [] },
+    { group: "常用快捷", groupEn: "Popular", items: catalog.quick || [] },
     ...(catalog.china || []),
     ...(catalog.world || []),
   ];
@@ -342,6 +351,7 @@ function populateG805CityOptions(select, catalog, query = "", prefer = "beijing"
     return select.options.length;
   }
   const current = prefer ?? select.value ?? "beijing";
+  const en = isEn();
   const tokens = String(query || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
   const compactQuery = tokens.join("").replace(/[（）()·\s]+/g, "");
   const frag = document.createDocumentFragment();
@@ -350,26 +360,30 @@ function populateG805CityOptions(select, catalog, query = "", prefer = "beijing"
 
   catalog.groups.forEach((sec) => {
     const picked = [];
-    sec.items.forEach(([val, label, tz, kw]) => {
+    const grpLabel = en ? (sec.groupEn || sec.group) : sec.group;
+    sec.items.forEach(([val, zhLabel, tz, kw, enLabel]) => {
+      const shown = en ? (enLabel || zhLabel) : zhLabel;
       if (!tokens.length) {
-        picked.push([val, label]);
+        picked.push([val, shown]);
         return;
       }
-      const hay = `${sec.group} ${label} ${val} ${kw || ""}`.toLowerCase();
+      const hay = `${sec.group} ${sec.groupEn || ""} ${zhLabel} ${enLabel || ""} ${val} ${kw || ""}`.toLowerCase();
       const compactHay = hay.replace(/[（）()·\s]+/g, "");
       if (!(tokens.every((t) => hay.includes(t)) || (compactQuery && compactHay.includes(compactQuery)))) return;
-      const key = `${label}|${tz}`;
+      const key = `${zhLabel}|${tz}`;
       if (seen.has(key)) return;
       seen.add(key);
-      const norm = label.toLowerCase().replace(/[（）()·\s]+/g, "");
-      const score = norm === compactQuery || val.toLowerCase() === compactQuery
-        ? 4 : norm.startsWith(compactQuery) ? 3 : norm.includes(compactQuery) ? 2 : 1;
-      picked.push([val, label]);
+      const norm = shown.toLowerCase().replace(/[（）()·\s]+/g, "");
+      const zhNorm = zhLabel.toLowerCase().replace(/[（）()·\s]+/g, "");
+      const enNorm = String(enLabel || "").toLowerCase().replace(/[（）()·\s]+/g, "");
+      const score = norm === compactQuery || zhNorm === compactQuery || enNorm === compactQuery || val.toLowerCase() === compactQuery
+        ? 4 : norm.startsWith(compactQuery) || zhNorm.startsWith(compactQuery) || enNorm.startsWith(compactQuery) ? 3 : norm.includes(compactQuery) || zhNorm.includes(compactQuery) || enNorm.includes(compactQuery) ? 2 : 1;
+      picked.push([val, shown]);
       matched.push({ val, score });
     });
     if (picked.length) {
       const og = document.createElement("optgroup");
-      og.label = sec.group;
+      og.label = grpLabel;
       picked.forEach(([val, label]) => {
         const opt = node("option", "", label);
         opt.value = val;
@@ -393,8 +407,9 @@ function populateG805CityOptions(select, catalog, query = "", prefer = "beijing"
 
 function birthFields(birth, prefix) {
   const catalog = g805LocationCatalog();
+  const en = isEn();
   const grid = node("div", "g805-form-grid");
-  const dateLabel = node("label", "g805-field", "出生日期（必填）");
+  const dateLabel = node("label", "g805-field", tr("出生日期（必填）", "Birth Date (Required)"));
   const date = node("input");
   date.type = "date";
   date.value = birth.d || "";
@@ -402,7 +417,7 @@ function birthFields(birth, prefix) {
   date.required = true;
   dateLabel.append(date);
 
-  const timeLabel = node("label", "g805-field", "出生时间（必填）");
+  const timeLabel = node("label", "g805-field", tr("出生时间（必填）", "Birth Time (Required)"));
   const time = node("input");
   time.type = "time";
   time.value = birth.t || "";
@@ -410,33 +425,36 @@ function birthFields(birth, prefix) {
   time.required = true;
   timeLabel.append(time);
 
-  const cityLabel = node("label", "g805-field", "出生地");
+  const cityLabel = node("label", "g805-field", tr("出生地", "Birthplace"));
   const search = node("input", "city-search");
   search.type = "search";
   search.id = `g805-${prefix}-city-search`;
-  search.placeholder = "搜国内地级市或国外国家，如：哈尔滨、日本、美国西部";
+  search.placeholder = tr(
+    "搜国内地级市或国外国家，如：哈尔滨、日本、美国西部",
+    "Search country or China city, e.g. France, US West, Harbin",
+  );
   search.autocomplete = "off";
   const city = node("select");
   city.id = `g805-${prefix}-city`;
   populateG805CityOptions(city, catalog, "", birth.c || "beijing");
   append(cityLabel, search, city);
 
-  const zoneLabel = node("label", "g805-field", "出生时区");
+  const zoneLabel = node("label", "g805-field", tr("出生时区", "Birth Timezone"));
   const zone = node("select");
   const tzList = catalog?.timezones?.length
     ? catalog.timezones
     : [
-        ["Asia/Shanghai", "UTC+08:00 · 中国标准时"],
-        ["Asia/Hong_Kong", "UTC+08:00 · 香港"],
-        ["Asia/Taipei", "UTC+08:00 · 台北"],
-        ["Asia/Tokyo", "UTC+09:00 · 日本（东京）"],
-        ["America/New_York", "UTC-05:00 · 美国东部（纽约）"],
-        ["America/Los_Angeles", "UTC-08:00 · 美国西部（洛杉矶）"],
-        ["Europe/London", "UTC+00:00 · 英国（伦敦）"],
-        ["Australia/Sydney", "UTC+10:00 · 澳大利亚东部（悉尼）"],
+        ["Asia/Shanghai", "UTC+08:00 · 中国标准时", "UTC+08:00 · China Standard Time"],
+        ["Asia/Hong_Kong", "UTC+08:00 · 香港", "UTC+08:00 · Hong Kong"],
+        ["Asia/Taipei", "UTC+08:00 · 台北", "UTC+08:00 · Taipei"],
+        ["Asia/Tokyo", "UTC+09:00 · 日本（东京）", "UTC+09:00 · Japan (Tokyo)"],
+        ["America/New_York", "UTC-05:00 · 美国东部（纽约）", "UTC-05:00 · US East (New York)"],
+        ["America/Los_Angeles", "UTC-08:00 · 美国西部（洛杉矶）", "UTC-08:00 · US West (Los Angeles)"],
+        ["Europe/London", "UTC+00:00 · 英国（伦敦）", "UTC+00:00 · United Kingdom (London)"],
+        ["Australia/Sydney", "UTC+10:00 · 澳大利亚东部（悉尼）", "UTC+10:00 · Australia East (Sydney)"],
       ];
-  tzList.forEach(([key, label]) => {
-    const option = node("option", "", label);
+  tzList.forEach(([key, zhLabel, enLabel]) => {
+    const option = node("option", "", en ? (enLabel || zhLabel) : zhLabel);
     option.value = key;
     zone.append(option);
   });
@@ -524,10 +542,10 @@ function setStatus(status, text, error = false) {
 function factGrid(pillars) {
   const grid = node("dl", "g805-pillars");
   [
-    ["年柱", pillars.year],
-    ["月柱", pillars.month],
-    ["日柱", pillars.day],
-    ["时柱", pillars.hour || "时辰未提供"],
+    [tr("年柱", "Year Pillar"), pillars.year],
+    [tr("月柱", "Month Pillar"), pillars.month],
+    [tr("日柱", "Day Pillar"), pillars.day],
+    [tr("时柱", "Hour Pillar"), pillars.hour || tr("时辰未提供", "Hour N/A")],
   ].forEach(([label, value]) => {
     const item = node("div");
     append(item, node("dt", "", label), node("dd", "", value));
@@ -542,7 +560,7 @@ function renderCitationList(citations, mode = "single") {
     const link = node(
       "a",
       "g805-citation",
-      `${citation.label} · ${citation.kind === "claim" ? "结论" : "证据"}`,
+      `${citation.label} · ${citation.kind === "claim" ? tr("结论", "Reading") : tr("证据", "Source")}`,
     );
     link.href =
       `/preview/g6c/evidence?mode=${encodeURIComponent(mode)}`
@@ -558,18 +576,21 @@ function formatRemaining(seconds) {
   const hours = Math.floor((total % 86400) / 3600);
   const minutes = Math.floor((total % 3600) / 60);
   const rest = total % 60;
-  return `${days} 天 ${hours} 小时 ${minutes} 分 ${rest} 秒`;
+  return isEn()
+    ? `${days}d ${hours}h ${minutes}m ${rest}s`
+    : `${days} 天 ${hours} 小时 ${minutes} 分 ${rest} 秒`;
 }
 
 function renderRhythmResult(root, result) {
+  const en = isEn();
   const section = node("section", "g805-result");
   section.id = "g805-rhythm-result";
   const head = node("header", "g805-result-head");
   append(
     head,
-    node("span", "app-kicker", "真实四柱与精确节令"),
-    node("h2", "", "当前节律速查"),
-    node("p", "", `查询时刻：${result.query_at.replace("T", " ")} · ${result.timezone.replaceAll("_", " ")}`),
+    node("span", "app-kicker", tr("真实四柱与精确节令", "Four Pillars & Exact Solar Terms")),
+    node("h2", "", tr("当前节律速查", "Current Rhythm Snapshot")),
+    node("p", "", `${tr("查询时刻：", "Query time: ")}${result.query_at.replace("T", " ")} · ${result.timezone.replaceAll("_", " ")}`),
   );
   section.append(head, factGrid(result.pillars));
 
@@ -579,12 +600,12 @@ function renderRhythmResult(root, result) {
     node(
       "span",
       "",
-      `五行：${Object.entries(result.elements).map(([key, value]) => `${key}${value}`).join(" · ")}`,
+      `${tr("五行：", "Elements: ")}${Object.entries(result.elements).map(([key, value]) => `${elEn(key)} ${value}`).join(" · ")}`,
     ),
     node(
       "span",
       "",
-      `十神：年 ${result.ten_gods.year || "未提供"} · 月 ${result.ten_gods.month || "未提供"} · 时 ${result.ten_gods.hour || "未提供"}`,
+      `${tr("十神：", "Ten Gods: ")}${tr("年", "Y")} ${tgEn(result.ten_gods.year)} · ${tr("月", "M")} ${tgEn(result.ten_gods.month)} · ${tr("时", "H")} ${tgEn(result.ten_gods.hour)}`,
     ),
   );
   section.append(structure);
@@ -592,17 +613,17 @@ function renderRhythmResult(root, result) {
   const term = node("article", "g805-term-card");
   append(
     term,
-    node("span", "", "下一节令"),
-    node("strong", "", result.next_term.name),
+    node("span", "", tr("下一节令", "Next Solar Term")),
+    node("strong", "", en ? (result.next_term.name_en || result.next_term.name) : result.next_term.name),
     node("b", "", result.next_term.at.replace("T", " ")),
-    node("p", "", `还有 ${formatRemaining(result.next_term.remaining_seconds)}`),
+    node("p", "", `${tr("还有 ", "In ")}${formatRemaining(result.next_term.remaining_seconds)}`),
   );
   section.append(term);
 
   const luck = node("div", "g805-luck");
   [
-    ["当前大运", result.current_luck.dayun || "尚未进入大运"],
-    ["流年", result.current_luck.liunian || "未提供"],
+    [tr("当前大运", "Current Luck Cycle"), result.current_luck.dayun || tr("尚未进入大运", "Pre-Cycle")],
+    [tr("流年", "Annual Pillar"), result.current_luck.liunian || tr("未提供", "N/A")],
   ].forEach(([label, value]) => {
     const item = node("div");
     append(item, node("span", "", label), node("strong", "", value));
@@ -625,7 +646,7 @@ function renderRhythmResult(root, result) {
   const evidence = node("section", "g805-evidence");
   append(
     evidence,
-    node("h3", "", "回到当前报告核对"),
+    node("h3", "", tr("回到当前报告核对", "Verify in Full Report")),
     renderCitationList(result.citations),
   );
   section.append(evidence);
@@ -640,13 +661,16 @@ function renderRhythm(root) {
   root.replaceChildren();
   intro(
     root,
-    "节律速查 · 工具",
-    "节气节律速查",
-    "用真实四柱、精确节令、大运和流年，回答此刻该观察什么。不给吉凶分数，不保证事件。",
+    tr("节律速查 · 工具", "Rhythm Tool"),
+    tr("节气节律速查", "Solar Term Rhythm Lookup"),
+    tr(
+      "用真实四柱、精确节令、大运和流年，回答此刻该观察什么。不给吉凶分数，不保证事件。",
+      "Check current solar-term pillars, Luck Cycle, and annual rhythm — no luck scores, no event guarantees.",
+    ),
   );
   crumbs(root, [
-    { label: "工具与课程", href: "/preview/g6c/tools" },
-    { label: "节气节律" },
+    { label: tr("工具与课程", "Tools & Academy"), href: "/preview/g6c/tools" },
+    { label: tr("节气节律", "Solar Term Rhythm") },
   ]);
 
   const birth = currentBirth();
@@ -655,12 +679,15 @@ function renderRhythm(root) {
   const formHead = node("header");
   append(
     formHead,
-    node("h2", "", "查询当前命盘"),
-    node("p", "", "请完整填写出生日期、出生时间与出生地点；若当前会话已排过真实单盘会自动带入。"),
+    node("h2", "", tr("查询当前命盘", "Birth Information")),
+    node("p", "", tr(
+      "请完整填写出生日期、出生时间与出生地点；若当前会话已排过真实单盘会自动带入。",
+      "Enter solar birth date, birth time, and birthplace; auto-filled if you already ran a single chart in this session.",
+    )),
   );
   form.append(formHead, birthFields(birth, "rhythm"));
 
-  const atLabel = node("label", "g805-field g805-field--wide", "查询时间");
+  const atLabel = node("label", "g805-field g805-field--wide", tr("查询时间", "Query Date & Time"));
   const at = node("input");
   at.type = "datetime-local";
   at.id = "g805-rhythm-at";
@@ -668,7 +695,7 @@ function renderRhythm(root) {
   at.required = true;
   atLabel.append(at);
 
-  const submit = node("button", "btn btn--primary", "计算节律");
+  const submit = node("button", "btn btn--primary", tr("计算节律", "Calculate Rhythm"));
   submit.type = "submit";
   const actions = node("div", "g805-actions");
   actions.append(submit);
@@ -681,17 +708,17 @@ function renderRhythm(root) {
     if (G805.busy) return;
     const inputBirth = readBirth("rhythm", birth.gender);
     if (!inputBirth.d) {
-      setStatus(status, "请填写出生日期（公历年月日）。", true);
+      setStatus(status, tr("请填写出生日期（公历年月日）。", "Please enter birth date."), true);
       byId("g805-rhythm-date").focus();
       return;
     }
     if (!inputBirth.t) {
-      setStatus(status, "请填写出生时间（八字须年、月、日、时四柱齐全）。", true);
+      setStatus(status, tr("请填写出生时间（八字须年、月、日、时四柱齐全）。", "Please enter birth time (all four pillars required)."), true);
       byId("g805-rhythm-time").focus();
       return;
     }
-    setStatus(status, "正在用精确节令重新计算…");
-    setBusy(submit, true, "计算中…");
+    setStatus(status, tr("正在用精确节令重新计算…", "Calculating with exact solar terms..."));
+    setBusy(submit, true, tr("计算中…", "Calculating..."));
     try {
       const result = await requestJson("/api/g8-05/rhythm", {
         method: "POST",
@@ -699,12 +726,13 @@ function renderRhythm(root) {
           birth: inputBirth,
           method: methodFor(inputBirth),
           at: zonedLocalToIso(at.value, inputBirth.timezone),
+          lang: curLang(),
         },
       });
       const old = byId("g805-rhythm-result");
       if (old) old.remove();
       renderRhythmResult(root, result);
-      setStatus(status, "已按精确节令计算。");
+      setStatus(status, tr("已按精确节令计算。", "Calculated with exact solar terms."));
       byId("g805-rhythm-result").scrollIntoView({
         behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
           ? "auto"
@@ -729,14 +757,18 @@ function patternList(title, values, className) {
 }
 
 function renderPairResult(root, result) {
+  const en = isEn();
   const section = node("section", "g805-result");
   section.id = "g805-pair-result";
   const head = node("header", "g805-result-head");
   append(
     head,
-    node("span", "app-kicker", "结构事实 · 不做关系判决"),
-    node("h2", "", "双方命盘同频卡"),
-    node("p", "", "同频只表示结构相似、互补或摩擦，不代表关系结果。"),
+    node("span", "app-kicker", tr("结构事实 · 不做关系判决", "Structural Facts · No Verdicts")),
+    node("h2", "", tr("双方命盘同频卡", "Two-Chart Sync Card")),
+    node("p", "", tr(
+      "同频只表示结构相似、互补或摩擦，不代表关系结果。",
+      "Highlights structural alignment, complement, and friction — never a compatibility score.",
+    )),
   );
   section.append(head);
 
@@ -746,10 +778,13 @@ function renderPairResult(root, result) {
     ["B", result.pillars.b, result.day_master.b],
   ].forEach(([label, pillars, dayMaster]) => {
     const card = node("article", "g805-person-card");
+    const dmText = en
+      ? `Day Master ${I18N()?.stemEn(dayMaster) || dayMaster || "N/A"}`
+      : `日主 ${dayMaster || "未提供"}`;
     append(
       card,
-      node("span", "", `${label} 方`),
-      node("strong", "", `日主 ${dayMaster || "未提供"}`),
+      node("span", "", en ? `Person ${label}` : `${label} 方`),
+      node("strong", "", dmText),
       node(
         "p",
         "",
@@ -757,18 +792,18 @@ function renderPairResult(root, result) {
           pillars["年"],
           pillars["月"],
           pillars["日"],
-          pillars["时"] || "时柱未提供",
+          pillars["时"] || tr("时柱未提供", "Hour N/A"),
         ].join(" · "),
       ),
       node(
         "small",
         "",
-        `五行：${Object.entries(result.elements[label.toLowerCase()]).map(([key, value]) => `${key}${value}`).join(" · ")}`,
+        `${tr("五行：", "Elements: ")}${Object.entries(result.elements[label.toLowerCase()]).map(([key, value]) => `${elEn(key)} ${value}`).join(" · ")}`,
       ),
       node(
         "small",
         "",
-        `十神：年 ${result.ten_gods[label.toLowerCase()]["年"] || "未提供"} · 月 ${result.ten_gods[label.toLowerCase()]["月"] || "未提供"} · 时 ${result.ten_gods[label.toLowerCase()]["时"] || "未提供"}`,
+        `${tr("十神：", "Ten Gods: ")}${tr("年", "Y")} ${tgEn(result.ten_gods[label.toLowerCase()]["年"])} · ${tr("月", "M")} ${tgEn(result.ten_gods[label.toLowerCase()]["月"])} · ${tr("时", "H")} ${tgEn(result.ten_gods[label.toLowerCase()]["时"])}`,
       ),
     );
     columns.append(card);
@@ -778,33 +813,31 @@ function renderPairResult(root, result) {
   const patterns = node("div", "g805-pattern-grid");
   append(
     patterns,
-    patternList("相似", result.shared_patterns, "is-shared"),
-    patternList("互补", result.complementary_patterns, "is-complementary"),
-    patternList("摩擦条件", result.friction_patterns, "is-friction"),
-    patternList("可执行沟通动作", result.communication_actions, "is-action"),
+    patternList(tr("相似", "Shared Patterns"), result.shared_patterns, "is-shared"),
+    patternList(tr("互补", "Complementary"), result.complementary_patterns, "is-complementary"),
+    patternList(tr("摩擦条件", "Friction Points"), result.friction_patterns, "is-friction"),
+    patternList(tr("可执行沟通动作", "Practical Communication Steps"), result.communication_actions, "is-action"),
   );
   section.append(patterns);
 
   const facts = node("section", "g805-facts");
-  facts.append(node("h3", "", "可回查的命盘事实"));
+  facts.append(node("h3", "", tr("可回查的命盘事实", "Verifiable Chart Facts")));
   const factGridNode = node("div", "g805-fact-grid");
   ["A", "B"].forEach((label) => {
     const item = node("article");
     const fact = result.facts[label.toLowerCase()] || {};
-    const strengthLabel = {
-      strong: "偏旺",
-      weak: "偏弱",
-      balanced: "中和",
-    }[fact.strength] || "未提供";
+    const strengthLabel = en
+      ? ({ strong: "Strong", weak: "Yielding", balanced: "Balanced" }[fact.strength] || "N/A")
+      : ({ strong: "偏旺", weak: "偏弱", balanced: "中和" }[fact.strength] || "未提供");
     append(
       item,
-      node("strong", "", `${label} 方`),
-      node("p", "", `日柱：${fact.day_pillar || "未提供"}`),
-      node("p", "", `结构强弱：${strengthLabel}`),
+      node("strong", "", en ? `Person ${label}` : `${label} 方`),
+      node("p", "", `${tr("日柱：", "Day Pillar: ")}${fact.day_pillar || tr("未提供", "N/A")}`),
+      node("p", "", `${tr("结构强弱：", "Chart Balance: ")}${strengthLabel}`),
       node(
         "p",
         "",
-        `三刑：${fact.three_punishment ? "出现条件" : "未出现"}`,
+        `${tr("三刑：", "Three Punishments: ")}${fact.three_punishment ? tr("出现条件", "Present") : tr("未出现", "None")}`,
       ),
     );
     factGridNode.append(item);
@@ -815,13 +848,13 @@ function renderPairResult(root, result) {
   const evidence = node("section", "g805-evidence");
   append(
     evidence,
-    node("h3", "", "双方报告证据"),
+    node("h3", "", tr("双方报告证据", "Report Citations")),
     renderCitationList(result.citations, "pair"),
   );
   section.append(evidence);
 
   const actions = node("div", "g805-actions");
-  const full = node("button", "btn btn--primary", "打开完整双盘 13 维报告");
+  const full = node("button", "btn btn--primary", tr("打开完整双盘 13 维报告", "Open Full 13-Dimension Pair Report"));
   full.type = "button";
   full.id = "g805-open-pair";
   actions.append(full);
@@ -840,14 +873,14 @@ function renderPairResult(root, result) {
   full.addEventListener("click", async () => {
     if (G805.busy) return;
     const status = byId("g805-pair-status");
-    setStatus(status, "正在生成完整双盘报告…");
-    setBusy(full, true, "生成中…");
+    setStatus(status, tr("正在生成完整双盘报告…", "Generating full two-chart report..."));
+    setBusy(full, true, tr("生成中…", "Generating..."));
     try {
       const a = { ...result.restore_payload.a.birth, method: result.restore_payload.a.method };
       const b = { ...result.restore_payload.b.birth, method: result.restore_payload.b.method };
       const report = await requestJson("/api/pair13", {
         method: "POST",
-        body: { a, b, method: a.method, lang: "zh" },
+        body: { a, b, method: a.method, lang: curLang() },
       });
       const bridge = window.__G6C_G801_BRIDGE__;
       if (!bridge?.restoreCloudReport) {
@@ -872,13 +905,13 @@ function renderPair(root) {
   root.replaceChildren();
   intro(
     root,
-    "同频对照 · 工具",
-    "双人干支同频速查",
-    "只解释相处差异，不给关系打分",
+    tr("同频对照 · 工具", "Two-Chart Sync Tool"),
+    tr("双人干支同频速查", "Two-Chart Sync Lookup"),
+    tr("只解释相处差异，不给关系打分", "Compare structural alignment and differences without compatibility scores."),
   );
   crumbs(root, [
-    { label: "工具与课程", href: "/preview/g6c/tools" },
-    { label: "双人同频" },
+    { label: tr("工具与课程", "Tools & Academy"), href: "/preview/g6c/tools" },
+    { label: tr("双人同频", "Two-Chart Sync") },
   ]);
 
   const current = currentPair();
@@ -887,19 +920,22 @@ function renderPair(root) {
   const head = node("header");
   append(
     head,
-    node("h2", "", "双方出生信息"),
-    node("p", "", "请完整填写双方出生日期、出生时间与出生地点；若当前会话已排过真实双盘会自动带入。"),
+    node("h2", "", tr("双方出生信息", "Birth Details for Both People")),
+    node("p", "", tr(
+      "请完整填写双方出生日期、出生时间与出生地点；若当前会话已排过真实双盘会自动带入。",
+      "Enter solar birth date, birth time, and birthplace for both people; auto-filled if you already ran a pair report in this session.",
+    )),
   );
   form.append(head);
   ["a", "b"].forEach((prefix) => {
     const fieldset = node("fieldset", "g805-person-fields");
-    fieldset.append(node("legend", "", `${prefix.toUpperCase()} 方`));
+    fieldset.append(node("legend", "", isEn() ? `Person ${prefix.toUpperCase()}` : `${prefix.toUpperCase()} 方`));
     fieldset.append(
       birthFields(current[prefix], `pair-${prefix}`),
     );
     form.append(fieldset);
   });
-  const submit = node("button", "btn btn--primary", "查看同频事实");
+  const submit = node("button", "btn btn--primary", tr("查看同频事实", "Compare Charts"));
   submit.type = "submit";
   const actions = node("div", "g805-actions");
   actions.append(submit);
@@ -914,28 +950,29 @@ function renderPair(root) {
     const a = readBirth("pair-a", "female");
     const b = readBirth("pair-b", "male");
     if (!a.d || !a.t) {
-      setStatus(status, "请完整填写 A 方的出生日期与出生时间（八字须四柱齐全）。", true);
+      setStatus(status, tr("请完整填写 A 方的出生日期与出生时间（八字须四柱齐全）。", "Please enter Person A's birth date and birth time (all four pillars required)."), true);
       byId(!a.d ? "g805-pair-a-date" : "g805-pair-a-time").focus();
       return;
     }
     if (!b.d || !b.t) {
-      setStatus(status, "请完整填写 B 方的出生日期与出生时间（八字须四柱齐全）。", true);
+      setStatus(status, tr("请完整填写 B 方的出生日期与出生时间（八字须四柱齐全）。", "Please enter Person B's birth date and birth time (all four pillars required)."), true);
       byId(!b.d ? "g805-pair-b-date" : "g805-pair-b-time").focus();
       return;
     }
-    setStatus(status, "正在核对双方四柱与报告证据…");
-    setBusy(submit, true, "核对中…");
+    setStatus(status, tr("正在核对双方四柱与报告证据…", "Comparing both charts and report citations..."));
+    setBusy(submit, true, tr("核对中…", "Comparing..."));
     try {
       const result = await requestJson("/api/g8-05/pair-sync", {
         method: "POST",
         body: {
           a: { birth: a, method: methodFor(a, "a") },
           b: { birth: b, method: methodFor(b, "b") },
+          lang: curLang(),
         },
       });
       byId("g805-pair-result")?.remove();
       renderPairResult(root, result);
-      setStatus(status, "已生成事实型同频卡。");
+      setStatus(status, tr("已生成事实型同频卡。", "Fact-based sync card generated."));
       byId("g805-pair-result").scrollIntoView({
         behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
           ? "auto"
@@ -954,9 +991,12 @@ function renderTools(root) {
   root.replaceChildren();
   intro(
     root,
-    "免费工具与课程",
-    "把命盘事实用在日常阅读里",
-    "三项免费工具共用同一套真实排盘、十三维报告和证据链。没有登录墙、次数墙或付费解锁。",
+    tr("免费工具与课程", "Free Tools & Academy"),
+    tr("把命盘事实用在日常阅读里", "Apply Chart Facts to Everyday Reading"),
+    tr(
+      "三项免费工具共用同一套真实排盘、十三维报告和证据链。没有登录墙、次数墙或付费解锁。",
+      "Three free tools powered by the same Four Pillars engine, 13-dimension report, and classical citation chain. No login walls or paywalls.",
+    ),
   );
 
   const grid = node("div", "g805-tool-grid");
@@ -964,23 +1004,32 @@ function renderTools(root) {
     {
       href: "/preview/g6c/tools/rhythm",
       number: "01",
-      title: "节气节律速查",
-      text: "查看此刻四柱、当前大运、流年与下一节令，回到报告核对观察线索。",
-      meta: "精确节令 · 不输出吉凶分数",
+      title: tr("节气节律速查", "Solar Term Rhythm"),
+      text: tr(
+        "查看此刻四柱、当前大运、流年与下一节令，回到报告核对观察线索。",
+        "Check query-time Four Pillars, current Luck Cycle, annual pillar, and countdown to the next solar term.",
+      ),
+      meta: tr("精确节令 · 不输出吉凶分数", "Exact Solar Terms · No Luck Scores"),
     },
     {
       href: "/preview/g6c/tools/pair-sync",
       number: "02",
-      title: "双人干支同频",
-      text: "并排查看双方日主、四柱、相似、互补与摩擦条件，再进入完整双盘报告。",
-      meta: "事实对照 · 不做关系判决",
+      title: tr("双人干支同频", "Two-Chart Sync"),
+      text: tr(
+        "并排查看双方日主、四柱、相似、互补与摩擦条件，再进入完整双盘报告。",
+        "Compare two charts side by side across Day Masters, Five Elements, alignment, friction, and practical communication steps.",
+      ),
+      meta: tr("事实对照 · 不做关系判决", "Structural Comparison · No Verdicts"),
     },
     {
       href: "/preview/g6c/academy",
       number: "03",
-      title: "子平实战学院",
-      text: "24 节原创课程，从看懂四柱、读懂报告到证据审计，每节都有练习和答案。",
-      meta: "三阶段 · 14,000+ 原创中文字",
+      title: tr("子平实战学院", "Ziping Academy (Chinese)"),
+      text: tr(
+        "24 节原创课程，从看懂四柱、读懂报告到证据审计，每节都有练习和答案。",
+        "24 original long-form Bazi study lessons with exercises and source audits (currently written in Simplified Chinese).",
+      ),
+      meta: tr("三阶段 · 14,000+ 原创中文字", "3 Stages · Currently Chinese Edition"),
     },
   ].forEach((item) => {
     const card = node("a", "g805-tool-card");
@@ -991,7 +1040,7 @@ function renderTools(root) {
       node("h2", "", item.title),
       node("p", "", item.text),
       node("small", "", item.meta),
-      node("b", "", "进入 →"),
+      node("b", "", tr("进入 →", "Open →")),
     );
     grid.append(card);
   });
@@ -1000,9 +1049,12 @@ function renderTools(root) {
   const route = node("section", "g805-route-strip");
   append(
     route,
-    node("strong", "", "推荐学习路线"),
-    node("p", "", "先看四柱与十神，再学习正文解读和古籍依据，最后用单盘、双盘案例做独立复核。"),
-    node("a", "", "从第 1 课开始"),
+    node("strong", "", tr("推荐学习路线", "Suggested Study Path")),
+    node("p", "", tr(
+      "先看四柱与十神，再学习正文解读和古籍依据，最后用单盘、双盘案例做独立复核。",
+      "Start with Four Pillars & Ten Gods, explore classical citations, then compare single and two-chart readings.",
+    )),
+    node("a", "", tr("从第 1 课开始", "Start Lesson 1 (ZH)")),
   );
   route.querySelector("a").href = "/preview/g6c/academy/four-pillars-map";
   root.append(route);
@@ -1039,9 +1091,12 @@ async function renderCatalog(root) {
     root.replaceChildren();
     intro(
       root,
-      "实战课程",
-      "从四柱事实走到独立复核",
-      "24 节原创课程，每节包含目标、案例、术语、练习、答案、证据链接和安全边界。进度只保存在当前浏览器。",
+      tr("实战课程", "Ziping Academy (Chinese Edition)"),
+      tr("从四柱事实走到独立复核", "24 Original Four Pillars Lessons (Chinese)"),
+      tr(
+        "24 节原创课程，每节包含目标、案例、术语、练习、答案、证据链接和安全边界。进度只保存在当前浏览器。",
+        "These 24 long-form study lessons are currently published in Simplified Chinese. All charting, 13-dimension reports, rhythm, and sync tools above are fully bilingual.",
+      ),
     );
     const summary = node("div", "g805-academy-summary");
     append(
@@ -1264,6 +1319,7 @@ function renderCurrent() {
 }
 
 window.addEventListener("g805:render", renderCurrent);
+window.addEventListener("ziping:langchange", renderCurrent);
 document.addEventListener("click", (event) => {
   if (event.target.closest('a[href^="/preview/g6c/tools"], a[href^="/preview/g6c/academy"]')) {
     closeMobileNav();
