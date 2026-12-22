@@ -76,6 +76,7 @@ This project is for learning about traditional culture. It is not medical, legal
 
 ## Status
 
+- `v0.1.1`: birth date, time and place are required for a chart; prefilled sample values and automatic sample-report loading are removed; the fixed home example is only a teaching sample.
 - `v0.1.0`: public runtime code, classical evidence corpus, deployment templates and backup tool.
 - Next: full regression tests and CI, further data releases, and more documentation. Suggestions are welcome in Discussions.
 
