@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>What happens after you order — Two Charts</title>
+<style>
+  :root{--bg:#0E0C16;--card:#1A1626;--line:#2E2740;--ink:#F4F0FA;--dim:#9C93B5;--gold:#E8A25C;--gold2:#F5C88F;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(120% 50% at 50% -8%,#241C3A 0%,var(--bg) 55%) fixed,var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;line-height:1.72;padding-bottom:52px}
+  .wrap{max-width:580px;margin:0 auto;padding:0 22px}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0 4px;font-size:12px;letter-spacing:.12em;color:var(--dim)}
+  .nav a{color:var(--dim);text-decoration:none}
+  h1{font-size:27px;line-height:1.28;font-weight:800;margin-top:22px;letter-spacing:-.4px}
+  .sub{margin-top:10px;color:var(--dim);font-size:14.5px;max-width:46ch}
+  .ok{display:none;background:linear-gradient(180deg,#1F3A2C,#16241F);border:1px solid #2E5A42;border-radius:16px;padding:18px 18px;margin-top:22px}
+  .ok .t{font-size:12px;letter-spacing:2px;color:#9BE3B4}
+  .ok .r{font-size:22px;font-weight:800;margin-top:4px;letter-spacing:.5px}
+  .ok p{font-size:13.5px;color:#C8DCCF;margin-top:6px}
+  h2{font-size:13px;letter-spacing:2px;color:var(--gold2);margin:34px 0 12px;font-weight:600}
+  .tl{border-left:1px solid var(--line);margin-left:6px;padding-left:20px}
+  .tl .i{position:relative;margin-bottom:18px;font-size:14.5px;color:#DCD6EA}
+  .tl .i:before{content:'';position:absolute;left:-25px;top:9px;width:9px;height:9px;border-radius:50%;background:#3A3150;border:1px solid #5A4A70}
+  .tl .i b{color:#fff;display:block;font-size:13px;letter-spacing:.4px;margin-bottom:3px}
+  .tl .i.now:before{background:var(--gold);border-color:var(--gold2);box-shadow:0 0 12px rgba(232,162,92,.6)}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px;margin-bottom:10px}
+  .box b{display:block;font-size:14px;margin-bottom:4px}
+  .box p{font-size:13.5px;color:#C3BBD6}
+  .cta{display:block;width:100%;margin:30px 0 10px;padding:17px;border-radius:14px;text-align:center;text-decoration:none;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241300;font-size:16px;font-weight:800}
+  .fine{text-align:center;font-size:12px;color:var(--dim)}
+  .foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:#6F6788;text-align:center;line-height:1.85}
+  .foot a{color:#8C82A8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="nav">
+    <a href="/en">← TWO CHARTS</a>
+    <a href="/sample">SAMPLE</a>
+  </div>
+
+  <div class="ok" id="ok">
+    <div class="t">ORDER RECEIVED</div>
+    <div class="r" id="ref">—</div>
+    <p>Both charts are in. Your reading goes to the person who writes these, and you get one email with a private link. Nothing else is charged, and nothing else is sent.</p>
+  </div>
+
+  <h1 id="h1">What happens after you order.</h1>
+  <div class="sub" id="sub">Written down here so you can hold us to it: who writes it, how long it takes, how it arrives, and what happens if it is wrong for you.</div>
+
+  <h2>THE NEXT 24 HOURS</h2>
+  <div class="tl">
+    <div class="i now"><b>Now</b>Your order is queued with a reference number. Nothing else is asked of you.</div>
+    <div class="i"><b>Within a few hours</b>The engine scores both charts against 430 written rules — six dimensions, and the clashes between them.</div>
+    <div class="i"><b>Then a person writes it</b>One of us reads the output against both charts, cuts what does not fit, and writes the report out by hand. About 1,300 words. This is the part that takes the day.</div>
+    <div class="i"><b>Within 24 hours</b>You get one email: a private link, no login. It opens on a phone. Read it, keep it, or forward it to the other person.</div>
+    <div class="i"><b>Seven days later</b>If it did not describe you, you say so and it is refunded. You keep the reading either way.</div>
+  </div>
+
+  <h2>THE DETAILS PEOPLE ASK ABOUT</h2>
+  <div class="box"><b>“What if I don't know a birth time?”</b><p>Send it anyway. The reading says which sections are narrower without an hour, and it does not invent a birth time to fill the gap. A missing hour narrows the timing; it does not break the six dimensions.</p></div>
+  <div class="box"><b>“Do I need an account?”</b><p>No. There is no account, no app, and no password. The link is the product.</p></div>
+  <div class="box"><b>“Is this a subscription?”</b><p>No. One reading, one payment, once. There is no upgrade, no renewal, and no card on file to charge later.</p></div>
+  <div class="box"><b>“What happens to our birth details?”</b><p>They are used to build the reading and deleted within 30 days. No trackers on this site, no third-party analytics, no advertising pixels.</p></div>
+  <div class="box"><b>“What if you can't make the 24 hours?”</b><p>You get an email with a real time instead of an apology, and you can cancel for a full refund at that point. We cap the queue at ten readings a day so that the 24 hours stays true.</p></div>
+  <div class="box"><b>“Is it going to tell me to break up?”</b><p>No. It describes a pattern and gives you three things to try. It will tell you where the structure is weak, because that is what you are paying for, but it does not issue verdicts on your relationship.</p></div>
+
+  <h2>PAYMENT, HONESTLY</h2>
+  <div class="box" id="payBox"><b>Cards are not switched on yet.</b><p>That is a real limitation, not a marketing line. The founding ten are free — the first ten readings we deliver. After that a reading is $19, once. Nobody is ever charged without being asked in plain language first.</p></div>
+  <div class="box"><b>“What do you want back?”</b><p>One honest sentence after you read it: which part landed, which part missed. That is the whole price of a free reading, and it is the only thing we use your reply for — we will not quote you anywhere without asking.</p></div>
+
+  <a class="cta" href="/sample">Read a full sample while you wait</a>
+  <div class="fine">Same length, same structure, same sources as yours will be.</div>
+
+  <div class="foot">
+    Two Charts · written by hand, one reading at a time.<br>
+    Not medical, legal, or financial advice. Reflection and entertainment only.<br>
+    <a href="/en">Home</a> · <a href="/order">Order</a>
+  </div>
+
+</div>
+<script>
+(function(){
+  fetch('/api/claims').then(function(r){ return r.json(); }).then(function(j){
+    if (j && typeof j.free_left === 'number' && j.free_left <= 0) {
+      document.getElementById('payBox').innerHTML =
+        '<b>Cards are on.</b><p>A reading is $19, once — no subscription, no renewal, and nobody is ever charged without being asked in plain language first.</p>';
+    }
+  }).catch(function(){});
+})();
+(function(){
+  var m = location.search.match(/[?&]ref=([A-Za-z0-9\-]{4,24})/);
+  if (m) {
+    document.getElementById('ok').style.display = 'block';
+    document.getElementById('ref').textContent = m[1];
+    document.getElementById('h1').textContent = 'Your reading is in the queue.';
+    document.getElementById('sub').textContent = 'Here is exactly what happens next, including the part where you get your money back if it misses.';
+    window.scrollTo(0, 0);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+ "pairs": 169,
+ "unique_full_texts": 169,
+ "max_identical_full_text": 1,
+ "tiers": {
+  "mixed": 44,
+  "watch": 28,
+  "quiet": 53,
+  "strongest": 10,
+  "solid": 34
+ },
+ "words_min_median_max": [
+  120,
+  169,
+  361
+ ],
+ "paragraph_variants": 238,
+ "most_repeated_paragraph_count": 54
+}

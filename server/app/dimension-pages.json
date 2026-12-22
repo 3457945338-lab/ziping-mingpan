@@ -1,0 +1,2162 @@
+[
+  {
+    "page_id": "D01-CLASHES",
+    "title": "How Clashes, Harms and Punishments Change Life Overview",
+    "slug": "/life-overview/clashes",
+    "hub": "life-overview",
+    "file": "life-overview/clashes.html",
+    "description": "A clash is not a fixed disaster. In bazi, clash describes movement between positions that are supposed to hold different functions.",
+    "source": "content/dimensions/D01-CLASHES.md"
+  },
+  {
+    "page_id": "D01-COMBINATIONS",
+    "title": "How Combinations Change Life Overview",
+    "slug": "/life-overview/combinations",
+    "hub": "life-overview",
+    "file": "life-overview/combinations.html",
+    "description": "A combination is not a small lucky symbol added to a chart.",
+    "source": "content/dimensions/D01-COMBINATIONS.md"
+  },
+  {
+    "page_id": "D01-DM-BING",
+    "title": "Bing Fire Day Master in Life Overview",
+    "slug": "/life-overview/bing-day-master",
+    "hub": "life-overview",
+    "file": "life-overview/bing-day-master.html",
+    "description": "Bing Fire is the sun: visible, directional, and difficult to keep entirely private.",
+    "source": "content/dimensions/D01-DM-BING.md"
+  },
+  {
+    "page_id": "D01-DM-DING",
+    "title": "Ding Fire Day Master in Life Overview",
+    "slug": "/life-overview/ding-day-master",
+    "hub": "life-overview",
+    "file": "life-overview/ding-day-master.html",
+    "description": "Ding Fire is the lamp rather than the sun. Its light is concentrated, intimate, and useful for seeing one room clearly.",
+    "source": "content/dimensions/D01-DM-DING.md"
+  },
+  {
+    "page_id": "D01-DM-GENG",
+    "title": "Geng Metal Day Master in Life Overview",
+    "slug": "/life-overview/geng-day-master",
+    "hub": "life-overview",
+    "file": "life-overview/geng-day-master.html",
+    "description": "Geng Metal is raw metal before it has been polished into a delicate object.",
+    "source": "content/dimensions/D01-DM-GENG.md"
+  },
+  {
+    "page_id": "D01-DM-GUI",
+    "title": "Gui Water Day Master in Life Overview",
+    "slug": "/life-overview/gui-day-master",
+    "hub": "life-overview",
+    "file": "life-overview/gui-day-master.html",
+    "description": "Gui Water is mist, dew, and fine rain. It works through atmosphere rather than force, reaching what a direct stream might miss.",
+    "source": "content/dimensions/D01-DM-GUI.md"
+  },
+  {
+    "page_id": "D01-DM-JI",
+    "title": "Ji Earth Day Master in Life Overview",
+    "slug": "/life-overview/ji-day-master",
+    "hub": "life-overview",
+    "file": "life-overview/ji-day-master.html",
+    "description": "Ji Earth is cultivated soil. It is not the mountain in the distance but the garden bed, the kitchen table, and the ground that has been prepared for something to grow.",
+    "source": "content/dimensions/D01-DM-JI.md"
+  },
+  {
+    "page_id": "D01-DM-JIA",
+    "title": "Jia Wood Day Master in Life Overview",
+    "slug": "/life-overview/jia-day-master",
+    "hub": "life-overview",
+    "file": "life-overview/jia-day-master.html",
+    "description": "Jia Wood is the upright tree. In a life overview, that image points less to ambition than to the need for a direction that can survive changing weather.",
+    "source": "content/dimensions/D01-DM-JIA.md"
+  },
+  {
+    "page_id": "D01-DM-REN",
+    "title": "Ren Water Day Master in Life Overview",
+    "slug": "/life-overview/ren-day-master",
+    "hub": "life-overview",
+    "file": "life-overview/ren-day-master.html",
+    "description": "Ren Water is the broad river: moving, connecting, and large enough to hold many possibilities at once.",
+    "source": "content/dimensions/D01-DM-REN.md"
+  },
+  {
+    "page_id": "D01-DM-WU",
+    "title": "Wu Earth Day Master in Life Overview",
+    "slug": "/life-overview/wu-day-master",
+    "hub": "life-overview",
+    "file": "life-overview/wu-day-master.html",
+    "description": "Wu Earth is the mountain, the high bank, and the ground that other structures depend on.",
+    "source": "content/dimensions/D01-DM-WU.md"
+  },
+  {
+    "page_id": "D01-DM-XIN",
+    "title": "Xin Metal Day Master in Life Overview",
+    "slug": "/life-overview/xin-day-master",
+    "hub": "life-overview",
+    "file": "life-overview/xin-day-master.html",
+    "description": "Xin Metal is refined metal: a small object, a fine edge, or a surface that reveals whether the work has been done with care.",
+    "source": "content/dimensions/D01-DM-XIN.md"
+  },
+  {
+    "page_id": "D01-DM-YI",
+    "title": "Yi Wood Day Master in Life Overview",
+    "slug": "/life-overview/yi-day-master",
+    "hub": "life-overview",
+    "file": "life-overview/yi-day-master.html",
+    "description": "Yi Wood is the climbing plant, the vine that finds a route through what is already there.",
+    "source": "content/dimensions/D01-DM-YI.md"
+  },
+  {
+    "page_id": "D01-EMPTY",
+    "title": "What an Empty Life Palace Means for Life Overview",
+    "slug": "/life-overview/empty",
+    "hub": "life-overview",
+    "file": "life-overview/empty.html",
+    "description": "An empty Life Palace does not mean that the person has no identity, no direction or a weaker life.",
+    "source": "content/dimensions/D01-empty.md"
+  },
+  {
+    "page_id": "D01-OVERVIEW",
+    "title": "Life Overview: What the Life Palace Actually Describes",
+    "slug": "/life-overview/overview",
+    "hub": "life-overview",
+    "file": "life-overview/overview.html",
+    "description": "The Life Palace is the place where a traditional Zi Wei Dou Shu reading begins.",
+    "source": "content/dimensions/D01-life-overview.md"
+  },
+  {
+    "page_id": "D01-LUCK-CYCLES",
+    "title": "How Major Luck and Annual Cycles Change Life Overview",
+    "slug": "/life-overview/luck-cycles",
+    "hub": "life-overview",
+    "file": "life-overview/luck-cycles.html",
+    "description": "A major luck cycle is a ten-year background, not a single event waiting to happen. It changes which functions become easier, louder or more expensive over time.",
+    "source": "content/dimensions/D01-LUCK-CYCLES.md"
+  },
+  {
+    "page_id": "D01-MISREADINGS",
+    "title": "Three Common Misreadings About Life Overview",
+    "slug": "/life-overview/misreadings",
+    "hub": "life-overview",
+    "file": "life-overview/misreadings.html",
+    "description": "Life Overview paragraphs are often written with more certainty than a symbolic chart can support.",
+    "source": "content/dimensions/D01-misreadings.md"
+  },
+  {
+    "page_id": "D01-SHENSHA",
+    "title": "How Shensha Change Life Overview",
+    "slug": "/life-overview/shensha",
+    "hub": "life-overview",
+    "file": "life-overview/shensha.html",
+    "description": "Shensha are auxiliary symbols in bazi.",
+    "source": "content/dimensions/D01-SHENSHA.md"
+  },
+  {
+    "page_id": "D01-TRANSFORMATIONS",
+    "title": "What Transformations Change in Life Overview",
+    "slug": "/life-overview/transformations",
+    "hub": "life-overview",
+    "file": "life-overview/transformations.html",
+    "description": "The Four Transformations are among the most misunderstood parts of Zi Wei Dou Shu. They are often reduced to good and bad keywords: wealth, power, reputation and blockage.",
+    "source": "content/dimensions/D01-transformations.md"
+  },
+  {
+    "page_id": "D01-TRIAD",
+    "title": "How the Opposite Palace Changes Life Overview",
+    "slug": "/life-overview/triad",
+    "hub": "life-overview",
+    "file": "life-overview/triad.html",
+    "description": "The Life Palace is never read alone.",
+    "source": "content/dimensions/D01-triad.md"
+  },
+  {
+    "page_id": "D01-USEFUL-GOD",
+    "title": "What the Useful God Changes in Life Overview",
+    "slug": "/life-overview/useful-god",
+    "hub": "life-overview",
+    "file": "life-overview/useful-god.html",
+    "description": "The useful god is often described as the element a chart needs most, but that sentence is too simple.",
+    "source": "content/dimensions/D01-USEFUL-GOD.md"
+  },
+  {
+    "page_id": "D02-CLASHES",
+    "title": "How Clashes, Harms and Punishments Change Personality & Patterns",
+    "slug": "/personality/clashes",
+    "hub": "personality",
+    "file": "personality/clashes.html",
+    "description": "In a personality reading, clashes and punishments often describe the point where two usual responses cannot both remain comfortable.",
+    "source": "content/dimensions/D02-CLASHES.md"
+  },
+  {
+    "page_id": "D02-COMBINATIONS",
+    "title": "How Combinations Change Personality & Patterns",
+    "slug": "/personality/combinations",
+    "hub": "personality",
+    "file": "personality/combinations.html",
+    "description": "In a personality reading, combinations show how qualities become linked.",
+    "source": "content/dimensions/D02-COMBINATIONS.md"
+  },
+  {
+    "page_id": "D02-DM-BING",
+    "title": "Bing Fire Day Master in Personality & Patterns",
+    "slug": "/personality/bing-day-master",
+    "hub": "personality",
+    "file": "personality/bing-day-master.html",
+    "description": "Bing Fire is the visible sun. Its symbolic character is not only warmth but illumination: making something clear enough for a group to see.",
+    "source": "content/dimensions/D02-DM-BING.md"
+  },
+  {
+    "page_id": "D02-DM-DING",
+    "title": "Ding Fire Day Master in Personality & Patterns",
+    "slug": "/personality/ding-day-master",
+    "hub": "personality",
+    "file": "personality/ding-day-master.html",
+    "description": "Ding Fire is the small flame that makes one room usable.",
+    "source": "content/dimensions/D02-DM-DING.md"
+  },
+  {
+    "page_id": "D02-DM-GENG",
+    "title": "Geng Metal Day Master in Personality & Patterns",
+    "slug": "/personality/geng-day-master",
+    "hub": "personality",
+    "file": "personality/geng-day-master.html",
+    "description": "Geng Metal is raw metal: an edge, a decision, and the point at which ambiguity can no longer be politely ignored.",
+    "source": "content/dimensions/D02-DM-GENG.md"
+  },
+  {
+    "page_id": "D02-DM-GUI",
+    "title": "Gui Water Day Master in Personality & Patterns",
+    "slug": "/personality/gui-day-master",
+    "hub": "personality",
+    "file": "personality/gui-day-master.html",
+    "description": "Gui Water is mist and fine rain: a presence that works through atmosphere rather than force. In a personality reading, it often describes acute noticing.",
+    "source": "content/dimensions/D02-DM-GUI.md"
+  },
+  {
+    "page_id": "D02-DM-JI",
+    "title": "Ji Earth Day Master in Personality & Patterns",
+    "slug": "/personality/ji-day-master",
+    "hub": "personality",
+    "file": "personality/ji-day-master.html",
+    "description": "Ji Earth is cultivated soil: the ground that has been prepared, watered, and made ready for use. In a personality reading, it often describes a pattern of practical anticipation.",
+    "source": "content/dimensions/D02-DM-JI.md"
+  },
+  {
+    "page_id": "D02-DM-JIA",
+    "title": "Jia Wood Day Master in Personality & Patterns",
+    "slug": "/personality/jia-day-master",
+    "hub": "personality",
+    "file": "personality/jia-day-master.html",
+    "description": "Jia Wood is the upright tree: a shape that reaches upward while depending on roots, soil, and weather.",
+    "source": "content/dimensions/D02-DM-JIA.md"
+  },
+  {
+    "page_id": "D02-DM-REN",
+    "title": "Ren Water Day Master in Personality & Patterns",
+    "slug": "/personality/ren-day-master",
+    "hub": "personality",
+    "file": "personality/ren-day-master.html",
+    "description": "Ren Water is the broad river. Its personality image is movement with range: scanning the field, connecting possibilities, and keeping enough flow to respond when conditions change.",
+    "source": "content/dimensions/D02-DM-REN.md"
+  },
+  {
+    "page_id": "D02-DM-WU",
+    "title": "Wu Earth Day Master in Personality & Patterns",
+    "slug": "/personality/wu-day-master",
+    "hub": "personality",
+    "file": "personality/wu-day-master.html",
+    "description": "Wu Earth is the mountain and the stable bank.",
+    "source": "content/dimensions/D02-DM-WU.md"
+  },
+  {
+    "page_id": "D02-DM-XIN",
+    "title": "Xin Metal Day Master in Personality & Patterns",
+    "slug": "/personality/xin-day-master",
+    "hub": "personality",
+    "file": "personality/xin-day-master.html",
+    "description": "Xin Metal is refined metal: a fine edge, a crafted surface, and the ability to notice the difference between something made with care and something merely completed.",
+    "source": "content/dimensions/D02-DM-XIN.md"
+  },
+  {
+    "page_id": "D02-DM-YI",
+    "title": "Yi Wood Day Master in Personality & Patterns",
+    "slug": "/personality/yi-day-master",
+    "hub": "personality",
+    "file": "personality/yi-day-master.html",
+    "description": "Yi Wood is the climbing plant that finds a route through an existing structure.",
+    "source": "content/dimensions/D02-DM-YI.md"
+  },
+  {
+    "page_id": "D02-EMPTY",
+    "title": "What an Empty Life Palace Means for Personality & Patterns",
+    "slug": "/personality/empty",
+    "hub": "personality",
+    "file": "personality/empty.html",
+    "description": "An empty Life Palace can make a personality reading feel impossible. If no major star sits in the palace, what is there to describe?",
+    "source": "content/dimensions/D02-empty.md"
+  },
+  {
+    "page_id": "D02-LUCK-CYCLES",
+    "title": "How Major Luck and Annual Cycles Change Personality & Patterns",
+    "slug": "/personality/luck-cycles",
+    "hub": "personality",
+    "file": "personality/luck-cycles.html",
+    "description": "Personality is not fixed by a decade. A major luck cycle changes which part of the character gets more practice or pressure.",
+    "source": "content/dimensions/D02-LUCK-CYCLES.md"
+  },
+  {
+    "page_id": "D02-MISREADINGS",
+    "title": "Three Common Misreadings About Personality & Patterns",
+    "slug": "/personality/misreadings",
+    "hub": "personality",
+    "file": "personality/misreadings.html",
+    "description": "Personality readings become popular because a vivid sentence can feel uncannily accurate. The same quality also makes them easy to misuse.",
+    "source": "content/dimensions/D02-misreadings.md"
+  },
+  {
+    "page_id": "D02-OVERVIEW",
+    "title": "Personality & Patterns: What the Life Palace Actually Describes",
+    "slug": "/personality/overview",
+    "hub": "personality",
+    "file": "personality/overview.html",
+    "description": "A personality reading becomes useful when it describes a sequence: what happens before a person reacts, how the reaction protects them, and what it costs afterward.",
+    "source": "content/dimensions/D02-personality.md"
+  },
+  {
+    "page_id": "D02-SHENSHA",
+    "title": "How Shensha Change Personality & Patterns",
+    "slug": "/personality/shensha",
+    "hub": "personality",
+    "file": "personality/shensha.html",
+    "description": "Shensha do not turn a person into a fixed character type. A Peach Blossom marker does not make someone flirtatious, and Canopy does not make someone antisocial.",
+    "source": "content/dimensions/D02-SHENSHA.md"
+  },
+  {
+    "page_id": "D02-TRANSFORMATIONS",
+    "title": "What Transformations Change in Personality & Patterns",
+    "slug": "/personality/transformations",
+    "hub": "personality",
+    "file": "personality/transformations.html",
+    "description": "The Four Transformations can make one part of a personality pattern louder. They do not replace the person with a new one.",
+    "source": "content/dimensions/D02-transformations.md"
+  },
+  {
+    "page_id": "D02-TRIAD",
+    "title": "How the Opposite Palace Changes Personality & Patterns",
+    "slug": "/personality/triad",
+    "hub": "personality",
+    "file": "personality/triad.html",
+    "description": "Personality is often described as if it stays the same everywhere.",
+    "source": "content/dimensions/D02-triad.md"
+  },
+  {
+    "page_id": "D02-USEFUL-GOD",
+    "title": "What the Useful God Changes in Personality & Patterns",
+    "slug": "/personality/useful-god",
+    "hub": "personality",
+    "file": "personality/useful-god.html",
+    "description": "The useful god does not replace personality. It shows which conditions help a person's natural style stay flexible under pressure.",
+    "source": "content/dimensions/D02-USEFUL-GOD.md"
+  },
+  {
+    "page_id": "D03-CLASHES",
+    "title": "How Clashes, Harms and Punishments Change Love & Intimacy",
+    "slug": "/love/clashes",
+    "hub": "love",
+    "file": "love/clashes.html",
+    "description": "In love, a clash can describe two legitimate needs pulling against each other: closeness and space, family loyalty and partnership, security and freedom.",
+    "source": "content/dimensions/D03-CLASHES.md"
+  },
+  {
+    "page_id": "D03-COMBINATIONS",
+    "title": "How Combinations Change Love & Intimacy",
+    "slug": "/love/combinations",
+    "hub": "love",
+    "file": "love/combinations.html",
+    "description": "A relationship combination should not be read as proof that two people are destined to stay together. In bazi, combinations describe how chart functions connect.",
+    "source": "content/dimensions/D03-COMBINATIONS.md"
+  },
+  {
+    "page_id": "D03-DM-BING",
+    "title": "Bing Fire Day Master in Love & Intimacy",
+    "slug": "/love/bing-day-master",
+    "hub": "love",
+    "file": "love/bing-day-master.html",
+    "description": "Bing Fire is the sun: visible, generous, warming and difficult to hide.",
+    "source": "content/dimensions/D03-DM-BING.md"
+  },
+  {
+    "page_id": "D03-DM-DING",
+    "title": "Ding Fire Day Master in Love & Intimacy",
+    "slug": "/love/ding-day-master",
+    "hub": "love",
+    "file": "love/ding-day-master.html",
+    "description": "Ding Fire is a lamp, candle or focused flame rather than the open sun. The image points to concentration, subtle warmth and a light that changes a room by being placed with care.",
+    "source": "content/dimensions/D03-DM-DING.md"
+  },
+  {
+    "page_id": "D03-DM-GENG",
+    "title": "Geng Metal Day Master in Love & Intimacy",
+    "slug": "/love/geng-day-master",
+    "hub": "love",
+    "file": "love/geng-day-master.html",
+    "description": "Geng Metal is raw metal, axe and unrefined edge. The image suggests directness, decision, boundary and the capacity to cut away what has become false.",
+    "source": "content/dimensions/D03-DM-GENG.md"
+  },
+  {
+    "page_id": "D03-DM-GUI",
+    "title": "Gui Water Day Master in Love & Intimacy",
+    "slug": "/love/gui-day-master",
+    "hub": "love",
+    "file": "love/gui-day-master.html",
+    "description": "Gui Water is rain, mist, dew and the smallest water that still reaches everything.",
+    "source": "content/dimensions/D03-DM-GUI.md"
+  },
+  {
+    "page_id": "D03-DM-JI",
+    "title": "Ji Earth Day Master in Love & Intimacy",
+    "slug": "/love/ji-day-master",
+    "hub": "love",
+    "file": "love/ji-day-master.html",
+    "description": "Ji Earth is cultivated soil, the ground that receives seed and responds to care.",
+    "source": "content/dimensions/D03-DM-JI.md"
+  },
+  {
+    "page_id": "D03-DM-JIA",
+    "title": "Jia Wood Day Master in Love & Intimacy",
+    "slug": "/love/jia-day-master",
+    "hub": "love",
+    "file": "love/jia-day-master.html",
+    "description": "Jia Wood is traditionally described as upright growth: the tree that reaches for light while remaining rooted.",
+    "source": "content/dimensions/D03-DM-JIA.md"
+  },
+  {
+    "page_id": "D03-DM-REN",
+    "title": "Ren Water Day Master in Love & Intimacy",
+    "slug": "/love/ren-day-master",
+    "hub": "love",
+    "file": "love/ren-day-master.html",
+    "description": "Ren Water is a large river or sea: moving, connective and difficult to contain in one shape.",
+    "source": "content/dimensions/D03-DM-REN.md"
+  },
+  {
+    "page_id": "D03-DM-WU",
+    "title": "Wu Earth Day Master in Love & Intimacy",
+    "slug": "/love/wu-day-master",
+    "hub": "love",
+    "file": "love/wu-day-master.html",
+    "description": "Wu Earth is associated with the mountain, the high bank and the ground that holds a landscape.",
+    "source": "content/dimensions/D03-DM-WU.md"
+  },
+  {
+    "page_id": "D03-DM-XIN",
+    "title": "Xin Metal Day Master in Love & Intimacy",
+    "slug": "/love/xin-day-master",
+    "hub": "love",
+    "file": "love/xin-day-master.html",
+    "description": "Xin Metal is refined metal: ornament, precision and sensitivity to surface.",
+    "source": "content/dimensions/D03-DM-XIN.md"
+  },
+  {
+    "page_id": "D03-DM-YI",
+    "title": "Yi Wood Day Master in Love & Intimacy",
+    "slug": "/love/yi-day-master",
+    "hub": "love",
+    "file": "love/yi-day-master.html",
+    "description": "Yi Wood is the climbing vine rather than the upright trunk.",
+    "source": "content/dimensions/D03-DM-YI.md"
+  },
+  {
+    "page_id": "D03-EMPTY",
+    "title": "What an Empty Spouse Palace Means for Love & Intimacy",
+    "slug": "/love/empty",
+    "hub": "love",
+    "file": "love/empty.html",
+    "description": "An empty Spouse Palace does not mean a person will never marry, will be unloved or has no relationship pattern.",
+    "source": "content/dimensions/D03-empty.md"
+  },
+  {
+    "page_id": "D03-OVERVIEW",
+    "title": "Love & Intimacy: What the Spouse Palace Actually Describes",
+    "slug": "/love/overview",
+    "hub": "love",
+    "file": "love/overview.html",
+    "description": "The Spouse Palace does not arrive with a photograph of a future partner.",
+    "source": "content/dimensions/D03-love.md"
+  },
+  {
+    "page_id": "D03-LUCK-CYCLES",
+    "title": "How Major Luck and Annual Cycles Change Love & Intimacy",
+    "slug": "/love/luck-cycles",
+    "hub": "love",
+    "file": "love/luck-cycles.html",
+    "description": "In love, a major luck cycle can make one relationship theme central for years: commitment, independence, family duty, resources or visibility.",
+    "source": "content/dimensions/D03-LUCK-CYCLES.md"
+  },
+  {
+    "page_id": "D03-MISREADINGS",
+    "title": "Three Common Misreadings About Love & Intimacy",
+    "slug": "/love/misreadings",
+    "hub": "love",
+    "file": "love/misreadings.html",
+    "description": "Relationship astrology is often written as a sequence of promises and warnings: the perfect partner, the difficult marriage, the inevitable betrayal.",
+    "source": "content/dimensions/D03-misreadings.md"
+  },
+  {
+    "page_id": "D03-SHENSHA",
+    "title": "How Shensha Change Love & Intimacy",
+    "slug": "/love/shensha",
+    "hub": "love",
+    "file": "love/shensha.html",
+    "description": "In love readings, shensha are often given dramatic meanings: Peach Blossom becomes seduction, Travel Horse becomes separation, Canopy becomes loneliness.",
+    "source": "content/dimensions/D03-SHENSHA.md"
+  },
+  {
+    "page_id": "D03-TRANSFORMATIONS",
+    "title": "What Transformations Change in Love & Intimacy",
+    "slug": "/love/transformations",
+    "hub": "love",
+    "file": "love/transformations.html",
+    "description": "Transformations in the Spouse Palace are often translated into dramatic relationship predictions.",
+    "source": "content/dimensions/D03-transformations.md"
+  },
+  {
+    "page_id": "D03-TRIAD",
+    "title": "How the Opposite Palace Changes Love & Intimacy",
+    "slug": "/love/triad",
+    "hub": "love",
+    "file": "love/triad.html",
+    "description": "The Spouse Palace sits opposite the Career Palace in the traditional twelve-palace structure.",
+    "source": "content/dimensions/D03-triad.md"
+  },
+  {
+    "page_id": "D03-USEFUL-GOD",
+    "title": "What the Useful God Changes in Love & Intimacy",
+    "slug": "/love/useful-god",
+    "hub": "love",
+    "file": "love/useful-god.html",
+    "description": "In a love reading, the useful god is not a prediction of who someone will marry. It is a lens on the conditions that help the person stay available, boundaried and able to repair.",
+    "source": "content/dimensions/D03-USEFUL-GOD.md"
+  },
+  {
+    "page_id": "D04-OVERVIEW",
+    "title": "Work & Career: What the Career Palace Actually Describes",
+    "slug": "/career/overview",
+    "hub": "career",
+    "file": "career/overview.html",
+    "description": "The Career Palace describes how a person tends to function in work and public responsibility. It is not a job-title generator.",
+    "source": "content/dimensions/D04-career.md"
+  },
+  {
+    "page_id": "D04-CLASHES",
+    "title": "How Clashes, Harms and Punishments Change Work & Career",
+    "slug": "/career/clashes",
+    "hub": "career",
+    "file": "career/clashes.html",
+    "description": "In a career reading, clashes often appear where responsibility and authority do not align. A person is accountable for an outcome but cannot control the resources.",
+    "source": "content/dimensions/D04-CLASHES.md"
+  },
+  {
+    "page_id": "D04-COMBINATIONS",
+    "title": "How Combinations Change Work & Career",
+    "slug": "/career/combinations",
+    "hub": "career",
+    "file": "career/combinations.html",
+    "description": "In a career reading, combinations often describe linked roles.",
+    "source": "content/dimensions/D04-COMBINATIONS.md"
+  },
+  {
+    "page_id": "D04-DM-BING",
+    "title": "Bing Fire Day Master in Work & Career",
+    "slug": "/career/bing-day-master",
+    "hub": "career",
+    "file": "career/bing-day-master.html",
+    "description": "Bing Fire is the sun: visible, warm, directional and difficult to miss.",
+    "source": "content/dimensions/D04-DM-BING.md"
+  },
+  {
+    "page_id": "D04-DM-DING",
+    "title": "Ding Fire Day Master in Work & Career",
+    "slug": "/career/ding-day-master",
+    "hub": "career",
+    "file": "career/ding-day-master.html",
+    "description": "Ding Fire is the focused lamp rather than the open sun.",
+    "source": "content/dimensions/D04-DM-DING.md"
+  },
+  {
+    "page_id": "D04-DM-GENG",
+    "title": "Geng Metal Day Master in Work & Career",
+    "slug": "/career/geng-day-master",
+    "hub": "career",
+    "file": "career/geng-day-master.html",
+    "description": "Geng Metal is raw metal, the axe and the decisive cut.",
+    "source": "content/dimensions/D04-DM-GENG.md"
+  },
+  {
+    "page_id": "D04-DM-GUI",
+    "title": "Gui Water Day Master in Work & Career",
+    "slug": "/career/gui-day-master",
+    "hub": "career",
+    "file": "career/gui-day-master.html",
+    "description": "Gui Water is mist, rain and the subtle intelligence that reaches small spaces.",
+    "source": "content/dimensions/D04-DM-GUI.md"
+  },
+  {
+    "page_id": "D04-DM-JI",
+    "title": "Ji Earth Day Master in Work & Career",
+    "slug": "/career/ji-day-master",
+    "hub": "career",
+    "file": "career/ji-day-master.html",
+    "description": "Ji Earth is cultivated soil: receptive, practical and attentive to the conditions that help something grow.",
+    "source": "content/dimensions/D04-DM-JI.md"
+  },
+  {
+    "page_id": "D04-DM-JIA",
+    "title": "Jia Wood Day Master in Work & Career",
+    "slug": "/career/jia-day-master",
+    "hub": "career",
+    "file": "career/jia-day-master.html",
+    "description": "Jia Wood is the upright tree that grows toward light.",
+    "source": "content/dimensions/D04-DM-JIA.md"
+  },
+  {
+    "page_id": "D04-DM-REN",
+    "title": "Ren Water Day Master in Work & Career",
+    "slug": "/career/ren-day-master",
+    "hub": "career",
+    "file": "career/ren-day-master.html",
+    "description": "Ren Water is the large river or sea: connective, expansive and always moving toward a wider field.",
+    "source": "content/dimensions/D04-DM-REN.md"
+  },
+  {
+    "page_id": "D04-DM-WU",
+    "title": "Wu Earth Day Master in Work & Career",
+    "slug": "/career/wu-day-master",
+    "hub": "career",
+    "file": "career/wu-day-master.html",
+    "description": "Wu Earth is mountain, bank and stable ground.",
+    "source": "content/dimensions/D04-DM-WU.md"
+  },
+  {
+    "page_id": "D04-DM-XIN",
+    "title": "Xin Metal Day Master in Work & Career",
+    "slug": "/career/xin-day-master",
+    "hub": "career",
+    "file": "career/xin-day-master.html",
+    "description": "Xin Metal is refined metal: precision, finish and sensitivity to quality.",
+    "source": "content/dimensions/D04-DM-XIN.md"
+  },
+  {
+    "page_id": "D04-DM-YI",
+    "title": "Yi Wood Day Master in Work & Career",
+    "slug": "/career/yi-day-master",
+    "hub": "career",
+    "file": "career/yi-day-master.html",
+    "description": "Yi Wood is the climbing plant that finds a route through an existing structure.",
+    "source": "content/dimensions/D04-DM-YI.md"
+  },
+  {
+    "page_id": "D04-EMPTY",
+    "title": "What an Empty Career Palace Means for Work & Career",
+    "slug": "/career/empty",
+    "hub": "career",
+    "file": "career/empty.html",
+    "description": "An empty Career Palace does not mean an empty résumé, an unstable career or a person who lacks ambition.",
+    "source": "content/dimensions/D04-empty.md"
+  },
+  {
+    "page_id": "D04-LUCK-CYCLES",
+    "title": "How Major Luck and Annual Cycles Change Work & Career",
+    "slug": "/career/luck-cycles",
+    "hub": "career",
+    "file": "career/luck-cycles.html",
+    "description": "Career cycles are often described as years of promotion, failure or sudden opportunity.",
+    "source": "content/dimensions/D04-LUCK-CYCLES.md"
+  },
+  {
+    "page_id": "D04-MISREADINGS",
+    "title": "Three Common Misreadings About Work & Career",
+    "slug": "/career/misreadings",
+    "hub": "career",
+    "file": "career/misreadings.html",
+    "description": "Career content attracts certainty because work decisions carry real money, status and identity.",
+    "source": "content/dimensions/D04-misreadings.md"
+  },
+  {
+    "page_id": "D04-SHENSHA",
+    "title": "How Shensha Change Work & Career",
+    "slug": "/career/shensha",
+    "hub": "career",
+    "file": "career/shensha.html",
+    "description": "In career readings, shensha are often pulled toward dramatic claims about fame, authority or sudden opportunity.",
+    "source": "content/dimensions/D04-SHENSHA.md"
+  },
+  {
+    "page_id": "D04-TRANSFORMATIONS",
+    "title": "What Transformations Change in Work & Career",
+    "slug": "/career/transformations",
+    "hub": "career",
+    "file": "career/transformations.html",
+    "description": "Transformations in the Career Palace are often turned into career predictions: a promotion, a famous title, a difficult boss or a sudden change. Those claims go beyond the symbol.",
+    "source": "content/dimensions/D04-transformations.md"
+  },
+  {
+    "page_id": "D04-TRIAD",
+    "title": "How the Opposite Palace Changes Work & Career",
+    "slug": "/career/triad",
+    "hub": "career",
+    "file": "career/triad.html",
+    "description": "The Career Palace describes how a person works and what public responsibility means. Its opposite position brings the private relationship field into the same conversation.",
+    "source": "content/dimensions/D04-triad.md"
+  },
+  {
+    "page_id": "D04-USEFUL-GOD",
+    "title": "What the Useful God Changes in Work & Career",
+    "slug": "/career/useful-god",
+    "hub": "career",
+    "file": "career/useful-god.html",
+    "description": "A useful god is not a career aptitude test.",
+    "source": "content/dimensions/D04-USEFUL-GOD.md"
+  },
+  {
+    "page_id": "D05-CLASHES",
+    "title": "How Clashes, Harms and Punishments Change Money & Resources",
+    "slug": "/wealth/clashes",
+    "hub": "wealth",
+    "file": "wealth/clashes.html",
+    "description": "In a money reading, clashes often describe competing claims on the same resource.",
+    "source": "content/dimensions/D05-CLASHES.md"
+  },
+  {
+    "page_id": "D05-COMBINATIONS",
+    "title": "How Combinations Change Money & Resources",
+    "slug": "/wealth/combinations",
+    "hub": "wealth",
+    "file": "wealth/combinations.html",
+    "description": "In a money reading, a combination often describes linked resources. Earnings, family support, shared accounts, property and business relationships may arrive through one channel.",
+    "source": "content/dimensions/D05-COMBINATIONS.md"
+  },
+  {
+    "page_id": "D05-DM-BING",
+    "title": "Bing Fire Day Master in Money & Resources",
+    "slug": "/wealth/bing-day-master",
+    "hub": "wealth",
+    "file": "wealth/bing-day-master.html",
+    "description": "Bing Fire is the visible sun: expressive, hopeful and able to make a resource story feel larger than the numbers.",
+    "source": "content/dimensions/D05-DM-BING.md"
+  },
+  {
+    "page_id": "D05-DM-DING",
+    "title": "Ding Fire Day Master in Money & Resources",
+    "slug": "/wealth/ding-day-master",
+    "hub": "wealth",
+    "file": "wealth/ding-day-master.html",
+    "description": "Ding Fire is focused light: a lamp, candle or small flame that changes a room by being placed carefully.",
+    "source": "content/dimensions/D05-DM-DING.md"
+  },
+  {
+    "page_id": "D05-DM-GENG",
+    "title": "Geng Metal Day Master in Money & Resources",
+    "slug": "/wealth/geng-day-master",
+    "hub": "wealth",
+    "file": "wealth/geng-day-master.html",
+    "description": "Geng Metal is raw metal, the blade and the decisive cut.",
+    "source": "content/dimensions/D05-DM-GENG.md"
+  },
+  {
+    "page_id": "D05-DM-GUI",
+    "title": "Gui Water Day Master in Money & Resources",
+    "slug": "/wealth/gui-day-master",
+    "hub": "wealth",
+    "file": "wealth/gui-day-master.html",
+    "description": "Gui Water is mist, rain and the intelligence that reaches small spaces.",
+    "source": "content/dimensions/D05-DM-GUI.md"
+  },
+  {
+    "page_id": "D05-DM-JI",
+    "title": "Ji Earth Day Master in Money & Resources",
+    "slug": "/wealth/ji-day-master",
+    "hub": "wealth",
+    "file": "wealth/ji-day-master.html",
+    "description": "Ji Earth is cultivated soil: patient, adaptive and attentive to conditions.",
+    "source": "content/dimensions/D05-DM-JI.md"
+  },
+  {
+    "page_id": "D05-DM-JIA",
+    "title": "Jia Wood Day Master in Money & Resources",
+    "slug": "/wealth/jia-day-master",
+    "hub": "wealth",
+    "file": "wealth/jia-day-master.html",
+    "description": "Jia Wood is the upright tree that grows toward light.",
+    "source": "content/dimensions/D05-DM-JIA.md"
+  },
+  {
+    "page_id": "D05-DM-REN",
+    "title": "Ren Water Day Master in Money & Resources",
+    "slug": "/wealth/ren-day-master",
+    "hub": "wealth",
+    "file": "wealth/ren-day-master.html",
+    "description": "Ren Water is the moving river and open sea: expansive, connective and difficult to keep inside one container.",
+    "source": "content/dimensions/D05-DM-REN.md"
+  },
+  {
+    "page_id": "D05-DM-WU",
+    "title": "Wu Earth Day Master in Money & Resources",
+    "slug": "/wealth/wu-day-master",
+    "hub": "wealth",
+    "file": "wealth/wu-day-master.html",
+    "description": "Wu Earth is the mountain, high bank and stable ground.",
+    "source": "content/dimensions/D05-DM-WU.md"
+  },
+  {
+    "page_id": "D05-DM-XIN",
+    "title": "Xin Metal Day Master in Money & Resources",
+    "slug": "/wealth/xin-day-master",
+    "hub": "wealth",
+    "file": "wealth/xin-day-master.html",
+    "description": "Xin Metal is refined metal: precision, finish and sensitivity to quality.",
+    "source": "content/dimensions/D05-DM-XIN.md"
+  },
+  {
+    "page_id": "D05-DM-YI",
+    "title": "Yi Wood Day Master in Money & Resources",
+    "slug": "/wealth/yi-day-master",
+    "hub": "wealth",
+    "file": "wealth/yi-day-master.html",
+    "description": "Yi Wood is the climbing plant that finds a path through an existing structure.",
+    "source": "content/dimensions/D05-DM-YI.md"
+  },
+  {
+    "page_id": "D05-EMPTY",
+    "title": "What an Empty Wealth Palace Means for Money & Resources",
+    "slug": "/wealth/empty",
+    "hub": "wealth",
+    "file": "wealth/empty.html",
+    "description": "An empty Wealth Palace does not mean poverty, bad luck or a person who cannot manage money.",
+    "source": "content/dimensions/D05-empty.md"
+  },
+  {
+    "page_id": "D05-LUCK-CYCLES",
+    "title": "How Major Luck and Annual Cycles Change Money & Resources",
+    "slug": "/wealth/luck-cycles",
+    "hub": "wealth",
+    "file": "wealth/luck-cycles.html",
+    "description": "Money cycles are often read as guaranteed gain or loss. The chart cannot provide that.",
+    "source": "content/dimensions/D05-LUCK-CYCLES.md"
+  },
+  {
+    "page_id": "D05-MISREADINGS",
+    "title": "Three Common Misreadings About Money & Resources",
+    "slug": "/wealth/misreadings",
+    "hub": "wealth",
+    "file": "wealth/misreadings.html",
+    "description": "Money content becomes dangerous when symbolic language is mistaken for financial information.",
+    "source": "content/dimensions/D05-misreadings.md"
+  },
+  {
+    "page_id": "D05-SHENSHA",
+    "title": "How Shensha Change Money & Resources",
+    "slug": "/wealth/shensha",
+    "hub": "wealth",
+    "file": "wealth/shensha.html",
+    "description": "Money-related shensha are often marketed as signs of windfall, hidden wealth or sudden opportunity. In bazi, an auxiliary symbol cannot create wealth by itself.",
+    "source": "content/dimensions/D05-SHENSHA.md"
+  },
+  {
+    "page_id": "D05-TRANSFORMATIONS",
+    "title": "What Transformations Change in Money & Resources",
+    "slug": "/wealth/transformations",
+    "hub": "wealth",
+    "file": "wealth/transformations.html",
+    "description": "Transformations in the Wealth Palace should not be translated into amounts. They do not produce a salary, a return or a windfall.",
+    "source": "content/dimensions/D05-transformations.md"
+  },
+  {
+    "page_id": "D05-TRIAD",
+    "title": "How the Opposite Palace Changes Money & Resources",
+    "slug": "/wealth/triad",
+    "hub": "wealth",
+    "file": "wealth/triad.html",
+    "description": "The Wealth Palace sits opposite the Inner Life Palace. That traditional relationship is a useful warning against reading money as a purely technical subject.",
+    "source": "content/dimensions/D05-triad.md"
+  },
+  {
+    "page_id": "D05-USEFUL-GOD",
+    "title": "What the Useful God Changes in Money & Resources",
+    "slug": "/wealth/useful-god",
+    "hub": "wealth",
+    "file": "wealth/useful-god.html",
+    "description": "In a money reading, the useful god is not a stock pick or a property forecast.",
+    "source": "content/dimensions/D05-USEFUL-GOD.md"
+  },
+  {
+    "page_id": "D05-OVERVIEW",
+    "title": "Money & Resources: What the Wealth Palace Actually Describes",
+    "slug": "/wealth/overview",
+    "hub": "wealth",
+    "file": "wealth/overview.html",
+    "description": "The Wealth Palace is one of the easiest places to make irresponsible claims. A chart cannot predict a bank balance, a stock price or the year someone becomes rich.",
+    "source": "content/dimensions/D05-wealth.md"
+  },
+  {
+    "page_id": "D07-CLASHES",
+    "title": "How Clashes, Harms and Punishments Change Family & Siblings",
+    "slug": "/family/clashes",
+    "hub": "family",
+    "file": "family/clashes.html",
+    "description": "In a family reading, clashes often describe roles that pull against each other: loyalty and autonomy, care and authority, sibling equality and parental expectation.",
+    "source": "content/dimensions/D07-CLASHES.md"
+  },
+  {
+    "page_id": "D07-COMBINATIONS",
+    "title": "How Combinations Change Family & Siblings",
+    "slug": "/family/combinations",
+    "hub": "family",
+    "file": "family/combinations.html",
+    "description": "In a family reading, a combination can describe roles that merge: one sibling becomes the parent's interpreter, one adult holds both money and care, or family identity becomes…",
+    "source": "content/dimensions/D07-COMBINATIONS.md"
+  },
+  {
+    "page_id": "D07-DM-BING",
+    "title": "Bing Fire Day Master in Family & Siblings",
+    "slug": "/family/bing-day-master",
+    "hub": "family",
+    "file": "family/bing-day-master.html",
+    "description": "Bing Fire is the visible sun.",
+    "source": "content/dimensions/D07-DM-BING.md"
+  },
+  {
+    "page_id": "D07-DM-DING",
+    "title": "Ding Fire Day Master in Family & Siblings",
+    "slug": "/family/ding-day-master",
+    "hub": "family",
+    "file": "family/ding-day-master.html",
+    "description": "Ding Fire is the focused lamp rather than the public sun.",
+    "source": "content/dimensions/D07-DM-DING.md"
+  },
+  {
+    "page_id": "D07-DM-GENG",
+    "title": "Geng Metal Day Master in Family & Siblings",
+    "slug": "/family/geng-day-master",
+    "hub": "family",
+    "file": "family/geng-day-master.html",
+    "description": "Geng Metal is raw metal, the blade and the clear cut.",
+    "source": "content/dimensions/D07-DM-GENG.md"
+  },
+  {
+    "page_id": "D07-DM-GUI",
+    "title": "Gui Water Day Master in Family & Siblings",
+    "slug": "/family/gui-day-master",
+    "hub": "family",
+    "file": "family/gui-day-master.html",
+    "description": "Gui Water is mist, rain and the small intelligence that reaches the corners of a room.",
+    "source": "content/dimensions/D07-DM-GUI.md"
+  },
+  {
+    "page_id": "D07-DM-JI",
+    "title": "Ji Earth Day Master in Family & Siblings",
+    "slug": "/family/ji-day-master",
+    "hub": "family",
+    "file": "family/ji-day-master.html",
+    "description": "Ji Earth is cultivated soil: attentive, adaptive and skilled at making a small environment work.",
+    "source": "content/dimensions/D07-DM-JI.md"
+  },
+  {
+    "page_id": "D07-DM-JIA",
+    "title": "Jia Wood Day Master in Family & Siblings",
+    "slug": "/family/jia-day-master",
+    "hub": "family",
+    "file": "family/jia-day-master.html",
+    "description": "Jia Wood is the upright tree that grows toward light.",
+    "source": "content/dimensions/D07-DM-JIA.md"
+  },
+  {
+    "page_id": "D07-DM-REN",
+    "title": "Ren Water Day Master in Family & Siblings",
+    "slug": "/family/ren-day-master",
+    "hub": "family",
+    "file": "family/ren-day-master.html",
+    "description": "Ren Water is the large river: connective, mobile and difficult to keep inside one family room.",
+    "source": "content/dimensions/D07-DM-REN.md"
+  },
+  {
+    "page_id": "D07-DM-WU",
+    "title": "Wu Earth Day Master in Family & Siblings",
+    "slug": "/family/wu-day-master",
+    "hub": "family",
+    "file": "family/wu-day-master.html",
+    "description": "Wu Earth is the mountain, the bank and the stable ground.",
+    "source": "content/dimensions/D07-DM-WU.md"
+  },
+  {
+    "page_id": "D07-DM-XIN",
+    "title": "Xin Metal Day Master in Family & Siblings",
+    "slug": "/family/xin-day-master",
+    "hub": "family",
+    "file": "family/xin-day-master.html",
+    "description": "Xin Metal is refined metal: precision, taste and sensitivity to the quality of an exchange.",
+    "source": "content/dimensions/D07-DM-XIN.md"
+  },
+  {
+    "page_id": "D07-DM-YI",
+    "title": "Yi Wood Day Master in Family & Siblings",
+    "slug": "/family/yi-day-master",
+    "hub": "family",
+    "file": "family/yi-day-master.html",
+    "description": "Yi Wood is the climbing plant that finds a route through the existing structure.",
+    "source": "content/dimensions/D07-DM-YI.md"
+  },
+  {
+    "page_id": "D07-EMPTY",
+    "title": "What an Empty Siblings Palace Means for Family & Siblings",
+    "slug": "/family/empty",
+    "hub": "family",
+    "file": "family/empty.html",
+    "description": "An empty Siblings Palace does not mean a person has no brothers, sisters, friends or reliable peers.",
+    "source": "content/dimensions/D07-empty.md"
+  },
+  {
+    "page_id": "D07-OVERVIEW",
+    "title": "Family & Siblings: What the Siblings Palace Actually Describes",
+    "slug": "/family/overview",
+    "hub": "family",
+    "file": "family/overview.html",
+    "description": "The Siblings Palace is often interpreted as a count of brothers and sisters. In a modern reading, that is too narrow.",
+    "source": "content/dimensions/D07-family.md"
+  },
+  {
+    "page_id": "D07-LUCK-CYCLES",
+    "title": "How Major Luck and Annual Cycles Change Family & Siblings",
+    "slug": "/family/luck-cycles",
+    "hub": "family",
+    "file": "family/luck-cycles.html",
+    "description": "Family cycles describe shifting roles, not a prophecy about a relative. A major luck period can make care, money, authority, distance or sibling coordination central for years.",
+    "source": "content/dimensions/D07-LUCK-CYCLES.md"
+  },
+  {
+    "page_id": "D07-MISREADINGS",
+    "title": "Three Common Misreadings About Family & Siblings",
+    "slug": "/family/misreadings",
+    "hub": "family",
+    "file": "family/misreadings.html",
+    "description": "Family readings can become powerful because people already have a story about who helped, who favored whom and who was expected to keep the peace.",
+    "source": "content/dimensions/D07-misreadings.md"
+  },
+  {
+    "page_id": "D07-SHENSHA",
+    "title": "How Shensha Change Family & Siblings",
+    "slug": "/family/shensha",
+    "hub": "family",
+    "file": "family/shensha.html",
+    "description": "Family shensha are often read as signs of a helpful relative, a distant sibling, a lonely child or a family destined to scatter. Those claims are too strong.",
+    "source": "content/dimensions/D07-SHENSHA.md"
+  },
+  {
+    "page_id": "D07-TRANSFORMATIONS",
+    "title": "What Transformations Change in Family & Siblings",
+    "slug": "/family/transformations",
+    "hub": "family",
+    "file": "family/transformations.html",
+    "description": "Family transformations are sometimes read as a verdict on siblings: a helpful relative, a difficult relative, a future conflict.",
+    "source": "content/dimensions/D07-transformations.md"
+  },
+  {
+    "page_id": "D07-TRIAD",
+    "title": "How the Opposite Palace Changes Family & Siblings",
+    "slug": "/family/triad",
+    "hub": "family",
+    "file": "family/triad.html",
+    "description": "The Siblings Palace sits opposite the Friends Palace. That relationship gives family reading an important correction: a person's peer pattern is not created only inside the family.",
+    "source": "content/dimensions/D07-triad.md"
+  },
+  {
+    "page_id": "D07-USEFUL-GOD",
+    "title": "What the Useful God Changes in Family & Siblings",
+    "slug": "/family/useful-god",
+    "hub": "family",
+    "file": "family/useful-god.html",
+    "description": "The useful god does not predict family harmony or determine which relative is “good.” In a family reading, it clarifies the conditions that help a person participate without…",
+    "source": "content/dimensions/D07-USEFUL-GOD.md"
+  },
+  {
+    "page_id": "D08-OVERVIEW",
+    "title": "Children & Caregiving: What the Children Palace Actually Describes",
+    "slug": "/children/overview",
+    "hub": "children",
+    "file": "children/overview.html",
+    "description": "The Children Palace is traditionally associated with children, but its useful modern meaning is wider: how a person cares for dependants, teaches, protects and passes on…",
+    "source": "content/dimensions/D08-children.md"
+  },
+  {
+    "page_id": "D08-CLASHES",
+    "title": "How Clashes, Harms and Punishments Change Children & Caregiving",
+    "slug": "/children/clashes",
+    "hub": "children",
+    "file": "children/clashes.html",
+    "description": "In caregiving, a clash often describes the tension between protection and independence. A caregiver wants safety; the child or dependent adult needs age-appropriate choice.",
+    "source": "content/dimensions/D08-CLASHES.md"
+  },
+  {
+    "page_id": "D08-COMBINATIONS",
+    "title": "How Combinations Change Children & Caregiving",
+    "slug": "/children/combinations",
+    "hub": "children",
+    "file": "children/combinations.html",
+    "description": "In caregiving, a combination can describe inseparable responsibilities: a parent's emotional role and practical management, a teacher's authority and affection, or a household's…",
+    "source": "content/dimensions/D08-COMBINATIONS.md"
+  },
+  {
+    "page_id": "D08-DM-BING",
+    "title": "Bing Fire Day Master in Children & Caregiving",
+    "slug": "/children/bing-day-master",
+    "hub": "children",
+    "file": "children/bing-day-master.html",
+    "description": "Bing Fire is the public sun.",
+    "source": "content/dimensions/D08-DM-BING.md"
+  },
+  {
+    "page_id": "D08-DM-DING",
+    "title": "Ding Fire Day Master in Children & Caregiving",
+    "slug": "/children/ding-day-master",
+    "hub": "children",
+    "file": "children/ding-day-master.html",
+    "description": "Ding Fire is the focused lamp rather than the public sun.",
+    "source": "content/dimensions/D08-DM-DING.md"
+  },
+  {
+    "page_id": "D08-DM-GENG",
+    "title": "Geng Metal Day Master in Children & Caregiving",
+    "slug": "/children/geng-day-master",
+    "hub": "children",
+    "file": "children/geng-day-master.html",
+    "description": "Geng Metal is raw metal, the clear edge and the decisive cut. In caregiving, it often appears as a commitment to rules, honesty and protection from ambiguity.",
+    "source": "content/dimensions/D08-DM-GENG.md"
+  },
+  {
+    "page_id": "D08-DM-GUI",
+    "title": "Gui Water Day Master in Children & Caregiving",
+    "slug": "/children/gui-day-master",
+    "hub": "children",
+    "file": "children/gui-day-master.html",
+    "description": "Gui Water is mist, rain and the small intelligence that reaches the corners of a room. In caregiving, it often describes sensitivity to what is unsaid.",
+    "source": "content/dimensions/D08-DM-GUI.md"
+  },
+  {
+    "page_id": "D08-DM-JI",
+    "title": "Ji Earth Day Master in Children & Caregiving",
+    "slug": "/children/ji-day-master",
+    "hub": "children",
+    "file": "children/ji-day-master.html",
+    "description": "Ji Earth is cultivated soil: attentive, adaptable and skilled at making a small environment work. In caregiving, it often shows up in the details nobody announces.",
+    "source": "content/dimensions/D08-DM-JI.md"
+  },
+  {
+    "page_id": "D08-DM-JIA",
+    "title": "Jia Wood Day Master in Children & Caregiving",
+    "slug": "/children/jia-day-master",
+    "hub": "children",
+    "file": "children/jia-day-master.html",
+    "description": "Jia Wood is the upright tree.",
+    "source": "content/dimensions/D08-DM-JIA.md"
+  },
+  {
+    "page_id": "D08-DM-REN",
+    "title": "Ren Water Day Master in Children & Caregiving",
+    "slug": "/children/ren-day-master",
+    "hub": "children",
+    "file": "children/ren-day-master.html",
+    "description": "Ren Water is the broad river. In caregiving, it often brings movement, perspective and access to a larger network.",
+    "source": "content/dimensions/D08-DM-REN.md"
+  },
+  {
+    "page_id": "D08-DM-WU",
+    "title": "Wu Earth Day Master in Children & Caregiving",
+    "slug": "/children/wu-day-master",
+    "hub": "children",
+    "file": "children/wu-day-master.html",
+    "description": "Wu Earth is the mountain and the stable bank.",
+    "source": "content/dimensions/D08-DM-WU.md"
+  },
+  {
+    "page_id": "D08-DM-XIN",
+    "title": "Xin Metal Day Master in Children & Caregiving",
+    "slug": "/children/xin-day-master",
+    "hub": "children",
+    "file": "children/xin-day-master.html",
+    "description": "Xin Metal is refined metal: precision, taste and sensitivity to the quality of an exchange.",
+    "source": "content/dimensions/D08-DM-XIN.md"
+  },
+  {
+    "page_id": "D08-DM-YI",
+    "title": "Yi Wood Day Master in Children & Caregiving",
+    "slug": "/children/yi-day-master",
+    "hub": "children",
+    "file": "children/yi-day-master.html",
+    "description": "Yi Wood is the climbing plant that finds a workable path through an existing structure.",
+    "source": "content/dimensions/D08-DM-YI.md"
+  },
+  {
+    "page_id": "D08-EMPTY",
+    "title": "What an Empty Children Palace Means for Children & Caregiving",
+    "slug": "/children/empty",
+    "hub": "children",
+    "file": "children/empty.html",
+    "description": "An empty Children Palace does not mean infertility, childlessness, a distant child or a person who cannot nurture.",
+    "source": "content/dimensions/D08-empty.md"
+  },
+  {
+    "page_id": "D08-LUCK-CYCLES",
+    "title": "How Major Luck and Annual Cycles Change Children & Caregiving",
+    "slug": "/children/luck-cycles",
+    "hub": "children",
+    "file": "children/luck-cycles.html",
+    "description": "Caregiving changes over time. A baby needs one kind of attention, a school-age child another, and an adult receiving support may need help with completely different tasks.",
+    "source": "content/dimensions/D08-LUCK-CYCLES.md"
+  },
+  {
+    "page_id": "D08-MISREADINGS",
+    "title": "Three Common Misreadings About Children & Caregiving",
+    "slug": "/children/misreadings",
+    "hub": "children",
+    "file": "children/misreadings.html",
+    "description": "The Children Palace is one of the easiest places to make claims that carry serious emotional consequences.",
+    "source": "content/dimensions/D08-misreadings.md"
+  },
+  {
+    "page_id": "D08-SHENSHA",
+    "title": "How Shensha Change Children & Caregiving",
+    "slug": "/children/shensha",
+    "hub": "children",
+    "file": "children/shensha.html",
+    "description": "Shensha around children are frequently treated as fertility signs, predictions about a child's character or warnings about caregiving hardship.",
+    "source": "content/dimensions/D08-SHENSHA.md"
+  },
+  {
+    "page_id": "D08-TRANSFORMATIONS",
+    "title": "What Transformations Change in Children & Caregiving",
+    "slug": "/children/transformations",
+    "hub": "children",
+    "file": "children/transformations.html",
+    "description": "Transformations in the Children Palace are sometimes treated as predictions about a child's future. That is not a responsible use of the material.",
+    "source": "content/dimensions/D08-transformations.md"
+  },
+  {
+    "page_id": "D08-TRIAD",
+    "title": "How the Opposite Palace Changes Children & Caregiving",
+    "slug": "/children/triad",
+    "hub": "children",
+    "file": "children/triad.html",
+    "description": "The Children Palace sits opposite the Home Palace. The relationship is practical: care always happens somewhere.",
+    "source": "content/dimensions/D08-triad.md"
+  },
+  {
+    "page_id": "D08-USEFUL-GOD",
+    "title": "What the Useful God Changes in Children & Caregiving",
+    "slug": "/children/useful-god",
+    "hub": "children",
+    "file": "children/useful-god.html",
+    "description": "In a caregiving reading, the useful god is not a fertility forecast or a statement about a child's future.",
+    "source": "content/dimensions/D08-USEFUL-GOD.md"
+  },
+  {
+    "page_id": "D09-CLASHES",
+    "title": "How Clashes, Harms and Punishments Change Relocation & Change",
+    "slug": "/relocation/clashes",
+    "hub": "relocation",
+    "file": "relocation/clashes.html",
+    "description": "A relocation clash often appears when one commitment has to move for another.",
+    "source": "content/dimensions/D09-CLASHES.md"
+  },
+  {
+    "page_id": "D09-COMBINATIONS",
+    "title": "How Combinations Change Relocation & Change",
+    "slug": "/relocation/combinations",
+    "hub": "relocation",
+    "file": "relocation/combinations.html",
+    "description": "In relocation, a combination often explains why a move cannot be treated as a single decision. Work, a partner, family duty and housing may be joined by one structural link.",
+    "source": "content/dimensions/D09-COMBINATIONS.md"
+  },
+  {
+    "page_id": "D09-DM-BING",
+    "title": "Bing Fire Day Master in Relocation & Change",
+    "slug": "/relocation/bing-day-master",
+    "hub": "relocation",
+    "file": "relocation/bing-day-master.html",
+    "description": "Bing Fire is the visible sun.",
+    "source": "content/dimensions/D09-DM-BING.md"
+  },
+  {
+    "page_id": "D09-DM-DING",
+    "title": "Ding Fire Day Master in Relocation & Change",
+    "slug": "/relocation/ding-day-master",
+    "hub": "relocation",
+    "file": "relocation/ding-day-master.html",
+    "description": "Ding Fire is the focused lamp. In a relocation reading, its first concern is not the size of the new place but whether a small, reliable center can be created there.",
+    "source": "content/dimensions/D09-DM-DING.md"
+  },
+  {
+    "page_id": "D09-DM-GENG",
+    "title": "Geng Metal Day Master in Relocation & Change",
+    "slug": "/relocation/geng-day-master",
+    "hub": "relocation",
+    "file": "relocation/geng-day-master.html",
+    "description": "Geng Metal is raw metal and the clear cut.",
+    "source": "content/dimensions/D09-DM-GENG.md"
+  },
+  {
+    "page_id": "D09-DM-GUI",
+    "title": "Gui Water Day Master in Relocation & Change",
+    "slug": "/relocation/gui-day-master",
+    "hub": "relocation",
+    "file": "relocation/gui-day-master.html",
+    "description": "Gui Water is mist and fine rain.",
+    "source": "content/dimensions/D09-DM-GUI.md"
+  },
+  {
+    "page_id": "D09-DM-JI",
+    "title": "Ji Earth Day Master in Relocation & Change",
+    "slug": "/relocation/ji-day-master",
+    "hub": "relocation",
+    "file": "relocation/ji-day-master.html",
+    "description": "Ji Earth is cultivated soil.",
+    "source": "content/dimensions/D09-DM-JI.md"
+  },
+  {
+    "page_id": "D09-DM-JIA",
+    "title": "Jia Wood Day Master in Relocation & Change",
+    "slug": "/relocation/jia-day-master",
+    "hub": "relocation",
+    "file": "relocation/jia-day-master.html",
+    "description": "Jia Wood is the upright tree. In a relocation reading, it first asks whether the new place can support a longer direction. Jia Wood rarely wants change for its own sake.",
+    "source": "content/dimensions/D09-DM-JIA.md"
+  },
+  {
+    "page_id": "D09-DM-REN",
+    "title": "Ren Water Day Master in Relocation & Change",
+    "slug": "/relocation/ren-day-master",
+    "hub": "relocation",
+    "file": "relocation/ren-day-master.html",
+    "description": "Ren Water is the broad river. In a relocation reading, movement is often part of the person's natural strategy.",
+    "source": "content/dimensions/D09-DM-REN.md"
+  },
+  {
+    "page_id": "D09-DM-WU",
+    "title": "Wu Earth Day Master in Relocation & Change",
+    "slug": "/relocation/wu-day-master",
+    "hub": "relocation",
+    "file": "relocation/wu-day-master.html",
+    "description": "Wu Earth is the mountain and the stable bank. In a relocation reading, the person often cares less about novelty than about whether the new place can hold weight.",
+    "source": "content/dimensions/D09-DM-WU.md"
+  },
+  {
+    "page_id": "D09-DM-XIN",
+    "title": "Xin Metal Day Master in Relocation & Change",
+    "slug": "/relocation/xin-day-master",
+    "hub": "relocation",
+    "file": "relocation/xin-day-master.html",
+    "description": "Xin Metal is refined metal.",
+    "source": "content/dimensions/D09-DM-XIN.md"
+  },
+  {
+    "page_id": "D09-DM-YI",
+    "title": "Yi Wood Day Master in Relocation & Change",
+    "slug": "/relocation/yi-day-master",
+    "hub": "relocation",
+    "file": "relocation/yi-day-master.html",
+    "description": "Yi Wood is the climbing plant that adapts to an existing structure.",
+    "source": "content/dimensions/D09-DM-YI.md"
+  },
+  {
+    "page_id": "D09-EMPTY",
+    "title": "What an Empty Travel Palace Means for Relocation & Change",
+    "slug": "/relocation/empty",
+    "hub": "relocation",
+    "file": "relocation/empty.html",
+    "description": "An empty Travel Palace does not mean that a person must stay home, cannot emigrate or has no relationship with change.",
+    "source": "content/dimensions/D09-empty.md"
+  },
+  {
+    "page_id": "D09-LUCK-CYCLES",
+    "title": "How Major Luck and Annual Cycles Change Relocation & Change",
+    "slug": "/relocation/luck-cycles",
+    "hub": "relocation",
+    "file": "relocation/luck-cycles.html",
+    "description": "A relocation can look sudden in a particular year, yet the conditions behind it often build for much longer.",
+    "source": "content/dimensions/D09-LUCK-CYCLES.md"
+  },
+  {
+    "page_id": "D09-MISREADINGS",
+    "title": "Three Common Misreadings About Relocation & Change",
+    "slug": "/relocation/misreadings",
+    "hub": "relocation",
+    "file": "relocation/misreadings.html",
+    "description": "Relocation readings can become seductive because a move promises a new identity: the person who finally starts over.",
+    "source": "content/dimensions/D09-misreadings.md"
+  },
+  {
+    "page_id": "D09-OVERVIEW",
+    "title": "Relocation & Change: What the Travel Palace Actually Describes",
+    "slug": "/relocation/overview",
+    "hub": "relocation",
+    "file": "relocation/overview.html",
+    "description": "The Travel Palace describes a person's relationship with the world outside the familiar base.",
+    "source": "content/dimensions/D09-relocation.md"
+  },
+  {
+    "page_id": "D09-SHENSHA",
+    "title": "How Shensha Change Relocation & Change",
+    "slug": "/relocation/shensha",
+    "hub": "relocation",
+    "file": "relocation/shensha.html",
+    "description": "A Travel Horse is often treated as proof that someone will live abroad or move repeatedly. That is not how a responsible reading works.",
+    "source": "content/dimensions/D09-SHENSHA.md"
+  },
+  {
+    "page_id": "D09-TRANSFORMATIONS",
+    "title": "What Transformations Change in Relocation & Change",
+    "slug": "/relocation/transformations",
+    "hub": "relocation",
+    "file": "relocation/transformations.html",
+    "description": "Transformations in the Travel Palace are often read as predictions of moving abroad, meeting foreign people or experiencing a dramatic change.",
+    "source": "content/dimensions/D09-transformations.md"
+  },
+  {
+    "page_id": "D09-TRIAD",
+    "title": "How the Opposite Palace Changes Relocation & Change",
+    "slug": "/relocation/triad",
+    "hub": "relocation",
+    "file": "relocation/triad.html",
+    "description": "The Travel Palace stands opposite the Life Palace.",
+    "source": "content/dimensions/D09-triad.md"
+  },
+  {
+    "page_id": "D09-USEFUL-GOD",
+    "title": "What the Useful God Changes in Relocation & Change",
+    "slug": "/relocation/useful-god",
+    "hub": "relocation",
+    "file": "relocation/useful-god.html",
+    "description": "The useful god is not a map to a lucky city.",
+    "source": "content/dimensions/D09-USEFUL-GOD.md"
+  },
+  {
+    "page_id": "D10-CLASHES",
+    "title": "How Clashes, Harms and Punishments Change Friends & Networks",
+    "slug": "/friends/clashes",
+    "hub": "friends",
+    "file": "friends/clashes.html",
+    "description": "In a friendship network, a clash often begins when two roles cannot coexist comfortably. One person wants direct feedback; another expects loyalty to mean silence.",
+    "source": "content/dimensions/D10-CLASHES.md"
+  },
+  {
+    "page_id": "D10-COMBINATIONS",
+    "title": "How Combinations Change Friends & Networks",
+    "slug": "/friends/combinations",
+    "hub": "friends",
+    "file": "friends/combinations.html",
+    "description": "In a network reading, a combination often describes social roles that merge. The friend who introduces everyone may also become the group treasurer.",
+    "source": "content/dimensions/D10-COMBINATIONS.md"
+  },
+  {
+    "page_id": "D10-DM-BING",
+    "title": "Bing Fire Day Master in Friends & Networks",
+    "slug": "/friends/bing-day-master",
+    "hub": "friends",
+    "file": "friends/bing-day-master.html",
+    "description": "Bing Fire is the visible sun.",
+    "source": "content/dimensions/D10-DM-BING.md"
+  },
+  {
+    "page_id": "D10-DM-DING",
+    "title": "Ding Fire Day Master in Friends & Networks",
+    "slug": "/friends/ding-day-master",
+    "hub": "friends",
+    "file": "friends/ding-day-master.html",
+    "description": "Ding Fire is the focused lamp.",
+    "source": "content/dimensions/D10-DM-DING.md"
+  },
+  {
+    "page_id": "D10-DM-GENG",
+    "title": "Geng Metal Day Master in Friends & Networks",
+    "slug": "/friends/geng-day-master",
+    "hub": "friends",
+    "file": "friends/geng-day-master.html",
+    "description": "Geng Metal is raw metal and the clear cut. In friendship, it often describes directness, loyalty with a boundary and the willingness to name a problem before it poisons the group.",
+    "source": "content/dimensions/D10-DM-GENG.md"
+  },
+  {
+    "page_id": "D10-DM-GUI",
+    "title": "Gui Water Day Master in Friends & Networks",
+    "slug": "/friends/gui-day-master",
+    "hub": "friends",
+    "file": "friends/gui-day-master.html",
+    "description": "Gui Water is mist and fine rain.",
+    "source": "content/dimensions/D10-DM-GUI.md"
+  },
+  {
+    "page_id": "D10-DM-JI",
+    "title": "Ji Earth Day Master in Friends & Networks",
+    "slug": "/friends/ji-day-master",
+    "hub": "friends",
+    "file": "friends/ji-day-master.html",
+    "description": "Ji Earth is cultivated soil.",
+    "source": "content/dimensions/D10-DM-JI.md"
+  },
+  {
+    "page_id": "D10-DM-JIA",
+    "title": "Jia Wood Day Master in Friends & Networks",
+    "slug": "/friends/jia-day-master",
+    "hub": "friends",
+    "file": "friends/jia-day-master.html",
+    "description": "Jia Wood is the upright tree. In a friendship or network reading, it often describes loyalty with direction.",
+    "source": "content/dimensions/D10-DM-JIA.md"
+  },
+  {
+    "page_id": "D10-DM-REN",
+    "title": "Ren Water Day Master in Friends & Networks",
+    "slug": "/friends/ren-day-master",
+    "hub": "friends",
+    "file": "friends/ren-day-master.html",
+    "description": "Ren Water is the broad river.",
+    "source": "content/dimensions/D10-DM-REN.md"
+  },
+  {
+    "page_id": "D10-DM-WU",
+    "title": "Wu Earth Day Master in Friends & Networks",
+    "slug": "/friends/wu-day-master",
+    "hub": "friends",
+    "file": "friends/wu-day-master.html",
+    "description": "Wu Earth is the mountain and the stable bank. In friendship and network life, it often describes the person others call when a practical problem appears.",
+    "source": "content/dimensions/D10-DM-WU.md"
+  },
+  {
+    "page_id": "D10-DM-XIN",
+    "title": "Xin Metal Day Master in Friends & Networks",
+    "slug": "/friends/xin-day-master",
+    "hub": "friends",
+    "file": "friends/xin-day-master.html",
+    "description": "Xin Metal is refined metal.",
+    "source": "content/dimensions/D10-DM-XIN.md"
+  },
+  {
+    "page_id": "D10-DM-YI",
+    "title": "Yi Wood Day Master in Friends & Networks",
+    "slug": "/friends/yi-day-master",
+    "hub": "friends",
+    "file": "friends/yi-day-master.html",
+    "description": "Yi Wood is the climbing plant that finds a route through an existing structure.",
+    "source": "content/dimensions/D10-DM-YI.md"
+  },
+  {
+    "page_id": "D10-EMPTY",
+    "title": "What an Empty Friends Palace Means for Friends & Networks",
+    "slug": "/friends/empty",
+    "hub": "friends",
+    "file": "friends/empty.html",
+    "description": "An empty Friends Palace does not mean a lonely life, no reliable colleagues or a person who cannot form friendships.",
+    "source": "content/dimensions/D10-empty.md"
+  },
+  {
+    "page_id": "D10-OVERVIEW",
+    "title": "Friends & Networks: What the Friends Palace Actually Describes",
+    "slug": "/friends/overview",
+    "hub": "friends",
+    "file": "friends/overview.html",
+    "description": "The Friends Palace is traditionally called the Servants Palace, a name that reflects an older social world.",
+    "source": "content/dimensions/D10-friends.md"
+  },
+  {
+    "page_id": "D10-LUCK-CYCLES",
+    "title": "How Major Luck and Annual Cycles Change Friends & Networks",
+    "slug": "/friends/luck-cycles",
+    "hub": "friends",
+    "file": "friends/luck-cycles.html",
+    "description": "Friend networks change with time. A major luck cycle may foreground collaboration, visibility, competition or support for years.",
+    "source": "content/dimensions/D10-LUCK-CYCLES.md"
+  },
+  {
+    "page_id": "D10-MISREADINGS",
+    "title": "Three Common Misreadings About Friends & Networks",
+    "slug": "/friends/misreadings",
+    "hub": "friends",
+    "file": "friends/misreadings.html",
+    "description": "Network language can make relationships sound strategic: the right contact, the useful ally, the person who will open a door.",
+    "source": "content/dimensions/D10-misreadings.md"
+  },
+  {
+    "page_id": "D10-SHENSHA",
+    "title": "How Shensha Change Friends & Networks",
+    "slug": "/friends/shensha",
+    "hub": "friends",
+    "file": "friends/shensha.html",
+    "description": "In a friendship reading, shensha are often interpreted as promises of helpful people, popularity or social trouble. A responsible reading treats them as symbolic accents.",
+    "source": "content/dimensions/D10-SHENSHA.md"
+  },
+  {
+    "page_id": "D10-TRANSFORMATIONS",
+    "title": "What Transformations Change in Friends & Networks",
+    "slug": "/friends/transformations",
+    "hub": "friends",
+    "file": "friends/transformations.html",
+    "description": "Transformations in the Friends Palace are often interpreted as meeting a helpful person, losing a friend or gaining social status.",
+    "source": "content/dimensions/D10-transformations.md"
+  },
+  {
+    "page_id": "D10-TRIAD",
+    "title": "How the Opposite Palace Changes Friends & Networks",
+    "slug": "/friends/triad",
+    "hub": "friends",
+    "file": "friends/triad.html",
+    "description": "The Friends Palace sits opposite the Siblings Palace. The relationship connects chosen networks with family-like peers.",
+    "source": "content/dimensions/D10-triad.md"
+  },
+  {
+    "page_id": "D10-USEFUL-GOD",
+    "title": "What the Useful God Changes in Friends & Networks",
+    "slug": "/friends/useful-god",
+    "hub": "friends",
+    "file": "friends/useful-god.html",
+    "description": "In a friendship reading, the useful god is not a popularity forecast. It describes the conditions that help a person connect without repeating the chart's dominant imbalance.",
+    "source": "content/dimensions/D10-USEFUL-GOD.md"
+  },
+  {
+    "page_id": "D11-CLASHES",
+    "title": "How Clashes, Harms and Punishments Change Home & Environment",
+    "slug": "/home/clashes",
+    "hub": "home",
+    "file": "home/clashes.html",
+    "description": "In a home reading, a clash often appears when one space is asked to support incompatible functions. Work needs concentration; family life needs interruption.",
+    "source": "content/dimensions/D11-CLASHES.md"
+  },
+  {
+    "page_id": "D11-COMBINATIONS",
+    "title": "How Combinations Change Home & Environment",
+    "slug": "/home/combinations",
+    "hub": "home",
+    "file": "home/combinations.html",
+    "description": "A home combination can describe functions that become physically linked: work and sleep in the same room, family and money in one household, social identity and property in one…",
+    "source": "content/dimensions/D11-COMBINATIONS.md"
+  },
+  {
+    "page_id": "D11-DM-BING",
+    "title": "Bing Fire Day Master in Home & Environment",
+    "slug": "/home/bing-day-master",
+    "hub": "home",
+    "file": "home/bing-day-master.html",
+    "description": "Bing Fire is the visible sun.",
+    "source": "content/dimensions/D11-DM-BING.md"
+  },
+  {
+    "page_id": "D11-DM-DING",
+    "title": "Ding Fire Day Master in Home & Environment",
+    "slug": "/home/ding-day-master",
+    "hub": "home",
+    "file": "home/ding-day-master.html",
+    "description": "Ding Fire is the focused lamp.",
+    "source": "content/dimensions/D11-DM-DING.md"
+  },
+  {
+    "page_id": "D11-DM-GENG",
+    "title": "Geng Metal Day Master in Home & Environment",
+    "slug": "/home/geng-day-master",
+    "hub": "home",
+    "file": "home/geng-day-master.html",
+    "description": "Geng Metal is raw metal and the clear cut. In a home reading, it often brings attention to function, boundaries and the physical truth of a space.",
+    "source": "content/dimensions/D11-DM-GENG.md"
+  },
+  {
+    "page_id": "D11-DM-GUI",
+    "title": "Gui Water Day Master in Home & Environment",
+    "slug": "/home/gui-day-master",
+    "hub": "home",
+    "file": "home/gui-day-master.html",
+    "description": "Gui Water is mist and fine rain.",
+    "source": "content/dimensions/D11-DM-GUI.md"
+  },
+  {
+    "page_id": "D11-DM-JI",
+    "title": "Ji Earth Day Master in Home & Environment",
+    "slug": "/home/ji-day-master",
+    "hub": "home",
+    "file": "home/ji-day-master.html",
+    "description": "Ji Earth is cultivated soil.",
+    "source": "content/dimensions/D11-DM-JI.md"
+  },
+  {
+    "page_id": "D11-DM-JIA",
+    "title": "Jia Wood Day Master in Home & Environment",
+    "slug": "/home/jia-day-master",
+    "hub": "home",
+    "file": "home/jia-day-master.html",
+    "description": "Jia Wood is the upright tree. In a home reading, its first concern is whether the environment supports a longer direction.",
+    "source": "content/dimensions/D11-DM-JIA.md"
+  },
+  {
+    "page_id": "D11-DM-REN",
+    "title": "Ren Water Day Master in Home & Environment",
+    "slug": "/home/ren-day-master",
+    "hub": "home",
+    "file": "home/ren-day-master.html",
+    "description": "Ren Water is the broad river. In a home reading, it often describes a relationship with movement, openness and access.",
+    "source": "content/dimensions/D11-DM-REN.md"
+  },
+  {
+    "page_id": "D11-DM-WU",
+    "title": "Wu Earth Day Master in Home & Environment",
+    "slug": "/home/wu-day-master",
+    "hub": "home",
+    "file": "home/wu-day-master.html",
+    "description": "Wu Earth is the mountain and the stable bank.",
+    "source": "content/dimensions/D11-DM-WU.md"
+  },
+  {
+    "page_id": "D11-DM-XIN",
+    "title": "Xin Metal Day Master in Home & Environment",
+    "slug": "/home/xin-day-master",
+    "hub": "home",
+    "file": "home/xin-day-master.html",
+    "description": "Xin Metal is refined metal.",
+    "source": "content/dimensions/D11-DM-XIN.md"
+  },
+  {
+    "page_id": "D11-DM-YI",
+    "title": "Yi Wood Day Master in Home & Environment",
+    "slug": "/home/yi-day-master",
+    "hub": "home",
+    "file": "home/yi-day-master.html",
+    "description": "Yi Wood is the climbing plant that adapts to an existing structure.",
+    "source": "content/dimensions/D11-DM-YI.md"
+  },
+  {
+    "page_id": "D11-EMPTY",
+    "title": "What an Empty Home Palace Means for Home & Environment",
+    "slug": "/home/empty",
+    "hub": "home",
+    "file": "home/empty.html",
+    "description": "An empty Home Palace does not mean homelessness, an unstable house or a person who cannot create a settled life.",
+    "source": "content/dimensions/D11-empty.md"
+  },
+  {
+    "page_id": "D11-OVERVIEW",
+    "title": "Home & Environment: What the Home Palace Actually Describes",
+    "slug": "/home/overview",
+    "hub": "home",
+    "file": "home/overview.html",
+    "description": "The Home Palace is traditionally connected with property, family space and what a person builds for later life.",
+    "source": "content/dimensions/D11-home.md"
+  },
+  {
+    "page_id": "D11-LUCK-CYCLES",
+    "title": "How Major Luck and Annual Cycles Change Home & Environment",
+    "slug": "/home/luck-cycles",
+    "hub": "home",
+    "file": "home/luck-cycles.html",
+    "description": "A home exists in time. A decade may make family expansion, work-from-home, relocation or maintenance central.",
+    "source": "content/dimensions/D11-LUCK-CYCLES.md"
+  },
+  {
+    "page_id": "D11-MISREADINGS",
+    "title": "Three Common Misreadings About Home & Environment",
+    "slug": "/home/misreadings",
+    "hub": "home",
+    "file": "home/misreadings.html",
+    "description": "Home readings are easy to turn into property predictions: when to buy, where to live or what a house will be worth.",
+    "source": "content/dimensions/D11-misreadings.md"
+  },
+  {
+    "page_id": "D11-SHENSHA",
+    "title": "How Shensha Change Home & Environment",
+    "slug": "/home/shensha",
+    "hub": "home",
+    "file": "home/shensha.html",
+    "description": "Home shensha are often used to imply that one building or direction is lucky. That claim exceeds what an auxiliary bazi symbol can support.",
+    "source": "content/dimensions/D11-SHENSHA.md"
+  },
+  {
+    "page_id": "D11-TRANSFORMATIONS",
+    "title": "What Transformations Change in Home & Environment",
+    "slug": "/home/transformations",
+    "hub": "home",
+    "file": "home/transformations.html",
+    "description": "Home transformations are often translated into predictions about moving, buying property or enlarging a family.",
+    "source": "content/dimensions/D11-transformations.md"
+  },
+  {
+    "page_id": "D11-TRIAD",
+    "title": "How the Opposite Palace Changes Home & Environment",
+    "slug": "/home/triad",
+    "hub": "home",
+    "file": "home/triad.html",
+    "description": "The Home Palace sits opposite the Children Palace.",
+    "source": "content/dimensions/D11-triad.md"
+  },
+  {
+    "page_id": "D11-USEFUL-GOD",
+    "title": "What the Useful God Changes in Home & Environment",
+    "slug": "/home/useful-god",
+    "hub": "home",
+    "file": "home/useful-god.html",
+    "description": "The useful god does not predict property value or a lucky neighborhood.",
+    "source": "content/dimensions/D11-USEFUL-GOD.md"
+  },
+  {
+    "page_id": "D12-CLASHES",
+    "title": "How Clashes, Harms and Punishments Change Inner Life & Meaning",
+    "slug": "/inner-life/clashes",
+    "hub": "inner-life",
+    "file": "inner-life/clashes.html",
+    "description": "In an inner-life reading, a clash can appear as two values that will not fit into one story.",
+    "source": "content/dimensions/D12-CLASHES.md"
+  },
+  {
+    "page_id": "D12-COMBINATIONS",
+    "title": "How Combinations Change Inner Life & Meaning",
+    "slug": "/inner-life/combinations",
+    "hub": "inner-life",
+    "file": "inner-life/combinations.html",
+    "description": "In an inner-life reading, a combination can describe ideas, identities or practices that have become fused.",
+    "source": "content/dimensions/D12-COMBINATIONS.md"
+  },
+  {
+    "page_id": "D12-DM-BING",
+    "title": "Bing Fire Day Master in Inner Life & Meaning",
+    "slug": "/inner-life/bing-day-master",
+    "hub": "inner-life",
+    "file": "inner-life/bing-day-master.html",
+    "description": "Bing Fire is the visible sun. In an inner-life reading, meaning often feels tied to vitality, contribution and visibility.",
+    "source": "content/dimensions/D12-DM-BING.md"
+  },
+  {
+    "page_id": "D12-DM-DING",
+    "title": "Ding Fire Day Master in Inner Life & Meaning",
+    "slug": "/inner-life/ding-day-master",
+    "hub": "inner-life",
+    "file": "inner-life/ding-day-master.html",
+    "description": "Ding Fire is the focused lamp.",
+    "source": "content/dimensions/D12-DM-DING.md"
+  },
+  {
+    "page_id": "D12-DM-GENG",
+    "title": "Geng Metal Day Master in Inner Life & Meaning",
+    "slug": "/inner-life/geng-day-master",
+    "hub": "inner-life",
+    "file": "inner-life/geng-day-master.html",
+    "description": "Geng Metal is raw metal and the clear cut. In an inner-life reading, meaning often arrives through truth, courage and the refusal to live inside a comfortable lie.",
+    "source": "content/dimensions/D12-DM-GENG.md"
+  },
+  {
+    "page_id": "D12-DM-GUI",
+    "title": "Gui Water Day Master in Inner Life & Meaning",
+    "slug": "/inner-life/gui-day-master",
+    "hub": "inner-life",
+    "file": "inner-life/gui-day-master.html",
+    "description": "Gui Water is mist and fine rain.",
+    "source": "content/dimensions/D12-DM-GUI.md"
+  },
+  {
+    "page_id": "D12-DM-JI",
+    "title": "Ji Earth Day Master in Inner Life & Meaning",
+    "slug": "/inner-life/ji-day-master",
+    "hub": "inner-life",
+    "file": "inner-life/ji-day-master.html",
+    "description": "Ji Earth is cultivated soil. In an inner-life reading, meaning often lives in ordinary care: a meal made for someone, a room kept usable, a weekly practice that creates continuity.",
+    "source": "content/dimensions/D12-DM-JI.md"
+  },
+  {
+    "page_id": "D12-DM-JIA",
+    "title": "Jia Wood Day Master in Inner Life & Meaning",
+    "slug": "/inner-life/jia-day-master",
+    "hub": "inner-life",
+    "file": "inner-life/jia-day-master.html",
+    "description": "Jia Wood is the upright tree. In an inner-life reading, it often describes the need for a direction worth growing toward.",
+    "source": "content/dimensions/D12-DM-JIA.md"
+  },
+  {
+    "page_id": "D12-DM-REN",
+    "title": "Ren Water Day Master in Inner Life & Meaning",
+    "slug": "/inner-life/ren-day-master",
+    "hub": "inner-life",
+    "file": "inner-life/ren-day-master.html",
+    "description": "Ren Water is the broad river. In an inner-life reading, meaning often begins as a large question: Why this life? What is possible? What lies beyond the familiar story?",
+    "source": "content/dimensions/D12-DM-REN.md"
+  },
+  {
+    "page_id": "D12-DM-WU",
+    "title": "Wu Earth Day Master in Inner Life & Meaning",
+    "slug": "/inner-life/wu-day-master",
+    "hub": "inner-life",
+    "file": "inner-life/wu-day-master.html",
+    "description": "Wu Earth is the mountain and the stable bank.",
+    "source": "content/dimensions/D12-DM-WU.md"
+  },
+  {
+    "page_id": "D12-DM-XIN",
+    "title": "Xin Metal Day Master in Inner Life & Meaning",
+    "slug": "/inner-life/xin-day-master",
+    "hub": "inner-life",
+    "file": "inner-life/xin-day-master.html",
+    "description": "Xin Metal is refined metal. In an inner-life reading, meaning often comes through discernment: the person wants a life that feels honest, beautiful, dignified or morally clean.",
+    "source": "content/dimensions/D12-DM-XIN.md"
+  },
+  {
+    "page_id": "D12-DM-YI",
+    "title": "Yi Wood Day Master in Inner Life & Meaning",
+    "slug": "/inner-life/yi-day-master",
+    "hub": "inner-life",
+    "file": "inner-life/yi-day-master.html",
+    "description": "Yi Wood is the climbing plant that finds a route through an existing structure.",
+    "source": "content/dimensions/D12-DM-YI.md"
+  },
+  {
+    "page_id": "D12-EMPTY",
+    "title": "What an Empty Inner Life Palace Means for Inner Life & Meaning",
+    "slug": "/inner-life/empty",
+    "hub": "inner-life",
+    "file": "inner-life/empty.html",
+    "description": "An empty Inner Life Palace does not mean an empty inner world, an unhappy life or a person without meaning.",
+    "source": "content/dimensions/D12-empty.md"
+  },
+  {
+    "page_id": "D12-OVERVIEW",
+    "title": "Inner Life & Meaning: What the Inner Life Palace Actually Describes",
+    "slug": "/inner-life/overview",
+    "hub": "inner-life",
+    "file": "inner-life/overview.html",
+    "description": "The Inner Life Palace is traditionally associated with happiness, enjoyment, mental outlook and what a person finds meaningful.",
+    "source": "content/dimensions/D12-inner-life.md"
+  },
+  {
+    "page_id": "D12-LUCK-CYCLES",
+    "title": "How Major Luck and Annual Cycles Change Inner Life & Meaning",
+    "slug": "/inner-life/luck-cycles",
+    "hub": "inner-life",
+    "file": "inner-life/luck-cycles.html",
+    "description": "The inner life also has seasons. A major luck cycle can make study, service, expression, solitude or practical responsibility the dominant material for a decade.",
+    "source": "content/dimensions/D12-LUCK-CYCLES.md"
+  },
+  {
+    "page_id": "D12-MISREADINGS",
+    "title": "Three Common Misreadings About Inner Life & Meaning",
+    "slug": "/inner-life/misreadings",
+    "hub": "inner-life",
+    "file": "inner-life/misreadings.html",
+    "description": "Inner Life content can become a personality judgement disguised as spiritual insight: this chart is “blessed,” that one is “unhappy,” this person is “too sensitive.” A symbolic…",
+    "source": "content/dimensions/D12-misreadings.md"
+  },
+  {
+    "page_id": "D12-SHENSHA",
+    "title": "How Shensha Change Inner Life & Meaning",
+    "slug": "/inner-life/shensha",
+    "hub": "inner-life",
+    "file": "inner-life/shensha.html",
+    "description": "In an inner-life reading, shensha are sometimes presented as spiritual gifts, karmic burdens or signs of hidden destiny. Those claims are not reliable on their own.",
+    "source": "content/dimensions/D12-SHENSHA.md"
+  },
+  {
+    "page_id": "D12-TRANSFORMATIONS",
+    "title": "What Transformations Change in Inner Life & Meaning",
+    "slug": "/inner-life/transformations",
+    "hub": "inner-life",
+    "file": "inner-life/transformations.html",
+    "description": "Transformations in the Inner Life Palace can be read as shifts in what the person needs in order to feel satisfied, safe or alive.",
+    "source": "content/dimensions/D12-transformations.md"
+  },
+  {
+    "page_id": "D12-TRIAD",
+    "title": "How the Opposite Palace Changes Inner Life & Meaning",
+    "slug": "/inner-life/triad",
+    "hub": "inner-life",
+    "file": "inner-life/triad.html",
+    "description": "The Inner Life Palace sits opposite the Wealth Palace.",
+    "source": "content/dimensions/D12-triad.md"
+  },
+  {
+    "page_id": "D12-USEFUL-GOD",
+    "title": "What the Useful God Changes in Inner Life & Meaning",
+    "slug": "/inner-life/useful-god",
+    "hub": "inner-life",
+    "file": "inner-life/useful-god.html",
+    "description": "In an inner-life reading, the useful god is not a spiritual rank or a sign of enlightenment.",
+    "source": "content/dimensions/D12-USEFUL-GOD.md"
+  },
+  {
+    "page_id": "D13-CLASHES",
+    "title": "How Clashes, Harms and Punishments Change Parents & Authority",
+    "slug": "/parents/clashes",
+    "hub": "parents",
+    "file": "parents/clashes.html",
+    "description": "In a parents-and-authority reading, a clash often describes two claims that cannot both be obeyed. A parent expects loyalty; an adult needs autonomy.",
+    "source": "content/dimensions/D13-CLASHES.md"
+  },
+  {
+    "page_id": "D13-COMBINATIONS",
+    "title": "How Combinations Change Parents & Authority",
+    "slug": "/parents/combinations",
+    "hub": "parents",
+    "file": "parents/combinations.html",
+    "description": "In a parents-and-authority reading, a combination often describes an alliance.",
+    "source": "content/dimensions/D13-COMBINATIONS.md"
+  },
+  {
+    "page_id": "D13-DM-BING",
+    "title": "Bing Fire Day Master in Parents & Authority",
+    "slug": "/parents/bing-day-master",
+    "hub": "parents",
+    "file": "parents/bing-day-master.html",
+    "description": "Bing Fire is the visible sun.",
+    "source": "content/dimensions/D13-DM-BING.md"
+  },
+  {
+    "page_id": "D13-DM-DING",
+    "title": "Ding Fire Day Master in Parents & Authority",
+    "slug": "/parents/ding-day-master",
+    "hub": "parents",
+    "file": "parents/ding-day-master.html",
+    "description": "Ding Fire is the focused lamp.",
+    "source": "content/dimensions/D13-DM-DING.md"
+  },
+  {
+    "page_id": "D13-DM-GENG",
+    "title": "Geng Metal Day Master in Parents & Authority",
+    "slug": "/parents/geng-day-master",
+    "hub": "parents",
+    "file": "parents/geng-day-master.html",
+    "description": "Geng Metal is raw metal and the clear cut.",
+    "source": "content/dimensions/D13-DM-GENG.md"
+  },
+  {
+    "page_id": "D13-DM-GUI",
+    "title": "Gui Water Day Master in Parents & Authority",
+    "slug": "/parents/gui-day-master",
+    "hub": "parents",
+    "file": "parents/gui-day-master.html",
+    "description": "Gui Water is mist and fine rain.",
+    "source": "content/dimensions/D13-DM-GUI.md"
+  },
+  {
+    "page_id": "D13-DM-JI",
+    "title": "Ji Earth Day Master in Parents & Authority",
+    "slug": "/parents/ji-day-master",
+    "hub": "parents",
+    "file": "parents/ji-day-master.html",
+    "description": "Ji Earth is cultivated soil.",
+    "source": "content/dimensions/D13-DM-JI.md"
+  },
+  {
+    "page_id": "D13-DM-JIA",
+    "title": "Jia Wood Day Master in Parents & Authority",
+    "slug": "/parents/jia-day-master",
+    "hub": "parents",
+    "file": "parents/jia-day-master.html",
+    "description": "Jia Wood is the upright tree. In a reading about parents and authority, it often describes the search for a structure that can be trusted.",
+    "source": "content/dimensions/D13-DM-JIA.md"
+  },
+  {
+    "page_id": "D13-DM-REN",
+    "title": "Ren Water Day Master in Parents & Authority",
+    "slug": "/parents/ren-day-master",
+    "hub": "parents",
+    "file": "parents/ren-day-master.html",
+    "description": "Ren Water is the broad river. In a reading about parents and authority, it often describes the need for autonomy and room to move.",
+    "source": "content/dimensions/D13-DM-REN.md"
+  },
+  {
+    "page_id": "D13-DM-WU",
+    "title": "Wu Earth Day Master in Parents & Authority",
+    "slug": "/parents/wu-day-master",
+    "hub": "parents",
+    "file": "parents/wu-day-master.html",
+    "description": "Wu Earth is the mountain and the stable bank.",
+    "source": "content/dimensions/D13-DM-WU.md"
+  },
+  {
+    "page_id": "D13-DM-XIN",
+    "title": "Xin Metal Day Master in Parents & Authority",
+    "slug": "/parents/xin-day-master",
+    "hub": "parents",
+    "file": "parents/xin-day-master.html",
+    "description": "Xin Metal is refined metal.",
+    "source": "content/dimensions/D13-DM-XIN.md"
+  },
+  {
+    "page_id": "D13-DM-YI",
+    "title": "Yi Wood Day Master in Parents & Authority",
+    "slug": "/parents/yi-day-master",
+    "hub": "parents",
+    "file": "parents/yi-day-master.html",
+    "description": "Yi Wood is the climbing plant that finds a route through an existing structure.",
+    "source": "content/dimensions/D13-DM-YI.md"
+  },
+  {
+    "page_id": "D13-EMPTY",
+    "title": "What an Empty Parents Palace Means for Parents & Authority",
+    "slug": "/parents/empty",
+    "hub": "parents",
+    "file": "parents/empty.html",
+    "description": "An empty Parents Palace does not mean absent parents, a bad childhood or an inability to respect authority.",
+    "source": "content/dimensions/D13-empty.md"
+  },
+  {
+    "page_id": "D13-LUCK-CYCLES",
+    "title": "How Major Luck and Annual Cycles Change Parents & Authority",
+    "slug": "/parents/luck-cycles",
+    "hub": "parents",
+    "file": "parents/luck-cycles.html",
+    "description": "Authority changes over time. A major luck period may bring formal responsibility, dependence, family duty or the need to renegotiate an old hierarchy.",
+    "source": "content/dimensions/D13-LUCK-CYCLES.md"
+  },
+  {
+    "page_id": "D13-MISREADINGS",
+    "title": "Three Common Misreadings About Parents & Authority",
+    "slug": "/parents/misreadings",
+    "hub": "parents",
+    "file": "parents/misreadings.html",
+    "description": "Family and authority readings can easily become accusations about a parent, a boss or a whole institution.",
+    "source": "content/dimensions/D13-misreadings.md"
+  },
+  {
+    "page_id": "D13-OVERVIEW",
+    "title": "Parents & Authority: What the Parents Palace Actually Describes",
+    "slug": "/parents/overview",
+    "hub": "parents",
+    "file": "parents/overview.html",
+    "description": "The Parents Palace is traditionally associated with parents, caregivers and the authority a person grows up with.",
+    "source": "content/dimensions/D13-parents.md"
+  },
+  {
+    "page_id": "D13-SHENSHA",
+    "title": "How Shensha Change Parents & Authority",
+    "slug": "/parents/shensha",
+    "hub": "parents",
+    "file": "parents/shensha.html",
+    "description": "Authority-related shensha are often read as signs that a parent, boss or institution will protect, threaten or command. That is too much weight for an auxiliary marker.",
+    "source": "content/dimensions/D13-SHENSHA.md"
+  },
+  {
+    "page_id": "D13-TRANSFORMATIONS",
+    "title": "What Transformations Change in Parents & Authority",
+    "slug": "/parents/transformations",
+    "hub": "parents",
+    "file": "parents/transformations.html",
+    "description": "Transformations in the Parents Palace should not be read as a parent's fate or a prediction that an authority figure will become helpful or dangerous.",
+    "source": "content/dimensions/D13-transformations.md"
+  },
+  {
+    "page_id": "D13-TRIAD",
+    "title": "How the Opposite Palace Changes Parents & Authority",
+    "slug": "/parents/triad",
+    "hub": "parents",
+    "file": "parents/triad.html",
+    "description": "The Parents Palace sits opposite the Health Palace.",
+    "source": "content/dimensions/D13-triad.md"
+  },
+  {
+    "page_id": "D13-USEFUL-GOD",
+    "title": "What the Useful God Changes in Parents & Authority",
+    "slug": "/parents/useful-god",
+    "hub": "parents",
+    "file": "parents/useful-god.html",
+    "description": "In a parents-and-authority reading, the useful god is not evidence that a parent is good, bad, powerful or destined to provide support.",
+    "source": "content/dimensions/D13-USEFUL-GOD.md"
+  }
+]

@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-type="software" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>子平命盘：单盘与双盘</title>
+  <meta name="description" content="子平命盘提供单盘与双盘：输入出生时间，查看个人命盘或两个人的相处结构。">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#f8f5ef">
+  <meta property="og:title" content="子平命盘：单盘与双盘">
+  <meta property="og:description" content="子平命盘提供单盘与双盘，查看个人人生结构或两个人的相处结构。">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23B8381F'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='white'%3E%E5%91%BD%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#14121F; --bg2:#1E1A2E; --card:#221D33; --line:#39314F;
+    --ink:#F2EDF7; --ink2:#9C93B5; --amber:#E8A25C; --amber2:#F5C88F; --violet:#8B7BC7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);
+    background:radial-gradient(140% 60% at 50% -10%,#2B2344 0%,var(--bg) 55%) fixed,var(--bg);
+    line-height:1.75;padding-bottom:56px;min-height:100vh;}
+  .wrap{max-width:460px;margin:0 auto;padding:0 20px;}
+
+  .top{padding:30px 0 6px;text-align:center;}
+  .moon{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;
+    background:radial-gradient(circle at 34% 32%,#F8E3BD 0%,#E8A25C 62%,#C77F3E 100%);
+    box-shadow:0 0 34px rgba(232,162,92,.45);}
+  .top .fm{font-size:11px;letter-spacing:5px;color:var(--amber2);opacity:.85;}
+  .top h1{font-size:26px;font-weight:800;letter-spacing:3px;margin-top:5px;}
+  .top .sub{font-size:12.5px;color:var(--ink2);margin-top:4px;}
+
+  .stepbox{padding:26px 0 10px;}
+  .prog{display:flex;gap:6px;justify-content:center;margin-bottom:26px;}
+  .prog i{width:22px;height:3px;border-radius:2px;background:var(--line);transition:background .3s;}
+  .prog i.f{background:var(--amber);}
+  .step{display:none;animation:fade .45s ease;}
+  .step.on{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .step .q{font-size:20px;font-weight:800;text-align:center;line-height:1.6;margin-bottom:6px;}
+  .step .qh{font-size:12.5px;color:var(--ink2);text-align:center;margin-bottom:24px;}
+  .opts{display:flex;flex-direction:column;gap:11px;}
+  .opts button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:16px;
+    padding:16px 18px;font-size:15px;text-align:left;cursor:pointer;transition:border-color .2s,transform .1s;font-family:inherit;}
+  .opts button:active{transform:scale(.985);}
+  .opts button.sel{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber),0 0 22px rgba(232,162,92,.16);}
+  .fld{margin-bottom:12px;position:relative;}
+  .fld label{display:block;font-size:12px;color:var(--ink2);margin-bottom:6px;letter-spacing:1px;}
+  .fld input,.fld select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:13px 14px;color:var(--ink);font-size:15px;font-family:inherit;outline:none;}
+  .fld input:focus,.fld select:focus{border-color:var(--amber);}
+  .fld input::placeholder{color:#5E5678;}
+  .fld .okmark{position:absolute;right:12px;top:38px;font-size:12px;color:var(--amber2);display:none;}
+
+  .city-pop{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;
+    background:#241F38;border:1px solid var(--amber);border-radius:14px;overflow:hidden;
+    box-shadow:0 14px 40px rgba(0,0,0,.5);max-height:264px;display:none;flex-direction:column;}
+  .city-pop.open{display:flex;}
+  .city-hot{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px;}
+  .city-hot span{font-size:11px;color:var(--ink2);width:100%;margin-bottom:2px;letter-spacing:1px;}
+  .city-hot b{font-style:normal;font-size:12.5px;border:1px solid var(--line);border-radius:14px;
+    padding:5px 13px;color:var(--ink);font-weight:400;cursor:pointer;}
+  .city-hot b:active{border-color:var(--amber);color:var(--amber2);}
+  .city-list{overflow-y:auto;padding:2px 0;}
+  .city-list button{display:block;width:100%;text-align:left;background:none;border:none;color:var(--ink);
+    font-size:13.5px;padding:10px 16px;font-family:inherit;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+  .city-list button:active{background:#2E2848;color:var(--amber2);}
+  .city-list .lon{font-size:10.5px;color:var(--ink2);}
+  .city-empty{padding:18px;text-align:center;font-size:12.5px;color:var(--ink2);display:none;line-height:1.8;}
+  .city-empty small{font-size:10.5px;color:#6E6488;}
+
+  .nav{display:flex;gap:10px;margin-top:24px;}
+  .nav .back{flex:0 0 96px;background:none;border:1px solid var(--line);color:var(--ink2);border-radius:14px;
+    padding:14px;font-size:14px;font-family:inherit;cursor:pointer;}
+  .nav .next{flex:1;background:linear-gradient(135deg,#E8A25C,#D07F3D);border:none;color:#2A1A08;
+    border-radius:14px;padding:14px;font-size:15px;font-weight:800;letter-spacing:2px;font-family:inherit;cursor:pointer;}
+  .ferr{display:none;text-align:center;color:var(--amber2);font-size:12.5px;margin-top:10px;}
+
+  .rpt{display:none;}
+  .rpt-open{text-align:center;padding:30px 0 8px;}
+  .rpt-open .fm{font-size:11px;letter-spacing:4px;color:var(--amber2);}
+  .rpt-open h2{font-size:23px;font-weight:800;line-height:1.65;margin:10px 0 4px;}
+  .rpt-open .pe{font-size:13px;color:var(--ink2);margin-top:8px;}
+  .halo{position:relative;width:150px;height:150px;margin:26px auto 6px;}
+  .halo svg{transform:rotate(-90deg);}
+  .halo .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .halo .c b{font-size:46px;font-weight:800;color:var(--amber2);line-height:1;text-shadow:0 0 26px rgba(232,162,92,.55);}
+  .halo .c span{font-size:11px;color:var(--ink2);margin-top:5px;letter-spacing:2px;}
+  .rpt-open .one{font-size:14.5px;color:var(--ink);padding:0 12px;}
+
+  .chap{margin-top:30px;}
+  .chap .ch-t{font-size:12px;letter-spacing:3px;color:var(--amber);margin-bottom:4px;}
+  .chap .ch-s{font-size:18px;font-weight:800;margin-bottom:14px;}
+  .dcard{background:linear-gradient(160deg,var(--card),#1B1730);border:1px solid var(--line);border-radius:20px;
+    padding:18px;margin-bottom:12px;}
+  .dcard .prose{font-size:14px;line-height:1.85;color:#DCD5EA;}
+  .dcard .prose b{color:var(--amber2);}
+  .tt{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+  .tt span{font-size:11.5px;color:var(--amber2);border:1px solid rgba(232,162,92,.4);border-radius:20px;padding:3px 12px;}
+  .freq{display:flex;flex-direction:column;gap:10px;}
+  .freq .f{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px;
+    display:flex;align-items:center;gap:13px;}
+  .freq .f .nm{width:64px;flex:none;font-size:13.5px;font-weight:700;}
+  .freq .f .wave{flex:1;display:flex;gap:4px;align-items:center;height:26px;}
+  .freq .f .wave i{flex:1;background:var(--line);border-radius:3px;height:8px;}
+  .freq .f .wave i.f{background:linear-gradient(180deg,var(--amber2),var(--amber));box-shadow:0 0 8px rgba(232,162,92,.4);}
+  .freq .f .sc{flex:none;font-size:17px;font-weight:800;color:var(--amber2);width:34px;text-align:right;}
+  .freq .f .sc small{font-size:10px;color:var(--ink2);font-weight:400;}
+
+  .paywrap{position:relative;margin-top:4px;}
+  .paywall{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,rgba(20,18,31,.42) 0%,rgba(20,18,31,.94) 48%);text-align:center;padding:20px;}
+  .paywall .lock{width:36px;height:36px;margin-bottom:10px;}
+  .paywall .t1{font-size:16.5px;font-weight:800;letter-spacing:2px;}
+  .paywall .t2{font-size:12px;color:var(--ink2);margin:7px 0 15px;line-height:1.8;}
+  .paywall .btn{background:linear-gradient(135deg,#E8A25C,#D07F3D);border:none;color:#2A1A08;border-radius:24px;
+    padding:12px 32px;font-size:14px;font-weight:800;letter-spacing:2px;font-family:inherit;cursor:pointer;
+    box-shadow:0 6px 24px rgba(232,162,92,.35);}
+  .paywall .pv{margin-top:12px;font-size:11px;color:var(--ink2);opacity:.8;cursor:pointer;
+    letter-spacing:1px;text-decoration:underline dotted;background:none;border:none;font-family:inherit;}
+  .paycontent{filter:blur(2.5px);pointer-events:none;user-select:none;}
+  .paycontent.free{filter:none;pointer-events:auto;user-select:auto;}
+  .pitem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;}
+  .pitem .h{font-size:13.5px;font-weight:700;margin-bottom:6px;}
+  .pitem .h .lv{font-size:10px;color:var(--amber);margin-left:6px;font-weight:400;letter-spacing:1px;}
+  .pitem .b{font-size:12.5px;color:var(--ink2);line-height:1.8;}
+  .pitem .b p{margin-bottom:8px;}
+  .pitem .b p:last-child{margin-bottom:0;}
+  .pitem .b strong{color:var(--amber2);font-weight:700;}
+  .sev{display:inline-block;font-size:10px;border-radius:10px;padding:1px 8px;margin-left:6px;}
+  .sev.hi{background:rgba(232,120,92,.18);color:#F09B7E;}
+  .sev.mid{background:rgba(232,162,92,.16);color:var(--amber2);}
+  .sev.lo{background:rgba(156,147,181,.16);color:var(--ink2);}
+
+  details{margin-top:22px;}
+  details summary{font-size:12px;color:var(--ink2);letter-spacing:2px;cursor:pointer;list-style:none;text-align:center;}
+  details summary::before{content:"· ";color:var(--amber);}
+  details .body{font-size:11.5px;color:var(--ink2);line-height:1.85;padding:12px 4px 0;}
+  .foot{margin-top:30px;text-align:center;border-top:1px solid var(--line);padding-top:16px;}
+  .foot .disc{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--amber2);}
+  .foot .ver{font-size:10.5px;color:var(--ink2);margin-top:5px;letter-spacing:1px;}
+  .rebuild{display:block;margin:18px auto 0;background:none;border:1px solid var(--line);color:var(--ink2);
+    border-radius:20px;padding:9px 22px;font-size:12.5px;font-family:inherit;letter-spacing:1px;cursor:pointer;}
+  .toast{position:fixed;left:50%;bottom:60px;transform:translateX(-50%);background:#F5C88F;color:#2A1A08;
+    font-size:12.5px;font-weight:700;padding:10px 20px;border-radius:24px;opacity:0;transition:opacity .25s;
+    pointer-events:none;white-space:nowrap;z-index:99;}
+  .toast.show{opacity:1;}
+
+  /* ===== 排盘模块（补进去的，风格跟随原夜话版） ===== */
+  .pp-btn{
+    width:100%;margin-top:4px;padding:13px;border-radius:16px;
+    background:linear-gradient(135deg,#2A2340,#221B34);
+    border:1px solid rgba(245,200,143,.45);color:var(--amber, #F5C88F);
+    font-size:15px;font-family:inherit;cursor:pointer;letter-spacing:.5px;
+    transition:.2s;
+  }
+  .pp-btn:hover{border-color:var(--amber,#F5C88F);background:linear-gradient(135deg,#322A4C,#28203C);}
+  .panbox{display:none;margin-top:14px;}
+  .panbox.show{display:block;animation:fadeUp .35s ease;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .pan-card{
+    background:var(--card,#1E1830);border:1px solid var(--line,#39314F);
+    border-radius:20px;padding:18px 16px;
+  }
+  .pan-hint{font-size:12px;color:var(--dim,#8B83A8);margin-bottom:12px;line-height:1.7;}
+  .pan-pillars{display:flex;gap:9px;justify-content:space-between;}
+  .pan-col{
+    flex:1;text-align:center;background:rgba(255,255,255,.03);
+    border:1px solid var(--line,#39314F);border-radius:14px;padding:12px 4px 10px;
+  }
+  .pan-col.me{border-color:rgba(245,200,143,.55);background:rgba(245,200,143,.07);}
+  .pan-col .p-n{font-size:11px;color:var(--dim,#8B83A8);margin-bottom:7px;letter-spacing:1px;}
+  .pan-col .p-gz{font-size:21px;line-height:1.25;color:var(--ink,#F2EEFA);font-weight:600;}
+  .pan-col.me .p-gz{color:var(--amber,#F5C88F);}
+  .pan-col .p-ss{font-size:11px;color:var(--dim,#8B83A8);margin-top:6px;}
+  .pan-col.me .p-ss{color:rgba(245,200,143,.85);}
+  .pan-split{height:1px;background:var(--line,#39314F);margin:16px 0 13px;}
+  .pan-t{font-size:12px;color:var(--dim,#8B83A8);margin-bottom:9px;letter-spacing:.5px;}
+  .pan-dayun{display:flex;gap:6px;flex-wrap:wrap;}
+  .pan-dy span{
+    display:inline-block;min-width:44px;text-align:center;
+    padding:7px 4px;border-radius:10px;font-size:13px;
+    background:rgba(255,255,255,.035);border:1px solid var(--line,#39314F);
+    color:var(--ink,#F2EEFA);
+  }
+  .pan-dy span.f{background:rgba(245,200,143,.1);border-color:rgba(245,200,143,.4);color:var(--amber,#F5C88F);}
+  .pan-note{font-size:11px;color:var(--dim,#8B83A8);margin-top:11px;line-height:1.75;}
+  .pan-warn{font-size:12px;color:#E8A25C;margin-top:10px;line-height:1.7;}
+
+</style>
+<style id="mintu-visual-system">
+  :root{
+    --bg:#F8F5EF;--bg2:#EDE7DC;--card:#FFFDF9;--line:#D8CEC0;
+    --ink:#201D19;--ink2:#6B6259;--amber:#B8381F;--amber2:#8E2A18;--violet:#B8381F;
+    --font-display:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+    --font-text:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --dim:#6B6259;
+    --radius:8px;
+  }
+  html{background:var(--bg);scroll-behavior:smooth;}
+  body{
+    min-height:100vh;padding:0;background:var(--bg);color:var(--ink);
+    font-family:var(--font-text);line-height:1.7;
+  }
+  button,input,select{font:inherit;}
+  button{cursor:pointer;}
+  .wrap{width:min(calc(100% - 80px),1180px);max-width:1180px;margin:0 auto;padding:0;}
+  .entry-grid{
+    display:grid;grid-template-columns:minmax(0,1fr) 448px;
+    gap:72px;align-items:start;min-height:100svh;padding:44px 0 72px;
+  }
+  .top{
+    display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:16px;
+    text-align:left;padding:0;border-top:1px solid var(--ink);
+  }
+  .moon{
+    grid-column:1;grid-row:1;width:44px;height:44px;margin:20px 0 0;border-radius:4px;
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    background:var(--amber);box-shadow:none;font-family:var(--font-display);
+    font-size:24px;font-weight:600;line-height:1;
+  }
+  .top .fm{
+    grid-column:2;grid-row:1;align-self:center;margin-top:20px;
+    color:var(--ink);font-size:14px;font-weight:600;letter-spacing:.18em;
+  }
+  .top h1{
+    grid-column:1/-1;margin:84px 0 0;color:var(--ink);
+    font-family:var(--font-display);font-size:clamp(58px,7.2vw,96px);
+    font-weight:500;line-height:1.08;letter-spacing:-.045em;
+  }
+  .top h1 span{color:var(--amber);}
+  .brand-tagline{
+    grid-column:1/-1;margin-top:18px;color:var(--ink2);
+    font-family:var(--font-display);font-size:15px;letter-spacing:.18em;
+  }
+  .top h1,.top .sub,.hero-facts,.entry-grid .stepbox{animation:enter-soft .55s cubic-bezier(.2,.75,.25,1) both;}
+  .top .sub{animation-delay:.06s;}
+  .hero-facts{animation-delay:.12s;}
+  .entry-grid .stepbox{animation-delay:.08s;}
+  @keyframes enter-soft{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .top .sub{
+    grid-column:1/-1;max-width:620px;margin-top:28px;color:var(--ink2);
+    font-size:18px;line-height:1.8;
+  }
+  .hero-facts{
+    grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:24px;margin-top:64px;padding-top:20px;border-top:1px solid var(--line);
+  }
+  .hero-facts b{display:block;color:var(--ink);font-size:18px;font-weight:600;}
+  .hero-facts span{display:block;margin-top:5px;color:var(--ink2);font-size:13px;}
+  .stepbox{
+    position:sticky;top:24px;padding:28px;border:1px solid var(--line);
+    border-radius:var(--radius);background:var(--card);box-shadow:none;
+  }
+  .prog{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:0 0 28px;}
+  .prog i{width:auto;height:3px;border-radius:0;background:var(--line);transition:background .18s;}
+  .prog i.f{background:var(--amber);}
+  .step{animation:step-in .26s ease both;}
+  @keyframes step-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .step .q{
+    margin:0 0 8px;text-align:left;color:var(--ink);
+    font-family:var(--font-display);font-size:28px;font-weight:600;line-height:1.35;letter-spacing:-.02em;
+  }
+  .step .qh{margin:0 0 24px;text-align:left;color:var(--ink2);font-size:13px;line-height:1.7;}
+  .opts{display:grid;gap:10px;}
+  .opts button{
+    min-height:54px;padding:15px 16px;border:1px solid var(--line);border-radius:6px;
+    background:#fff;color:var(--ink);text-align:left;font-size:15px;line-height:1.55;
+    transition:border-color .18s,background .18s,transform .12s;
+  }
+  .opts button:hover{border-color:var(--ink);background:#FCFAF5;transform:translateY(-1px);}
+  .opts button:active{transform:translateY(1px);}
+  .opts button.sel{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber);background:#FFF8F3;}
+  .fld{margin:0 0 16px;}
+  .fld label{display:block;margin-bottom:7px;color:var(--ink);font-size:13px;font-weight:600;letter-spacing:0;}
+  .fld input,.fld select{
+    width:100%;height:48px;padding:0 13px;border:1px solid var(--line);border-radius:6px;
+    background:#fff;color:var(--ink);font-size:16px;outline:none;
+  }
+  .fld input:focus,.fld select:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(184,56,31,.12);}
+  .fld input::placeholder{color:#9A9187;}
+  .fld .okmark{right:12px;top:39px;color:var(--amber2);font-size:12px;}
+  .stepbox .selfg,.stepbox .pg{
+    min-height:48px;border-radius:6px !important;background:#fff !important;color:var(--ink) !important;
+    box-shadow:none !important;
+  }
+  .city-pop{
+    top:calc(100% + 5px);border:1px solid var(--ink);border-radius:6px;
+    background:#fff;box-shadow:0 18px 36px rgba(32,29,25,.12);
+  }
+  .city-hot b{border:1px solid var(--line);border-radius:4px;background:#FCFAF5;}
+  .city-hot b:active,.city-list button:active{background:#F4EDE3;color:var(--amber);}
+  .city-list button{color:var(--ink);}
+  .city-list .lon,.city-empty,.city-empty small{color:var(--ink2);}
+  .pp-btn{
+    width:100%;min-height:46px;padding:10px 14px;margin-top:8px;
+    border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);
+    font-size:14px;font-weight:600;transition:border-color .18s,background .18s;
+  }
+  .pp-btn:hover{border-color:var(--ink);background:#FCFAF5;}
+  .pan-card{border:1px solid var(--line);border-radius:6px;background:#fff;padding:18px;}
+  .pan-col{border-radius:4px;background:#FCFAF5;}
+  .pan-col.me{background:#FFF7F1;border-color:var(--amber);}
+  .pan-col .p-gz{color:var(--ink);}
+  .pan-col.me .p-gz{color:var(--amber);}
+  .pan-dy span{border-radius:4px;}
+  .nav{display:grid;grid-template-columns:96px 1fr;gap:10px;margin-top:24px;}
+  .nav .back,.nav .next{min-height:48px;border-radius:6px;font-size:15px;font-weight:600;letter-spacing:0;}
+  .nav .back{border:1px solid var(--line);background:transparent;color:var(--ink2);}
+  .nav .back:hover{border-color:var(--ink);color:var(--ink);}
+  .nav .next{border:1px solid var(--amber);background:var(--amber);color:#fff;font-weight:600;}
+  .nav .next:hover{background:var(--amber2);border-color:var(--amber2);transform:translateY(-1px);}
+  .nav .next:active{transform:translateY(1px);}
+  .ferr{color:var(--amber2);text-align:left;font-size:13px;}
+
+  body.reporting{padding-bottom:64px;}
+  body.reporting .entry-grid{display:none;}
+  .rpt{display:none;max-width:1180px;margin:0 auto;}
+  .rpt-open{
+    display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;
+    padding:56px 0 36px;border-top:1px solid var(--ink);text-align:left;
+  }
+  .rpt-open .fm{grid-column:1/-1;color:var(--amber);font-size:13px;font-weight:600;letter-spacing:.16em;}
+  .rpt-open h2{
+    grid-column:1;margin:0;color:var(--ink);font-family:var(--font-display);
+    font-size:clamp(38px,5vw,64px);font-weight:500;line-height:1.18;letter-spacing:-.04em;
+  }
+  .rpt-open .pe{grid-column:2;align-self:end;margin:0;color:var(--ink2);font-size:16px;line-height:1.8;}
+  .rpt-open .one{grid-column:1/-1;margin-top:12px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink2);font-size:14px;}
+  .rpt-open .one:empty{display:none;}
+  .halo{display:none !important;}
+  .chap{margin:0;padding:36px 0;border-top:1px solid var(--line);}
+  .chap .ch-t{color:var(--amber);font-size:12px;font-weight:600;letter-spacing:.16em;margin-bottom:8px;}
+  .chap .ch-s{
+    margin:0 0 22px;color:var(--ink);font-family:var(--font-display);
+    font-size:clamp(26px,3vw,36px);font-weight:600;line-height:1.3;letter-spacing:-.02em;
+  }
+  .dcard{
+    margin:0;padding:24px 28px;border:1px solid var(--line);border-left:3px solid var(--amber);
+    border-radius:0 var(--radius) var(--radius) 0;background:var(--card);
+  }
+  .dcard .prose{color:var(--ink);font-size:16px;line-height:1.9;}
+  .dcard .prose b{color:var(--amber2);font-weight:600;}
+  .tt{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
+  .tt span{padding:4px 9px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink2);font-size:12px;}
+  .freq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  .freq .f{
+    min-width:0;padding:20px !important;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--card);display:block;color:var(--ink);
+    transition:transform .18s,border-color .18s;
+  }
+  .freq .f:hover{transform:translateY(-2px);border-color:#B8AD9F;}
+  .freq .f .nm{width:auto;color:var(--ink);font-family:var(--font-display);font-size:18px;font-weight:600;line-height:1.45;}
+  .freq .f .sc{width:auto;color:var(--ink2);font-weight:500;text-align:left;}
+  .paywrap{position:relative;margin:0;}
+  .paywall{
+    position:relative;inset:auto;z-index:1;display:grid;grid-template-columns:1fr auto;
+    align-items:center;gap:10px 24px;padding:20px 22px;margin-bottom:18px;
+    border:1px solid #E6C5B8;border-radius:var(--radius);background:#FFF7F2;text-align:left;
+  }
+  .paywall{display:none !important;}
+  .paywall .lock{display:none;}
+  .paywall .t1{grid-column:1;color:var(--ink);font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:0;}
+  .paywall .t2{grid-column:1;margin:0;color:var(--ink2);font-size:13px;line-height:1.6;}
+  .paywall .btn{
+    grid-column:2;grid-row:1/3;min-height:46px;padding:0 20px;border:1px solid var(--amber);
+    border-radius:6px;background:var(--amber);color:#fff;font-size:14px;font-weight:600;
+    letter-spacing:0;box-shadow:none;
+  }
+  .paywall .btn:hover{background:var(--amber2);}
+  .paywall .pv{grid-column:1;justify-self:start;margin:0;color:var(--ink2);font-size:12px;text-decoration:underline;text-underline-offset:3px;}
+  .paycontent{filter:none !important;pointer-events:auto !important;user-select:auto !important;}
+  .pitem{
+    margin:0 0 12px;padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--card);
+  }
+  .pitem .h{color:var(--ink);font-family:var(--font-display);font-size:18px;font-weight:600;margin-bottom:10px;}
+  .pitem .h .lv{color:var(--amber);font-size:11px;letter-spacing:.12em;}
+  .pitem .b{color:var(--ink2);font-size:14px;line-height:1.9;}
+  .pitem .b strong{color:var(--ink);font-weight:600;}
+  .sev{border-radius:2px;}
+  details{margin:18px 0;border-top:1px solid var(--line);padding-top:16px;}
+  details summary{
+    display:flex;align-items:center;gap:10px;text-align:left;color:var(--ink);
+    font-size:16px;font-weight:600;letter-spacing:0;list-style:none;
+  }
+  details summary::-webkit-details-marker{display:none;}
+  details summary::marker{content:"";}
+  details summary::before{content:"＋";display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;
+    border:1px solid var(--line);border-radius:50%;color:var(--amber);font-size:13px;}
+  details[open] summary::before{content:"－";}
+  details .body{padding:14px 0 0;color:var(--ink2);font-size:13px;line-height:1.85;}
+  .evidence{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);}
+  .ev-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--ink);font-size:15px;font-weight:600;}
+  .ev-head span{color:var(--amber);font-size:12px;font-weight:500;}
+  .ev-basis,.ev-empty{margin:8px 0 14px;color:var(--ink2);font-size:13px;line-height:1.8;}
+  .ev-list{display:grid;gap:10px;list-style:none;padding:0;margin:0;}
+  .ev-item{padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:#FCFAF5;}
+  .ev-meta{color:var(--amber2);font-size:12px;font-weight:600;}
+  .ev-source{margin-top:2px;color:var(--ink);font-size:13px;font-weight:500;}
+  .ev-item p{margin:8px 0 0;color:var(--ink2);font-size:13px;line-height:1.75;}
+  .ev-item p strong{display:inline-block;min-width:62px;margin-right:6px;color:var(--ink);font-weight:600;}
+  .ev-item blockquote{
+    margin:9px 0 0;padding:10px 12px;border-left:2px solid var(--amber);
+    background:#fff;color:var(--ink);font-family:var(--font-display);font-size:14px;line-height:1.8;
+  }
+  .foot{margin:44px 0 0;padding:24px 0 0;border-top:1px solid var(--ink);text-align:left;}
+  .foot .disc{color:var(--ink);font-size:14px;font-weight:600;letter-spacing:0;}
+  .foot .ver{margin-top:4px;color:var(--ink2);font-size:12px;letter-spacing:0;}
+  .rebuild{
+    min-height:44px;margin:18px 0 0;padding:0 18px;border:1px solid var(--line);
+    border-radius:6px;background:transparent;color:var(--ink);font-size:14px;font-weight:600;letter-spacing:0;
+  }
+  .rebuild:hover{border-color:var(--ink);background:var(--card);}
+  .site-footer-note{
+    margin-top:56px;padding:22px 0 32px;border-top:1px solid var(--line);
+    color:var(--ink2);font-size:13px;line-height:1.8;
+  }
+  .site-footer-note a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px;}
+  .toast{bottom:24px;border-radius:4px;background:var(--ink);color:var(--bg);}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:3px;}
+  .skip-link{position:fixed;left:16px;top:-64px;z-index:100;padding:12px 16px;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:4px;}
+  .skip-link:focus{top:16px;}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important;}
+  }
+  @media (max-width: 980px){
+    .wrap{width:min(calc(100% - 40px),760px);}
+    .entry-grid{grid-template-columns:1fr;gap:40px;min-height:auto;padding:28px 0 56px;}
+    .top h1{margin-top:54px;font-size:clamp(48px,10vw,74px);}
+    .hero-facts{margin-top:40px;}
+    .stepbox{position:static;}
+    .rpt-open,.rpt-open h2,.rpt-open .pe,.rpt-open .one{grid-column:1;}
+    .rpt-open{grid-template-columns:1fr;gap:18px;}
+  }
+  @media (max-width: 680px){
+    .wrap{width:calc(100% - 32px);}
+    .entry-grid{padding-top:18px;}
+    .top{grid-template-columns:44px minmax(0,1fr);column-gap:12px;}
+    .moon{width:38px;height:38px;font-size:21px;}
+    .top .fm{margin-top:18px;font-size:13px;}
+    .top h1{margin-top:42px;font-size:clamp(44px,14vw,60px);line-height:1.12;}
+    .top .sub{margin-top:20px;font-size:16px;}
+    .hero-facts{grid-template-columns:1fr;gap:12px;padding-top:16px;}
+    .hero-facts b{font-size:16px;}
+    .stepbox{padding:20px;border-radius:6px;}
+    .step .q{font-size:24px;}
+    .freq{grid-template-columns:1fr;}
+    .rpt-open{padding-top:30px;}
+    .rpt-open h2{font-size:38px;}
+    .chap{padding:28px 0;}
+    .dcard{padding:20px;}
+    .paywall{grid-template-columns:1fr;padding:18px;}
+    .paywall .btn{grid-column:1;grid-row:auto;width:100%;margin-top:6px;}
+    .paywall .pv{grid-column:1;}
+    .pitem{padding:18px;}
+    .nav{grid-template-columns:84px 1fr;}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#entry">跳到主要内容</a>
+<div class="wrap">
+<div class="entry-grid" id="entry">
+  <header class="top" id="top">
+    <div class="moon">命</div>
+    <div class="fm">子平命盘</div>
+    <h1><span>子平</span><br>命盘</h1>
+    <div class="brand-tagline">命由天定，运由你定</div>
+    <div class="sub">用出生时间排出命盘，再按命格、感情、事业、财富、健康、家庭等生活方向展开。单人可看人生结构，双人可看两套命盘如何相处。</div>
+    <div class="hero-facts">
+      <div><b>多个生活方向</b><span>从命格到父母与权威，逐项展开</span></div>
+      <div><b>单盘 / 双盘</b><span>一个人的命盘与两个人的相处分开生成</span></div>
+      <div><b>本次不保存</b><span>出生信息只用于当前页面的报告计算</span></div>
+    </div>
+  </header>
+
+  <!-- ============ 分步表单 ============ -->
+  <div class="stepbox" id="stepBox">
+    <div class="prog" id="prog"></div>
+
+    <!-- step0 -->
+    <div class="step on" data-s="0">
+      <div class="q">你想先看哪一种？</div>
+      <div class="qh">单盘看自己的人生结构；双盘看两套命盘在同一段关系里的互动。</div>
+      <div class="opts" id="modeOpts">
+        <button data-v="self">单盘：查看我的人生结构</button>
+        <button data-v="partner">双盘：查看两个人的相处</button>
+      </div>
+    </div>
+
+    <!-- step1 -->
+    <div class="step" data-s="1">
+      <div class="q">你的出生信息</div>
+      <div class="qh">用于排八字、校正真太阳时，并生成当前这份报告。本次不保存。</div>
+      <div class="fld"><label>性别</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;">
+          <button class="selfg" data-v="女" style="background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:14px;font-size:15px;font-family:inherit;cursor:pointer;">女</button>
+          <button class="selfg" data-v="男" style="background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:14px;font-size:15px;font-family:inherit;cursor:pointer;">男</button>
+        </div></div>
+      <div class="fld"><label>出生日期</label><input type="date" id="selfDate" value="1992-09-12"></div>
+      <div class="fld"><label>时辰（不知道可以跳过）</label>
+        <select id="selfHour"><option value="">不知道</option><option>子时 23-1</option><option>丑时 1-3</option><option>寅时 3-5</option><option>卯时 5-7</option><option>辰时 7-9</option><option>巳时 9-11</option><option>午时 11-13</option><option>未时 13-15</option><option>申时 15-17</option><option>酉时 17-19</option><option>戌时 19-21</option><option>亥时 21-23</option></select></div>
+      <div class="fld">
+        <label>出生地点（从列表点选，关系到真太阳时修正）</label>
+        <input type="text" id="selfCity" placeholder="输入城市名，如：广州" autocomplete="off">
+        <span class="okmark" id="selfCityOk">已定位</span>
+        <div class="city-pop" id="selfCityPop">
+          <div class="city-hot" data-hot></div>
+          <div class="city-list" data-list></div>
+          <div class="city-empty">列表里没有这个城市<br><small>精确到地级市即可，请试试它所属的市，如「花都」→「广州市」</small></div>
+        </div>
+      </div>
+
+      <button class="pp-btn" id="selfPanBtn">排一下我的八字和大运</button>
+      <div class="panbox" id="selfPanBox"></div>
+    </div>
+
+    <!-- step2 -->
+    <div class="step" data-s="2">
+      <div class="q">你平时的状态</div>
+      <div class="qh">用来校正表达方式，不参与命盘排定。</div>
+      <div class="opts" id="traitOpts">
+        <button data-v="偏内向">话不多，先观察再靠近</button>
+        <button data-v="居中">看场合，可静可动</button>
+        <button data-v="偏外向">热闹里有能量，先说了再说</button>
+      </div>
+    </div>
+
+    <!-- step3 -->
+    <div class="step" data-s="3">
+      <div class="q" id="painQ"></div>
+      <div class="qh" id="painQh"></div>
+      <div class="opts" id="painOpts"></div>
+    </div>
+
+    <!-- step4（仅双人） -->
+    <div class="step" data-s="4" id="stepPartner">
+      <div class="q">对方的出生信息</div>
+      <div class="qh">用于排出第二张命盘，再与你的命盘做合参。</div>
+      <div class="fld"><label>性别</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;">
+          <button class="pg" data-v="男" style="background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:14px;font-size:15px;font-family:inherit;cursor:pointer;">男</button>
+          <button class="pg" data-v="女" style="background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:14px;font-size:15px;font-family:inherit;cursor:pointer;">女</button>
+        </div></div>
+      <div class="fld"><label>出生日期</label><input type="date" id="pDate" value="1990-05-20"></div>
+      <div class="fld"><label>时辰（不知道可以跳过）</label>
+        <select id="pHour"><option value="">不知道</option><option>子时 23-1</option><option>丑时 1-3</option><option>寅时 3-5</option><option>卯时 5-7</option><option>辰时 7-9</option><option selected>巳时 9-11</option><option>午时 11-13</option><option>未时 13-15</option><option>申时 15-17</option><option>酉时 17-19</option><option>戌时 19-21</option><option>亥时 21-23</option></select></div>
+      <div class="fld">
+        <label>出生地点（从列表点选，关系到真太阳时修正）</label>
+        <input type="text" id="pCity" placeholder="输入城市名，如：北京" autocomplete="off">
+        <span class="okmark" id="pCityOk">已定位</span>
+        <div class="city-pop" id="pCityPop">
+          <div class="city-hot" data-hot></div>
+          <div class="city-list" data-list></div>
+          <div class="city-empty">列表里没有这个城市<br><small>精确到地级市即可，请试试它所属的市</small></div>
+        </div>
+      </div>
+
+      <button class="pp-btn" id="pPanBtn">排一下对方的八字和大运</button>
+      <div class="panbox" id="pPanBox"></div>
+    </div>
+
+    <div class="nav">
+      <button class="back" id="backBtn">上一步</button>
+      <button class="next" id="nextBtn">继续</button>
+    </div>
+    <div class="ferr" id="ferr"></div>
+  </div>
+</div>
+
+  <!-- ============ 双人报告 ============ -->
+  <div class="rpt" id="rptPartner">
+    <div class="rpt-open">
+      <div class="fm">子平命盘 · 双盘</div>
+      <h2>两张命盘，<br>怎样相处。</h2>
+      <div class="pe" id="pPain">你提到，最近不太确定对方的心意。这份合参先从这里展开。</div>
+      <div class="halo hide-score" style="display:none"></div>
+      <div class="one" id="pOne">正在按你们俩的出生信息推算……</div>
+    </div>
+
+    <div class="chap">
+      <div class="ch-t">第一部分</div>
+      <div class="ch-s">先说你们这段关系的底子</div>
+      <div class="dcard"><div class="prose" id="pProse">
+        对方嘴上爱挑点小毛病，<b>心里其实很照顾人</b>。偏内向，情绪不太挂在脸上，安全感来自「被放在心上」。对方表达在意的方式是做实事，不是说情话——你要是只听话，会漏掉对方大半的好意。
+        <div class="tt"><span>慢热</span><span>重细节</span><span>行动派</span><span>情绪内收</span></div>
+      </div></div>
+    </div>
+
+    <div class="chap">
+      <div class="ch-t">第二部分</div>
+      <div class="ch-s">你们的相处维度</div>
+      <div class="freq" id="freqP"></div>
+    </div>
+
+    <div class="chap">
+      <div class="ch-t">第三部分</div>
+      <div class="ch-s">完整报告 · 双方机制与共同行动</div>
+      <div class="paywrap">
+        <div class="paywall">
+          <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="#F5C88F" stroke-width="1.6">
+            <rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+          </svg>
+          <div class="t1">你们俩的完整报告</div>
+          <div class="t2">命格、感情、事业、财富、健康、家庭等方向<br>双方机制 · 共同互动 · 摩擦点 · 行动与边界</div>
+    <button class="btn unlock">支付还没接通 · 先看全文</button>
+          <button class="pv">演示预览 · 展开看完整示例文案</button>
+        </div>
+        <div class="paycontent">
+          <div class="pitem"><div class="h">六维逐条详解<span class="lv">完整版</span></div>
+            <div class="b">
+              <p><strong>沟通 3 分：</strong>你们都愿意聊，但频道不同——你想当下把话说开，对方想先自己消化。没有谁错，只是节奏要互相等。</p>
+              <p><strong>情绪 4 分：</strong>这是你们最强的一项。吵得再凶，都没人说过真正伤人的话，说明彼此都在留余地。</p>
+              <p><strong>价值观 4 分：</strong>大方向上你们惊人地一致：钱怎么花、日子怎么过、要不要孩子，你们都聊过且答案接近。</p>
+              <p><strong>生活节奏 3 分：</strong>对方偏规律，你偏随性。小事上互相迁就，攒多了会变成「凭什么又是我让」。</p>
+              <p><strong>表达力 2 分：</strong>两个人都不擅长把「我在乎你」说出口。爱意都藏在做的事里，可惜对方有时候接收不到。</p>
+              <p><strong>稳定性 4 分：</strong>你们的底座是稳的。真正动摇这段关系的，从来不是外界，而是冷战那几天的沉默。</p>
+            </div></div>
+          <div class="pitem"><div class="h">和好倾向<span class="lv">0~1</span></div>
+            <div class="b">偏积极（约 0.7）。依据有三：你们吵架从不说真正伤人的狠话；冷战期间对方仍在做那些只有对方会做的小事——报平安、留门、给你带宵夜；你们都保留着对方的习惯记忆。<strong>念旧的人，都留着一扇没锁的门。</strong>但积极不等于会自动和好：你们缺的不是感情，是一个台阶。谁先递，谁就赢。</div></div>
+          <div class="pitem"><div class="h">顺期 / 承压期<span class="lv">时间窗</span></div>
+            <div class="b">每年 3—5 月你们的相处偏顺，适合安排旅行、见朋友、聊未来——共同经历会自动修复感情库存。9—11 月容易因琐事承压：工作节奏、家庭事务叠加，吵架概率上浮。记住一条规则：<strong>承压期不做大决定、不翻旧账、不说分手，过了 11 月再谈。</strong></div></div>
+          <div class="pitem"><div class="h">前五年回顾</div>
+            <div class="b">2021—2022：聚少离多的两年，你们的默契是被距离磨出来的——报平安、存话题、见面时加倍补偿。2023：有过一次明显的立场碰撞，关于「以后在哪里生活」，那次谁都没说服谁，只是各自让了半步。2024—2025：进入平淡期，不吵了，也不太聊了。<strong>平淡不是坏事，但一直平淡下去，就会变成熟悉的陌生人。</strong></div></div>
+          <div class="pitem"><div class="h">后五年展望</div>
+            <div class="b">2026—2027：关系会经历一次「重新选择」——不是危机，而是两个人都清醒地问自己：还是对方吗？答对这一次，后面十年都稳。2028—2029：适合推进实质性的合并——同居、结婚、共同置业，你们的配合度在共同目标面前最高。2030 之后：<strong>你们会活成彼此的默认选项，不是激情，是习惯成自然的笃定。</strong></div></div>
+          <div class="pitem"><div class="h">风险点</div>
+            <div class="b">冷战循环<span class="sev hi">高</span>：你们都等对方先低头，一次冷战平均拖 3—5 天，拖一次，感情库存扣一成。<br>表达错位<span class="sev mid">中</span>：对方用做事说爱你，你想用话听到爱——两个人都在付出，两个人都觉得没收到。<br>节奏差异<span class="sev lo">低</span>：慢热的对方和急性子的你，磨一磨就习惯了，不构成实质威胁。</div></div>
+          <div class="pitem"><div class="h">相处建议</div>
+            <div class="b">一、立一条「24 小时规则」：吵架可以，冷战不超过 24 小时，到点必须有一方先开口——先开口的人不是输，是救场。二、给对方的沉默留半天，给你的表达留一句：对方需要空间消化，你需要把「我不高兴」说出来而不是演出来。三、每月一次不看手机的饭局：<strong>你们的感情库存靠共同经历充值，不靠节日仪式感。</strong></div></div>
+        </div>
+      </div>
+    </div>
+
+    <details>
+      <summary>技术注脚</summary>
+      <div class="body">
+        本次分析基于：双方完整出生信息（含时辰）；双方出生地已按城市经度做真太阳时修正；参考上升点与第七宫位置。<br>
+        报告结构固定，仅内容随输入变化；结论为软性参考，不构成任何确定性断言。
+      </div>
+    </details>
+
+    <div class="foot">
+      <div class="disc">娱乐参考，不作决策依据</div>
+      <div class="ver">子平命盘 版本 0.1</div>
+    </div>
+    <button class="rebuild">再问一次</button>
+  </div>
+
+  <!-- ============ 单人报告 ============ -->
+  <div class="rpt" id="rptSelf">
+    <div class="rpt-open">
+      <div class="fm">子平命盘 · 单盘</div>
+      <h2>你的命盘，<br>从底层到现实。</h2>
+      <div class="pe" id="sPain">这次不只看感情。命格、事业、财富、健康、家庭和内在状态，会一起展开。</div>
+      <div class="halo" id="sHalo">
+        <svg width="150" height="150">
+          <circle cx="75" cy="75" r="64" fill="none" stroke="#39314F" stroke-width="7"/>
+          <circle cx="75" cy="75" r="64" fill="none" stroke="url(#gg2)" stroke-width="7" stroke-linecap="round"
+            stroke-dasharray="402" stroke-dashoffset="402" id="sRingFg"/>
+          <defs><linearGradient id="gg2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F5C88F"/><stop offset="100%" stop-color="#E8A25C"/></linearGradient></defs>
+        </svg>
+        <div class="c"><b id="sScore">–</b><span id="sScoreLabel">综合 / 5</span></div>
+      </div>
+      <div class="one" id="sOne">正在按你的出生信息生成完整报告……</div>
+    </div>
+
+    <div class="chap">
+      <div class="ch-t">第一部分</div>
+      <div class="ch-s">你这次会看到的人生总览</div>
+      <div class="dcard"><div class="prose" id="sProse">
+        你看起来随和好说话，<b>其实心里有一本很清楚的账</b>。你习惯先照顾对方的感受，把自己的需求往后放——久了会累，累了又不说，最后靠疏远来「惩罚」对方，也惩罚自己。你不是在找一个完美的人，你是在找一个<b>能让你安心做自己</b>的人。
+        <div class="tt"><span>先给后要</span><span>敏感细腻</span><span>嘴硬心软</span><span>重安全感</span></div>
+      </div></div>
+    </div>
+
+    <div class="chap">
+      <div class="ch-t">第二部分</div>
+      <div class="ch-s">生活维度</div>
+      <div class="freq" id="freqS"></div>
+    </div>
+
+    <div class="chap">
+      <div class="ch-t">第三部分</div>
+      <div class="ch-s">完整报告 · 你的模式与行动</div>
+      <div class="paywrap">
+        <div class="paywall">
+          <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="#F5C88F" stroke-width="1.6">
+            <rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+          </svg>
+          <div class="t1">你的完整报告</div>
+          <div class="t2">命格、性格、感情、事业、财富、健康、家庭、子女、迁移、人际、居家、内在、父母<br>每维包含命盘依据、现实场景、行动建议与边界</div>
+    <button class="btn unlock">支付还没接通 · 先看全文</button>
+          <button class="pv">演示预览 · 展开看完整示例文案</button>
+        </div>
+        <div class="paycontent">
+          <div class="pitem"><div class="h">逐条详解<span class="lv">完整版</span></div>
+            <div class="b" id="sDimsDetail">
+              <p><strong>自我认知 4/5：</strong>你其实很清楚自己要什么、忍不了什么，只是习惯把答案藏在心里，很少第一时间说出口。这一项是你的底气。</p>
+              <p><strong>情绪模式 3/5：</strong>你的情绪像潮水，来的时候不打招呼。表面平静，内里翻涌，最擅长的是「没关系」三个字背后的忍。</p>
+              <p><strong>需求表达 2/5：</strong>这是六项里最薄的一项。你想要被主动关心，却总在等对方先开口；等不到，就默默记一笔账。账记多了，人就远了。</p>
+              <p><strong>社交能量 3/5：</strong>你不怕热闹，但热闹之后需要独处回血。喜欢的人若不懂你的「消失一会儿」，容易误会是冷淡。</p>
+              <p><strong>恢复能力 4/5：</strong>跌倒后你会难过，但不会烂在原地。给自己一个晚上，你就能把事情想通大半。</p>
+              <p><strong>稳定程度 3/5：</strong>你对感情是认真的，但认真里带着紧绷——越在乎，越容易患得患失。</p>
+            </div></div>
+          <div class="pitem"><div class="h">适合你的关系节奏<span class="lv">0~10</span></div>
+            <div class="b" id="sRhythm">正在生成……</div></div>
+          <div class="pitem"><div class="h">顺期 / 承压期<span class="lv">时间窗</span></div>
+            <div class="b" id="sTiming">正在生成……</div></div>
+          <div class="pitem"><div class="h">前五年回顾</div>
+            <div class="b" id="sPast">正在生成……</div></div>
+          <div class="pitem"><div class="h">后五年展望</div>
+            <div class="b" id="sFuture">正在生成……</div></div>
+          <div class="pitem" id="sSummaryItem" style="display:none"><div class="h">综合小结</div>
+            <div class="b" id="sSummary"></div></div>
+          <div class="pitem" style="display:none"><div class="h">你的模式风险</div>
+            <div class="b">需求后置<span class="sev hi">高</span>：总把「我没事」挂嘴边，委屈攒到临界值一次性爆发，对方还一头雾水。<br>冷处理<span class="sev mid">中</span>：受委屈时选择消失而不是对话，短期自保，长期把误会发酵成隔阂。<br>讨好式付出<span class="sev mid">中</span>：用对别人好来确认自己值得被爱，付出越多，越难承认这段关系可能不对。</div></div>
+          <div class="pitem" style="display:none"><div class="h">给自己的建议</div>
+            <div class="b">一、把「你猜」换成「我说」：想要什么，当次说出口，不给对方猜谜的机会，也不给自己记账的理由。二、把「消失」换成「暂停」：不舒服时说「我需要缓一下，晚点聊」，而不是已读不回。三、给自己留一个不围着任何人转的晚上——跳舞、散步、看老电影都行。<strong>你先把自己填满，才有力气去爱人。</strong></div></div>
+        </div>
+        <div class="one" id="sClose" style="display:none; margin-top:14px;"></div>
+      </div>
+    </div>
+
+    <details>
+      <summary>技术注脚</summary>
+      <div class="body">
+        本次分析基于：你的完整出生信息（含时辰）；出生地已按城市经度做真太阳时修正。<br>
+        报告结构固定，仅内容随输入变化；结论为软性参考，不构成任何确定性断言。
+      </div>
+    </details>
+
+    <div class="foot">
+      <div class="disc">娱乐参考，不作决策依据</div>
+      <div class="ver">子平命盘 版本 0.1</div>
+    </div>
+    <button class="rebuild">再问一次</button>
+  </div>
+
+  <footer class="site-footer-note">
+    文字晦涩，实属无奈，不懂之处欢迎留言：<a href="mailto:3457945338@qq.com">3457945338@qq.com</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   bazi_core.js —— 八字排盘内核（网页版）
+   ------------------------------------------------------------
+   【重要】本文件是 skill.py 排盘函数的逐行移植，
+   算法口径与后端完全一致，阿布不自造任何一条规则。
+
+   移植源：C:\Users\...\T1006\S4\skill.py
+     pillar_year / pillar_month / pillar_hour / day_ganzhi
+     jdn / m_lt_lichun / shishen / bazi / true_solar_hour
+     equation_of_time
+
+   ⚠️ 移植时必须注意的坑（Python 与 JS 语义差异）：
+     · Python 的 % 对负数返回结果与 JS 不同 → 一律用 pmod()
+     · Python 的 // 对负数向下取整 → 一律用 fdiv()
+   任何一处漏用都会算错，故本文件必须通过 bazi_crosscheck 校验。
+
+   ⚠️ 已知精度债（照搬源实现，未擅自修改，待六叔拍板是否修正）：
+     1. 立春固定 2月4日（真实可能 2/3 或 2/5）
+     2. 月柱分界用近似节气表 JIE（实测 36 个节里 24 个与真实节气不同日）
+     3. 起运岁数固定近似 3 岁（应为 出生日距上一节气天数 ÷ 3）
+   ============================================================ */
+(function (global) {
+  'use strict';
+
+  var TEN_GAN = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+  var TWELVE_ZHI = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+  var HOUR_ZHI = [
+    [23, 1, "子"], [1, 3, "丑"], [3, 5, "寅"], [5, 7, "卯"],
+    [7, 9, "辰"], [9, 11, "巳"], [11, 13, "午"], [13, 15, "未"],
+    [15, 17, "申"], [17, 19, "酉"], [19, 21, "戌"], [21, 23, "亥"]
+  ];
+  // 精确节气表（1940-2060，天文实测）。每项 12 组(月,日)，顺序同 JIE：立春,惊蛰,清明,立夏,芒种,小暑,立秋,白露,寒露,立冬,大雪,小寒
+  // 生成自 tools/jieqi_data.py；已与权威立春日期核对。
+  var JIEQI = {
+  1940: [2,5, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,7, 12,7, 1,6],
+  1941: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,9, 11,8, 12,7, 1,6],
+  1942: [2,4, 3,6, 4,5, 5,6, 6,6, 7,8, 8,8, 9,8, 10,9, 11,8, 12,8, 1,6],
+  1943: [2,5, 3,6, 4,5, 5,6, 6,6, 7,8, 8,8, 9,8, 10,9, 11,8, 12,8, 1,6],
+  1944: [2,5, 3,6, 4,5, 5,5, 6,6, 7,7, 8,8, 9,8, 10,8, 11,7, 12,7, 1,6],
+  1945: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,8, 12,7, 1,6],
+  1946: [2,4, 3,6, 4,5, 5,6, 6,6, 7,8, 8,8, 9,8, 10,9, 11,8, 12,8, 1,6],
+  1947: [2,4, 3,6, 4,5, 5,6, 6,6, 7,8, 8,8, 9,8, 10,9, 11,8, 12,8, 1,6],
+  1948: [2,5, 3,5, 4,5, 5,5, 6,6, 7,7, 8,7, 9,8, 10,8, 11,7, 12,7, 1,6],
+  1949: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,8, 12,7, 1,6],
+  1950: [2,4, 3,6, 4,5, 5,6, 6,6, 7,8, 8,8, 9,8, 10,9, 11,8, 12,8, 1,5],
+  1951: [2,4, 3,6, 4,5, 5,6, 6,6, 7,8, 8,8, 9,8, 10,9, 11,8, 12,8, 1,6],
+  1952: [2,5, 3,5, 4,5, 5,5, 6,6, 7,7, 8,7, 9,8, 10,8, 11,7, 12,7, 1,6],
+  1953: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,8, 12,7, 1,6],
+  1954: [2,4, 3,6, 4,5, 5,6, 6,6, 7,8, 8,8, 9,8, 10,9, 11,8, 12,7, 1,5],
+  1955: [2,4, 3,6, 4,5, 5,6, 6,6, 7,8, 8,8, 9,8, 10,9, 11,8, 12,8, 1,6],
+  1956: [2,5, 3,5, 4,5, 5,5, 6,6, 7,7, 8,7, 9,8, 10,8, 11,7, 12,7, 1,6],
+  1957: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,8, 12,7, 1,6],
+  1958: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,9, 11,8, 12,7, 1,5],
+  1959: [2,4, 3,6, 4,5, 5,6, 6,6, 7,8, 8,8, 9,8, 10,9, 11,8, 12,8, 1,6],
+  1960: [2,5, 3,5, 4,5, 5,5, 6,6, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  1961: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,7, 12,7, 1,6],
+  1962: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,9, 11,8, 12,7, 1,5],
+  1963: [2,4, 3,6, 4,5, 5,6, 6,6, 7,8, 8,8, 9,8, 10,9, 11,8, 12,8, 1,6],
+  1964: [2,5, 3,5, 4,5, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  1965: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,7, 12,7, 1,6],
+  1966: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,9, 11,8, 12,7, 1,5],
+  1967: [2,4, 3,6, 4,5, 5,6, 6,6, 7,8, 8,8, 9,8, 10,9, 11,8, 12,8, 1,6],
+  1968: [2,5, 3,5, 4,5, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  1969: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,7, 12,7, 1,6],
+  1970: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,9, 11,8, 12,7, 1,5],
+  1971: [2,4, 3,6, 4,5, 5,6, 6,6, 7,8, 8,8, 9,8, 10,9, 11,8, 12,8, 1,6],
+  1972: [2,5, 3,5, 4,5, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  1973: [2,4, 3,6, 4,5, 5,5, 6,6, 7,7, 8,8, 9,8, 10,8, 11,7, 12,7, 1,6],
+  1974: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,9, 11,8, 12,7, 1,5],
+  1975: [2,4, 3,6, 4,5, 5,6, 6,6, 7,8, 8,8, 9,8, 10,9, 11,8, 12,8, 1,6],
+  1976: [2,5, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  1977: [2,4, 3,6, 4,5, 5,5, 6,6, 7,7, 8,7, 9,8, 10,8, 11,7, 12,7, 1,6],
+  1978: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,8, 12,7, 1,5],
+  1979: [2,4, 3,6, 4,5, 5,6, 6,6, 7,8, 8,8, 9,8, 10,9, 11,8, 12,8, 1,6],
+  1980: [2,4, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  1981: [2,4, 3,5, 4,5, 5,5, 6,6, 7,7, 8,7, 9,8, 10,8, 11,7, 12,7, 1,6],
+  1982: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,8, 12,7, 1,5],
+  1983: [2,4, 3,6, 4,5, 5,6, 6,6, 7,8, 8,8, 9,8, 10,9, 11,8, 12,8, 1,5],
+  1984: [2,4, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  1985: [2,4, 3,5, 4,5, 5,5, 6,6, 7,7, 8,7, 9,8, 10,8, 11,7, 12,7, 1,6],
+  1986: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,8, 12,7, 1,5],
+  1987: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,9, 11,8, 12,7, 1,5],
+  1988: [2,4, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  1989: [2,4, 3,5, 4,5, 5,5, 6,6, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  1990: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,8, 12,7, 1,5],
+  1991: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,9, 11,8, 12,7, 1,5],
+  1992: [2,4, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  1993: [2,4, 3,5, 4,5, 5,5, 6,6, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  1994: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,7, 12,7, 1,5],
+  1995: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,9, 11,8, 12,7, 1,5],
+  1996: [2,4, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  1997: [2,4, 3,5, 4,5, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  1998: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,7, 12,7, 1,5],
+  1999: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,9, 11,8, 12,7, 1,5],
+  2000: [2,4, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  2001: [2,4, 3,5, 4,5, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  2002: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,7, 12,7, 1,5],
+  2003: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,9, 11,8, 12,7, 1,5],
+  2004: [2,4, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  2005: [2,4, 3,5, 4,5, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  2006: [2,4, 3,6, 4,5, 5,5, 6,6, 7,7, 8,7, 9,8, 10,8, 11,7, 12,7, 1,5],
+  2007: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,9, 11,8, 12,7, 1,5],
+  2008: [2,4, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  2009: [2,4, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  2010: [2,4, 3,6, 4,5, 5,5, 6,6, 7,7, 8,7, 9,8, 10,8, 11,7, 12,7, 1,5],
+  2011: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,8, 12,7, 1,5],
+  2012: [2,4, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  2013: [2,4, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  2014: [2,4, 3,5, 4,5, 5,5, 6,6, 7,7, 8,7, 9,8, 10,8, 11,7, 12,7, 1,5],
+  2015: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,8, 12,7, 1,5],
+  2016: [2,4, 3,5, 4,4, 5,5, 6,5, 7,6, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  2017: [2,3, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  2018: [2,4, 3,5, 4,5, 5,5, 6,6, 7,7, 8,7, 9,8, 10,8, 11,7, 12,7, 1,5],
+  2019: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,8, 12,7, 1,5],
+  2020: [2,4, 3,5, 4,4, 5,5, 6,5, 7,6, 8,7, 9,7, 10,8, 11,7, 12,6, 1,5],
+  2021: [2,3, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  2022: [2,4, 3,5, 4,5, 5,5, 6,6, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,5],
+  2023: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,8, 12,7, 1,5],
+  2024: [2,4, 3,5, 4,4, 5,5, 6,5, 7,6, 8,7, 9,7, 10,8, 11,7, 12,6, 1,5],
+  2025: [2,3, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  2026: [2,4, 3,5, 4,5, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,5],
+  2027: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,7, 12,7, 1,5],
+  2028: [2,4, 3,5, 4,4, 5,5, 6,5, 7,6, 8,7, 9,7, 10,8, 11,7, 12,6, 1,5],
+  2029: [2,3, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  2030: [2,4, 3,5, 4,5, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,5],
+  2031: [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,7, 12,7, 1,5],
+  2032: [2,4, 3,5, 4,4, 5,5, 6,5, 7,6, 8,7, 9,7, 10,8, 11,7, 12,6, 1,5],
+  2033: [2,3, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  2034: [2,4, 3,5, 4,5, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,5],
+  2035: [2,4, 3,6, 4,5, 5,5, 6,6, 7,7, 8,7, 9,8, 10,8, 11,7, 12,7, 1,5],
+  2036: [2,4, 3,5, 4,4, 5,5, 6,5, 7,6, 8,7, 9,7, 10,8, 11,7, 12,6, 1,5],
+  2037: [2,3, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  2038: [2,4, 3,5, 4,5, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,5],
+  2039: [2,4, 3,6, 4,5, 5,5, 6,6, 7,7, 8,7, 9,8, 10,8, 11,7, 12,7, 1,5],
+  2040: [2,4, 3,5, 4,4, 5,5, 6,5, 7,6, 8,7, 9,7, 10,7, 11,7, 12,6, 1,5],
+  2041: [2,3, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  2042: [2,4, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,5],
+  2043: [2,4, 3,6, 4,5, 5,5, 6,6, 7,7, 8,7, 9,8, 10,8, 11,7, 12,7, 1,5],
+  2044: [2,4, 3,5, 4,4, 5,5, 6,5, 7,6, 8,7, 9,7, 10,7, 11,7, 12,6, 1,5],
+  2045: [2,3, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  2046: [2,4, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,5],
+  2047: [2,4, 3,6, 4,5, 5,5, 6,6, 7,7, 8,7, 9,8, 10,8, 11,7, 12,7, 1,5],
+  2048: [2,4, 3,5, 4,4, 5,5, 6,5, 7,6, 8,7, 9,7, 10,7, 11,7, 12,6, 1,5],
+  2049: [2,3, 3,5, 4,4, 5,5, 6,5, 7,6, 8,7, 9,7, 10,8, 11,7, 12,7, 1,6],
+  2050: [2,3, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,5],
+  2051: [2,4, 3,5, 4,5, 5,5, 6,6, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,5],
+  2052: [2,4, 3,5, 4,4, 5,5, 6,5, 7,6, 8,7, 9,7, 10,7, 11,7, 12,6, 1,5],
+  2053: [2,3, 3,5, 4,4, 5,5, 6,5, 7,6, 8,7, 9,7, 10,8, 11,7, 12,7, 1,5],
+  2054: [2,3, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,5],
+  2055: [2,4, 3,5, 4,5, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,5],
+  2056: [2,4, 3,5, 4,4, 5,5, 6,5, 7,6, 8,7, 9,7, 10,7, 11,7, 12,6, 1,5],
+  2057: [2,3, 3,5, 4,4, 5,5, 6,5, 7,6, 8,7, 9,7, 10,8, 11,7, 12,6, 1,5],
+  2058: [2,3, 3,5, 4,4, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,5],
+  2059: [2,4, 3,5, 4,5, 5,5, 6,5, 7,7, 8,7, 9,7, 10,8, 11,7, 12,7, 1,5],
+  2060: [2,4, 3,5, 4,4, 5,5, 6,5, 7,6, 8,7, 9,7, 10,7, 11,6, 12,6, 1,5]
+  };
+  var JIEQI_APPROX = [2,4, 3,6, 4,5, 5,6, 6,6, 7,7, 8,8, 9,8, 10,8, 11,7, 12,7, 1,6];
+  function jieDay(y, idx) {
+    if (JIEQI[y]) return JIEQI[y].slice(idx*2, idx*2+2);  // 扁平数组取(月,日)对
+    var a = JIEQI_APPROX;
+    return [a[idx*2], a[idx*2+1]];
+  }
+
+  var DAY_GZ_OFFSET = 49;
+  var WUHU = { "甲": "丙", "己": "丙", "乙": "戊", "庚": "戊", "丙": "庚", "辛": "庚", "丁": "壬", "壬": "壬", "戊": "甲", "癸": "甲" };
+  var WUSHU = { "甲": "甲", "己": "甲", "乙": "丙", "庚": "丙", "丙": "戊", "辛": "戊", "丁": "庚", "壬": "庚", "戊": "壬", "癸": "壬" };
+
+  /* 与 Python % 语义一致的取模 */
+  function pmod(n, m) { return ((n % m) + m) % m; }
+  /* 与 Python // 语义一致的整除 */
+  function fdiv(a, b) { return Math.floor(a / b); }
+
+  function jdn(y, m, d) {
+    var a = fdiv(14 - m, 12);
+    var yy = y + 4800 - a;
+    var mm = m + 12 * a - 3;
+    return d + fdiv(153 * mm + 2, 5) + 365 * yy + fdiv(yy, 4) - fdiv(yy, 100) + fdiv(yy, 400) - 32045;
+  }
+
+  function day_ganzhi(y, m, d) {
+    var idx = pmod(jdn(y, m, d) + DAY_GZ_OFFSET, 60);
+    return TEN_GAN[pmod(idx, 10)] + TWELVE_ZHI[pmod(idx, 12)];
+  }
+
+  /* 该日期是否在当年立春之前 —— 年柱分界。精确节气表优先(日期级判定) */
+  function m_lt_lichun(y, m, d) {
+    var j = jieDay(y, 0);  // 0=立春
+    if (m < j[0]) return true;
+    if (m > j[0]) return false;
+    return d < j[1];
+  }
+
+  function pillar_year(y, m, d) {
+    var yy = m_lt_lichun(y, m, d) ? (y - 1) : y;
+    return TEN_GAN[pmod(yy - 4, 10)] + TWELVE_ZHI[pmod(yy - 4, 12)];
+  }
+
+  function pillar_month(y, m, d, year_gan) {
+    // 与 skill.py 同源修复（2026-10-13 阿布）：月支从「本月节」分界，
+    // 正月(寅月)自立春起，不随大年初一。旧写法索引整体错位一位，月柱普遍偏后一月。
+    var base = pmod(m - 3, 12);            // 月初所属月支（寅月=0）
+    if (d >= jieDay(y, pmod(m - 2, 12))[1]) {    // 过了本月的「节」(立春 JIE序0=2月) 才 +1
+      base = pmod(base + 1, 12);
+    }
+    var zhiName = ["寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥", "子", "丑"][base];
+    var ganIdx = pmod(TEN_GAN.indexOf(WUHU[year_gan]) + base, 10);
+    return TEN_GAN[ganIdx] + zhiName;
+  }
+
+  function pillar_hour(hour, day_gan) {
+    if (hour === null || hour === undefined) return null;
+    var zhi = null;
+    for (var i = 0; i < HOUR_ZHI.length; i++) {
+      var lo = HOUR_ZHI[i][0], hi = HOUR_ZHI[i][1], z = HOUR_ZHI[i][2];
+      if ((lo <= hour && hour < hi) || (lo === 23 && (hour >= 23 || hour < 1))) { zhi = z; break; }
+    }
+    if (zhi === null) zhi = TWELVE_ZHI[0];
+    var ganIdx = pmod(TEN_GAN.indexOf(WUSHU[day_gan]) + TWELVE_ZHI.indexOf(zhi), 10);
+    return TEN_GAN[ganIdx] + zhi;
+  }
+
+  /* 均时差（分钟），移植自 skill.py 近似公式 */
+  function equation_of_time(y, m, d) {
+    var start = Date.UTC(y, 0, 1);
+    var cur = Date.UTC(y, m - 1, d);
+    var n = Math.floor((cur - start) / 86400000) + 1;   // day of year
+    var b = 2 * Math.PI * (n - 81) / 364;
+    return 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
+  }
+
+  function shishen(day_gan, other_gan) {
+    var i = TEN_GAN.indexOf(day_gan), j = TEN_GAN.indexOf(other_gan);
+    var sameYin = (i % 2) === (j % 2);
+    var wx = ["木", "木", "火", "火", "土", "土", "金", "金", "水", "水"];
+    var rel = { "木": "火", "火": "土", "土": "金", "金": "水", "水": "木" };
+    var ke = { "木": "土", "土": "水", "水": "火", "火": "金", "金": "木" };
+    var sheng = { "木": "水", "水": "金", "金": "土", "土": "火", "火": "木" };
+    var gm = wx[i], go = wx[j];
+    if (i < 0 || j < 0) return "";
+    if (gm === go) return sameYin ? "比肩" : "劫财";
+    if (rel[gm] === go) return sameYin ? "食神" : "伤官";
+    if (ke[gm] === go) return sameYin ? "偏财" : "正财";
+    if (ke[go] === gm) return sameYin ? "七杀" : "正官";
+    if (sheng[gm] === go) return sameYin ? "偏印" : "正印";
+    return "比肩";
+  }
+
+  /* 真太阳时修正：lon 为出生地东经度数 */
+  function true_solar_hour(y, m, d, h, lon) {
+    if (h === null || h === undefined || lon === null || lon === undefined) return null;
+    var minutes = (lon - 120.0) * 4.0 + equation_of_time(y, m, d);
+    return (h * 60 + minutes) / 60.0;
+  }
+
+  /* 主函数：birth = {y,m,d,h(0-23或null),gender:'男'|'女',lon:东经} */
+  function bazi(birth) {
+    var y = birth.y, m = birth.m, d = birth.d;
+    var hReal = true_solar_hour(y, m, d, birth.h, birth.lon);
+    var h = hReal;
+    var py = pillar_year(y, m, d);
+    var pm = pillar_month(y, m, d, py[0]);
+    var pd = day_ganzhi(y, m, d);
+    var ph = pillar_hour(h, pd[0]);
+    var pillars = { "年": py, "月": pm, "日": pd, "时": ph };
+    var ss = {};
+    ["年", "月", "时"].forEach(function (k) {
+      if (pillars[k]) ss[k] = shishen(pd[0], pillars[k][0]);
+    });
+    var yangYear = (TEN_GAN.indexOf(py[0]) % 2) === 0;
+    var gender = birth.gender || "男";
+    var forward = (gender === "男" && yangYear) || (gender === "女" && !yangYear);
+    var dayun = [];
+    var mi = TWELVE_ZHI.indexOf(pm[1]);
+    var gi = TEN_GAN.indexOf(pm[0]);
+    for (var k2 = 1; k2 <= 8; k2++) {
+      var step = forward ? k2 : -k2;
+      dayun.push(TEN_GAN[pmod(gi + step, 10)] + TWELVE_ZHI[pmod(mi + step, 12)]);
+    }
+    return {
+      pillars: pillars, shishen: ss, dayun: dayun,
+      has_hour: h !== null && h !== undefined,
+      true_solar: !!(birth.lon !== undefined && birth.lon !== null && birth.h !== null && birth.h !== undefined),
+      solar_hour: hReal, forward: forward
+    };
+  }
+
+  global.BaZi = {
+    bazi: bazi, pillar_year: pillar_year, pillar_month: pillar_month,
+    pillar_hour: pillar_hour, day_ganzhi: day_ganzhi, shishen: shishen,
+    true_solar_hour: true_solar_hour, TEN_GAN: TEN_GAN, TWELVE_ZHI: TWELVE_ZHI
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = global.BaZi;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+
+<script>
+(function(){
+  var $ = function(s){return document.querySelector(s);};
+  var $$ = function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+  var cur = 0, mode = null;
+  var steps = $$('.step');
+
+  /* ================================================================
+     全国地级市城市库（演示版）：[省, 市, 东经度]
+     选中输出结构化 {province, city, lon}，后台算法按经度做真太阳时修正
+     ================================================================ */
+  var CITY_DB = [
+  ['北京市','北京市',116.40],['天津市','天津市',117.20],['上海市','上海市',121.47],['重庆市','重庆市',106.55],
+  ['河北省','石家庄市',114.51],['河北省','唐山市',118.18],['河北省','秦皇岛市',119.60],['河北省','邯郸市',114.54],
+  ['河北省','邢台市',114.50],['河北省','保定市',115.46],['河北省','张家口市',114.88],['河北省','承德市',117.93],
+  ['河北省','沧州市',116.84],['河北省','廊坊市',116.68],['河北省','衡水市',115.67],
+  ['山西省','太原市',112.55],['山西省','大同市',113.30],['山西省','阳泉市',113.58],['山西省','长治市',113.12],
+  ['山西省','晋城市',112.85],['山西省','朔州市',112.43],['山西省','晋中市',112.75],['山西省','运城市',111.00],
+  ['山西省','忻州市',112.73],['山西省','临汾市',111.52],['山西省','吕梁市',111.14],
+  ['内蒙古自治区','呼和浩特市',111.75],['内蒙古自治区','包头市',110.00],['内蒙古自治区','乌海市',106.79],
+  ['内蒙古自治区','赤峰市',118.92],['内蒙古自治区','通辽市',122.26],['内蒙古自治区','鄂尔多斯市',109.78],
+  ['内蒙古自治区','呼伦贝尔市',119.77],['内蒙古自治区','巴彦淖尔市',107.39],['内蒙古自治区','乌兰察布市',113.13],
+  ['内蒙古自治区','兴安盟',122.03],['内蒙古自治区','锡林郭勒盟',116.09],['内蒙古自治区','阿拉善盟',105.73],
+  ['辽宁省','沈阳市',123.43],['辽宁省','大连市',121.62],['辽宁省','鞍山市',122.99],['辽宁省','抚顺市',123.96],
+  ['辽宁省','本溪市',123.77],['辽宁省','丹东市',124.38],['辽宁省','锦州市',121.14],['辽宁省','营口市',122.24],
+  ['辽宁省','阜新市',121.67],['辽宁省','辽阳市',123.17],['辽宁省','盘锦市',122.07],['辽宁省','铁岭市',123.84],
+  ['辽宁省','朝阳市',120.45],['辽宁省','葫芦岛市',120.84],
+  ['吉林省','长春市',125.32],['吉林省','吉林市',126.55],['吉林省','四平市',124.35],['吉林省','辽源市',125.14],
+  ['吉林省','通化市',125.94],['吉林省','白山市',126.42],['吉林省','松原市',124.83],['吉林省','白城市',122.84],
+  ['吉林省','延边朝鲜族自治州',129.47],
+  ['黑龙江省','哈尔滨市',126.53],['黑龙江省','齐齐哈尔市',123.92],['黑龙江省','鸡西市',130.97],
+  ['黑龙江省','鹤岗市',130.30],['黑龙江省','双鸭山市',131.16],['黑龙江省','大庆市',125.10],
+  ['黑龙江省','伊春市',128.84],['黑龙江省','佳木斯市',130.32],['黑龙江省','七台河市',131.00],
+  ['黑龙江省','牡丹江市',129.63],['黑龙江省','黑河市',127.53],['黑龙江省','绥化市',126.97],
+  ['黑龙江省','大兴安岭地区',124.71],
+  ['江苏省','南京市',118.80],['江苏省','无锡市',120.31],['江苏省','徐州市',117.18],['江苏省','常州市',119.97],
+  ['江苏省','苏州市',120.62],['江苏省','南通市',120.86],['江苏省','连云港市',119.22],['江苏省','淮安市',119.02],
+  ['江苏省','盐城市',120.16],['江苏省','扬州市',119.42],['江苏省','镇江市',119.45],['江苏省','泰州市',119.92],
+  ['江苏省','宿迁市',118.28],
+  ['浙江省','杭州市',120.15],['浙江省','宁波市',121.62],['浙江省','温州市',120.70],['浙江省','嘉兴市',120.76],
+  ['浙江省','湖州市',120.09],['浙江省','绍兴市',120.58],['浙江省','金华市',119.65],['浙江省','衢州市',118.87],
+  ['浙江省','舟山市',122.21],['浙江省','台州市',121.42],['浙江省','丽水市',119.92],
+  ['安徽省','合肥市',117.28],['安徽省','芜湖市',118.38],['安徽省','蚌埠市',117.39],['安徽省','淮南市',117.02],
+  ['安徽省','马鞍山市',118.51],['安徽省','淮北市',116.80],['安徽省','铜陵市',117.81],['安徽省','安庆市',117.05],
+  ['安徽省','黄山市',118.34],['安徽省','滁州市',118.32],['安徽省','阜阳市',115.82],['安徽省','宿州市',116.96],
+  ['安徽省','六安市',116.52],['安徽省','亳州市',115.78],['安徽省','池州市',117.49],['安徽省','宣城市',118.76],
+  ['福建省','福州市',119.30],['福建省','厦门市',118.09],['福建省','莆田市',119.01],['福建省','三明市',117.64],
+  ['福建省','泉州市',118.59],['福建省','漳州市',117.65],['福建省','南平市',118.18],['福建省','龙岩市',117.02],
+  ['福建省','宁德市',119.55],
+  ['江西省','南昌市',115.89],['江西省','景德镇市',117.18],['江西省','萍乡市',113.85],['江西省','九江市',116.00],
+  ['江西省','新余市',114.92],['江西省','鹰潭市',117.07],['江西省','赣州市',114.94],['江西省','吉安市',114.99],
+  ['江西省','宜春市',114.39],['江西省','抚州市',116.36],['江西省','上饶市',117.94],
+  ['山东省','济南市',117.00],['山东省','青岛市',120.38],['山东省','淄博市',118.05],['山东省','枣庄市',117.56],
+  ['山东省','东营市',118.67],['山东省','烟台市',121.39],['山东省','潍坊市',119.16],['山东省','济宁市',116.59],
+  ['山东省','泰安市',117.09],['山东省','威海市',122.12],['山东省','日照市',119.53],['山东省','临沂市',118.35],
+  ['山东省','德州市',116.36],['山东省','聊城市',115.98],['山东省','滨州市',117.97],['山东省','菏泽市',115.48],
+  ['河南省','郑州市',113.63],['河南省','开封市',114.30],['河南省','洛阳市',112.45],['河南省','平顶山市',113.19],
+  ['河南省','安阳市',114.39],['河南省','鹤壁市',114.30],['河南省','新乡市',113.93],['河南省','焦作市',113.24],
+  ['河南省','濮阳市',115.03],['河南省','许昌市',113.85],['河南省','漯河市',114.02],['河南省','三门峡市',111.19],
+  ['河南省','南阳市',112.53],['河南省','商丘市',115.65],['河南省','信阳市',114.09],['河南省','周口市',114.70],
+  ['河南省','驻马店市',114.37],['河南省','济源市',112.60],
+  ['湖北省','武汉市',114.31],['湖北省','黄石市',115.04],['湖北省','十堰市',110.80],['湖北省','宜昌市',111.29],
+  ['湖北省','襄阳市',112.12],['湖北省','鄂州市',114.89],['湖北省','荆门市',112.20],['湖北省','孝感市',113.93],
+  ['湖北省','荆州市',112.24],['湖北省','黄冈市',114.87],['湖北省','咸宁市',114.32],['湖北省','随州市',113.38],
+  ['湖北省','恩施土家族苗族自治州',109.49],
+  ['湖南省','长沙市',112.94],['湖南省','株洲市',113.13],['湖南省','湘潭市',112.94],['湖南省','衡阳市',112.57],
+  ['湖南省','邵阳市',111.47],['湖南省','岳阳市',113.13],['湖南省','常德市',111.69],['湖南省','张家界市',110.48],
+  ['湖南省','益阳市',112.36],['湖南省','郴州市',113.03],['湖南省','永州市',111.61],['湖南省','怀化市',110.00],
+  ['湖南省','娄底市',112.00],['湖南省','湘西土家族苗族自治州',109.74],
+  ['广东省','广州市',113.26],['广东省','韶关市',113.60],['广东省','深圳市',114.06],['广东省','珠海市',113.58],
+  ['广东省','汕头市',116.68],['广东省','佛山市',113.12],['广东省','江门市',113.08],['广东省','湛江市',110.36],
+  ['广东省','茂名市',110.93],['广东省','肇庆市',112.47],['广东省','惠州市',114.42],['广东省','梅州市',116.12],
+  ['广东省','汕尾市',115.37],['广东省','河源市',114.70],['广东省','阳江市',111.98],['广东省','清远市',113.06],
+  ['广东省','东莞市',113.75],['广东省','中山市',113.39],['广东省','潮州市',116.62],['广东省','揭阳市',116.37],
+  ['广东省','云浮市',112.04],
+  ['广西壮族自治区','南宁市',108.37],['广西壮族自治区','柳州市',109.43],['广西壮族自治区','桂林市',110.29],
+  ['广西壮族自治区','梧州市',111.28],['广西壮族自治区','北海市',109.12],['广西壮族自治区','防城港市',108.35],
+  ['广西壮族自治区','钦州市',108.65],['广西壮族自治区','贵港市',109.60],['广西壮族自治区','玉林市',110.18],
+  ['广西壮族自治区','百色市',106.62],['广西壮族自治区','贺州市',111.57],['广西壮族自治区','河池市',108.09],
+  ['广西壮族自治区','来宾市',109.23],['广西壮族自治区','崇左市',107.36],
+  ['海南省','海口市',110.20],['海南省','三亚市',109.51],['海南省','三沙市',112.34],['海南省','儋州市',109.58],
+  ['四川省','成都市',104.07],['四川省','自贡市',104.78],['四川省','攀枝花市',101.72],['四川省','泸州市',105.44],
+  ['四川省','德阳市',104.40],['四川省','绵阳市',104.68],['四川省','广元市',105.84],['四川省','遂宁市',105.57],
+  ['四川省','内江市',105.06],['四川省','乐山市',103.77],['四川省','南充市',106.08],['四川省','眉山市',103.85],
+  ['四川省','宜宾市',104.62],['四川省','广安市',106.63],['四川省','达州市',107.47],['四川省','雅安市',103.04],
+  ['四川省','巴中市',106.75],['四川省','资阳市',104.64],['四川省','阿坝藏族羌族自治州',102.22],
+  ['四川省','甘孜藏族自治州',101.96],['四川省','凉山彝族自治州',102.27],
+  ['贵州省','贵阳市',106.63],['贵州省','六盘水市',104.83],['贵州省','遵义市',106.93],['贵州省','安顺市',105.95],
+  ['贵州省','毕节市',105.29],['贵州省','铜仁市',109.19],['贵州省','黔西南布依族苗族自治州',104.90],
+  ['贵州省','黔东南苗族侗族自治州',107.99],['贵州省','黔南布依族苗族自治州',107.52],
+  ['云南省','昆明市',102.83],['云南省','曲靖市',103.80],['云南省','玉溪市',102.55],['云南省','保山市',99.17],
+  ['云南省','昭通市',103.72],['云南省','丽江市',100.23],['云南省','普洱市',100.97],['云南省','临沧市',100.09],
+  ['云南省','楚雄彝族自治州',101.55],['云南省','红河哈尼族彝族自治州',103.38],['云南省','文山壮族苗族自治州',104.24],
+  ['云南省','西双版纳傣族自治州',100.80],['云南省','大理白族自治州',100.27],['云南省','德宏傣族景颇族自治州',98.59],
+  ['云南省','怒江傈僳族自治州',98.85],['云南省','迪庆藏族自治州',99.70],
+  ['西藏自治区','拉萨市',91.11],['西藏自治区','日喀则市',88.88],['西藏自治区','昌都市',97.17],
+  ['西藏自治区','林芝市',94.36],['西藏自治区','山南市',91.77],['西藏自治区','那曲市',92.05],
+  ['西藏自治区','阿里地区',80.11],
+  ['陕西省','西安市',108.94],['陕西省','铜川市',109.08],['陕西省','宝鸡市',107.14],['陕西省','咸阳市',108.71],
+  ['陕西省','渭南市',109.51],['陕西省','延安市',109.49],['陕西省','汉中市',107.03],['陕西省','榆林市',109.73],
+  ['陕西省','安康市',109.03],['陕西省','商洛市',109.94],
+  ['甘肃省','兰州市',103.83],['甘肃省','嘉峪关市',98.28],['甘肃省','金昌市',102.19],['甘肃省','白银市',104.14],
+  ['甘肃省','天水市',105.72],['甘肃省','武威市',102.64],['甘肃省','张掖市',100.45],['甘肃省','平凉市',107.00],
+  ['甘肃省','酒泉市',98.49],['甘肃省','庆阳市',107.64],['甘肃省','定西市',104.63],['甘肃省','陇南市',104.92],
+  ['甘肃省','临夏回族自治州',103.21],['甘肃省','甘南藏族自治州',102.91],
+  ['青海省','西宁市',101.78],['青海省','海东市',102.10],['青海省','海北藏族自治州',100.90],
+  ['青海省','黄南藏族自治州',102.02],['青海省','海南藏族自治州',100.62],['青海省','果洛藏族自治州',100.25],
+  ['青海省','玉树藏族自治州',97.01],['青海省','海西蒙古族藏族自治州',97.37],
+  ['宁夏回族自治区','银川市',106.23],['宁夏回族自治区','石嘴山市',106.38],['宁夏回族自治区','吴忠市',106.20],
+  ['宁夏回族自治区','固原市',106.24],['宁夏回族自治区','中卫市',105.20],
+  ['新疆维吾尔自治区','乌鲁木齐市',87.62],['新疆维吾尔自治区','克拉玛依市',84.86],['新疆维吾尔自治区','吐鲁番市',89.19],
+  ['新疆维吾尔自治区','哈密市',93.51],['新疆维吾尔自治区','昌吉回族自治州',87.30],
+  ['新疆维吾尔自治区','博尔塔拉蒙古自治州',82.07],['新疆维吾尔自治区','巴音郭楞蒙古自治州',86.15],
+  ['新疆维吾尔自治区','阿克苏地区',80.26],['新疆维吾尔自治区','克孜勒苏柯尔克孜自治州',76.17],
+  ['新疆维吾尔自治区','喀什地区',75.99],['新疆维吾尔自治区','和田地区',79.92],['新疆维吾尔自治区','伊犁哈萨克自治州',81.32],
+  ['新疆维吾尔自治区','塔城地区',82.98],['新疆维吾尔自治区','阿勒泰地区',88.14],
+  ['香港特别行政区','香港',114.17],['澳门特别行政区','澳门',113.55],
+  ['台湾省','台北市',121.56],['台湾省','高雄市',120.30]
+  ];
+  var HOT = ['北京市','上海市','广州市','深圳市','杭州市','成都市','南京市','武汉市'];
+
+  function fullName(item){ return item[0] === item[1] ? item[1] : item[0] + item[1]; }
+
+  /* 绑定城市选择器：只能点选，选中才有值；手输不点选 = 未选中 */
+  function bindCity(inputId, popId, okId){
+    var input = document.getElementById(inputId);
+    var pop = document.getElementById(popId);
+    var ok = document.getElementById(okId);
+    var hot = pop.querySelector('[data-hot]');
+    var list = pop.querySelector('[data-list]');
+    var empty = pop.querySelector('.city-empty');
+    var selected = null;   // 当前选中的 [省,市,经度]
+
+    hot.innerHTML = '<span>热门城市</span>' + HOT.map(function(h){
+      var it = CITY_DB.find(function(c){return c[1] === h;});
+      return '<b data-i="'+CITY_DB.indexOf(it)+'">'+h+'</b>';
+    }).join('');
+
+    function render(kw){
+      kw = (kw||'').replace(/[省市自治区特别行政区盟地区]/g,'');
+      var res = [];
+      if(kw){
+        for(var i=0;i<CITY_DB.length && res.length<40;i++){
+          var it = CITY_DB[i];
+          if(it[1].indexOf(kw) !== -1 || it[0].indexOf(kw) !== -1){ res.push(i); }
+        }
+      }
+      if(kw){
+        hot.style.display = 'none';
+        list.style.display = res.length ? 'block' : 'none';
+        empty.style.display = res.length ? 'none' : 'block';
+        list.innerHTML = res.map(function(i){
+          return '<button type="button" data-i="'+i+'">'+fullName(CITY_DB[i])+
+            '<span class="lon">东经'+CITY_DB[i][2].toFixed(2)+'°</span></button>';
+        }).join('');
+      } else {
+        hot.style.display = 'flex';
+        list.style.display = 'none';
+        empty.style.display = 'none';
+      }
+    }
+    function pick(i){
+      selected = CITY_DB[i];
+      input.value = fullName(selected);
+      ok.style.display = 'block';
+      pop.classList.remove('open');
+      input.blur();
+    }
+    input.addEventListener('focus', function(){
+      ok.style.display = selected ? 'block' : 'none';
+      pop.classList.add('open');
+      render(selected ? '' : input.value);
+      if(selected) render('');   /* 已选中：展示热门 */
+    });
+    input.addEventListener('input', function(){
+      selected = null;           /* 重新输入即作废已选项 */
+      ok.style.display = 'none';
+      pop.classList.add('open');
+      render(input.value.trim());
+    });
+    pop.addEventListener('click', function(e){
+      var b = e.target.closest('b,button'); if(!b) return;
+      if(b.dataset.i !== undefined){ pick(+b.dataset.i); }
+    });
+    document.addEventListener('click', function(e){
+      if(!pop.contains(e.target) && e.target !== input){ pop.classList.remove('open'); }
+    });
+    return function(){ return selected; };  /* 校验器 */
+  }
+  var getSelfCity = bindCity('selfCity','selfCityPop','selfCityOk');
+  var getPCity = bindCity('pCity','pCityPop','pCityOk');
+
+  /* ---------- 两套心事选项 ---------- */
+  var PAIN_SETS = {
+    partner: {
+      q: '这段关系里，你最想先看清什么？',
+      qh: '选一个最接近的议题，合参会从它开始。',
+      opts: [
+        {v:'cold', t:'我们总吵架，然后冷战'},
+        {v:'wall', t:'我走不进对方的心里'},
+        {v:'unsure', t:'我不确定对方的心意'},
+        {v:'fade', t:'我们的感情越来越淡'},
+        {v:'back', t:'分开了，想看看还能不能挽回'},
+        {v:'far', t:'长期异地，我们会有结果吗'}
+      ],
+      echo: {
+        cold:'你提到，你们最近总吵架、然后冷战。合参先解释这场循环是怎么形成的。',
+        wall:'你提到，总觉得走不进对方的心里。合参先看对方那扇门是怎样关上的。',
+        unsure:'你提到，最近不太确定对方的心意。合参先从表达与接收方式说起。',
+        fade:'你提到，感觉感情在慢慢变淡。合参先看“淡”是从哪一段日常开始。',
+        back:'你提到，分开了，想看看还有没有可能。合参先给这段关系做一个冷静的复盘。',
+        far:'你提到，异地让你们都有点累。合参先看远距离里哪些联系能持续。'
+      }
+    },
+    self: {
+      q: '这次，想先看清哪一块？',
+      qh: '最后会生成完整报告，这里只决定先从哪一部分读起',
+      opts: [
+        {v:'who', t:'我这一生的主线是什么'},
+        {v:'career', t:'事业和财富该往哪里使劲'},
+        {v:'health', t:'我的压力和恢复节律怎么样'},
+        {v:'repeat', t:'我为什么总在关系里重复'},
+        {v:'now', t:'我现在最该处理哪一块'},
+        {v:'full', t:'不用挑，直接看完整报告'}
+      ],
+      echo: {
+        who:'你想先看人生的主线。报告会先讲命格，再把其余十二维接上。',
+        career:'你想先看事业和财富。报告会从工作方式、资源进出和阶段机会展开。',
+        health:'你想先看压力和恢复。报告会讲节律、负荷和需要留意的边界。',
+        repeat:'你想先看关系里的重复模式。报告会从亲密方式、触发点和修复路径展开。',
+        now:'你想知道现在最该处理什么。报告会把各生活方向放在一起排优先级。',
+        full:'这次不先挑主题，直接按完整报告展开。'
+      }
+    }
+  };
+
+  /* ---------- 六维 ---------- */
+  var DIMS_P = [
+    {n:'沟通', s:3},{n:'情绪', s:4},{n:'价值观', s:4},
+    {n:'生活节奏', s:3},{n:'表达力', s:2},{n:'稳定性', s:4}
+  ];
+  var DIMS_S = [
+    {n:'自我认知', s:4},{n:'情绪模式', s:3},{n:'需求表达', s:2},
+    {n:'社交能量', s:3},{n:'恢复能力', s:4},{n:'稳定程度', s:3}
+  ];
+  function waves(el, dims){
+    el.innerHTML = dims.map(function(d){
+      var bars = '';
+      for(var i=0;i<5;i++){ bars += '<i class="'+(i<d.s?'f':'')+'" style="height:'+(8+i*4)+'px"></i>'; }
+      return '<div class="f"><div class="nm">'+d.n+'</div><div class="wave">'+bars+'</div>'+
+        '<div class="sc">'+d.s+'<small>/5</small></div></div>';
+    }).join('');
+  }
+  waves(document.getElementById('freqP'), DIMS_P);
+  waves(document.getElementById('freqS'), DIMS_S);
+
+  /* ---------- 步骤控制 ---------- */
+  function buildProg(){
+    var n = (mode === 'self') ? 4 : 5;
+    $('#prog').innerHTML = '';
+    for(var i=0;i<n;i++){ var I=document.createElement('i'); $('#prog').appendChild(I); }
+  }
+  function showStep(n){
+    steps.forEach(function(s){ s.classList.toggle('on', +s.dataset.s === n); });
+    $$('#prog i').forEach(function(p,i){ p.classList.toggle('f', i <= n); });
+    $('#backBtn').style.display = n===0 ? 'none' : '';
+    /* 首屏选择模式后自动进入下一步，不再重复显示“继续”。 */
+    $('#nextBtn').style.display = n===0 ? 'none' : '';
+    var last = (mode === 'self') ? 3 : 4;
+    $('#nextBtn').textContent = (n === last)
+      ? (mode === 'self' ? '生成单盘报告' : '生成双盘报告')
+      : '继续';
+    cur = n;
+  }
+
+  $('#modeOpts').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b || mode) return;
+    b.classList.add('sel');
+    mode = b.dataset.v;
+    var set = PAIN_SETS[mode];
+    $('#painQ').textContent = set.q;
+    $('#painQh').textContent = set.qh;
+    $('#painOpts').innerHTML = set.opts.map(function(o){return '<button data-v="'+o.v+'">'+o.t+'</button>';}).join('');
+    $('#stepPartner').style.display = (mode === 'partner') ? 'block' : 'none';
+    buildProg();
+    setTimeout(function(){ showStep(1); }, 240);
+  });
+
+  function bindGender(cls){
+    $$('.'+cls).forEach(function(b){
+      b.addEventListener('click', function(){
+        $$('.'+cls).forEach(function(x){x.style.borderColor='var(--line)';x.classList.remove('sel');});
+        b.style.borderColor = 'var(--amber)';
+      });
+    });
+  }
+  bindGender('selfg');
+  bindGender('pg');
+
+  $('#traitOpts').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    this.querySelectorAll('button').forEach(function(x){x.classList.remove('sel');});
+    b.classList.add('sel');
+  });
+
+  $('#painOpts').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    this.querySelectorAll('button').forEach(function(x){x.classList.remove('sel');});
+    b.classList.add('sel');
+  });
+
+  function err(t){ var e = $('#ferr'); e.textContent = t; e.style.display = t ? 'block' : 'none'; }
+
+  function goNext(){
+    var last = (mode === 'self') ? 3 : 4;
+    if(cur === last){ finish(); return; }
+    if(cur === 1 && !getSelfCity()){
+      err('出生地点请从列表中点选（精确到地级市即可，它决定真太阳时修正）。'); return;
+    }
+    err('');
+    showStep(cur + 1);
+  }
+  $('#nextBtn').addEventListener('click', function(){
+    if(cur === 4 && mode === 'partner' && !getPCity()){
+      err('对方的出生地点请从列表中点选（精确到地级市即可）。'); return;
+    }
+    goNext();
+  });
+  $('#backBtn').addEventListener('click', function(){
+    if(cur > 0){ err(''); showStep(cur - 1); }
+  });
+
+  function finish(){
+    var set = PAIN_SETS[mode];
+    var chosen = $('#painOpts').querySelector('.sel');
+    var echoKey = chosen ? chosen.dataset.v : null;
+    $('#stepBox').style.display = 'none';
+    document.body.classList.add('reporting');
+    window.scrollTo(0,0);
+    if(mode === 'self'){
+      if(echoKey && set.echo[echoKey]) $('#sPain').textContent = set.echo[echoKey];
+      var selfPaywall = document.querySelector('#rptSelf .paywall');
+      var selfPaycontent = document.querySelector('#rptSelf .paycontent');
+      if(selfPaywall) selfPaywall.style.display = 'none';
+      if(selfPaycontent) selfPaycontent.classList.add('free');
+      $('#rptSelf').style.display = 'block';
+      loadSelfReport();
+    } else {
+      if(echoKey && set.echo[echoKey]) $('#pPain').textContent = set.echo[echoKey];
+      $('#rptPartner').style.display = 'block';
+      loadPartnerReport();
+    }
+  }
+
+  /* ---------- 单人分数卡：POST /analyze → self_six_dims（量纲 1-5，读 scale 判定，不写死） ---------- */
+  /* 接口地址：优先同源 /analyze（公网、8803 反代都走这条）；
+     别的本地预览端口（如小云的 h5upload 预览）没有这个路由，退回直连引擎 8802。
+     —— 2026-10-19：小云处预览是「空壳」，根因就是那份页面根本没接接口，见留言区。 */
+  var SELF_API = location.origin + '/analyze';
+  var REPORT13_API = location.origin + '/api/report13';
+  var PAIR13_API = location.origin + '/api/pair13';
+  var API_FALLBACK = 'http://127.0.0.1:8802/analyze';
+  function postAnalyze(payload){
+    return fetch(SELF_API, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).catch(function(e){
+      if(location.hostname === '43.129.31.208') throw e;   /* 公网没有本机引擎可退 */
+      return fetch(API_FALLBACK, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      }).then(function(r){
+        if(!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+    });
+  }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function evidenceBlock(evidence, label){
+    var items = (evidence && evidence.items) || [];
+    if(!items.length){
+      return '<div class="evidence"><div class="ev-head">' + esc(label || '证据与出处') + '</div>' +
+        '<p class="ev-empty">本次没有找到足够明确且可回查的规则证据，因此不作补写。</p></div>';
+    }
+    var rows = items.map(function(item){
+      return '<li class="ev-item">' +
+        '<div class="ev-meta">' + esc(item.rule_id || '') +
+          (item.upstream_dimension ? ' · 上游维度：' + esc(item.upstream_dimension) : '') + '</div>' +
+        '<div class="ev-source">' + esc(item.source || '未标出处') + '</div>' +
+        '<p><strong>规则判断</strong>' + esc(item.claim || '') + '</p>' +
+        (item.condition ? '<p><strong>命中条件</strong>' + esc(item.condition) + '</p>' : '') +
+        (item.quote ? '<blockquote>' + esc(item.quote) + '</blockquote>' : '') +
+        (item.logic ? '<p><strong>怎么读</strong>' + esc(item.logic) + '</p>' : '') +
+      '</li>';
+    }).join('');
+    return '<div class="evidence"><div class="ev-head">' + esc(label || '证据与出处') +
+      '<span>' + items.length + ' 条</span></div>' +
+      (evidence.mapping_basis ? '<p class="ev-basis">' + esc(evidence.mapping_basis) + '</p>' : '') +
+      '<ol class="ev-list">' + rows + '</ol></div>';
+  }
+  function parseScale(scale){
+    var m = /^(\d+)\s*-\s*(\d+)$/.exec(String(scale || ''));
+    if(m) return {min:+m[1], max:+m[2]};
+    return {min:1, max:5}; /* 说明约定固定 1-5；兜底同值 */
+  }
+  function postReport13(payload){
+    return fetch(REPORT13_API, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      return r.json().then(function(j){
+        if(!r.ok || j.ok === false) throw new Error(j.error || ('HTTP ' + r.status));
+        return j;
+      });
+    });
+  }
+  function postPair13(payload){
+    return fetch(PAIR13_API, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      return r.json().then(function(j){
+        if(!r.ok || j.ok === false) throw new Error(j.error || ('HTTP ' + r.status));
+        return j;
+      });
+    });
+  }
+  function loadSelfReport(){
+    var dateInfo = pickDate('selfDate');
+    var city = getSelfCity();
+    var h = hourVal('selfHour');
+    var g = genderVal('selfg');
+    if(!dateInfo || !city || !g){
+      fillSelfFallback('出生信息不完整，报告没跑起来——回上一步补全后「再问一次」。');
+      return;
+    }
+    var dateText = dateInfo.y + '-' +
+      String(dateInfo.m).padStart(2, '0') + '-' +
+      String(dateInfo.d).padStart(2, '0');
+    var payload = {
+      lang: 'zh',
+      birth: {
+        d: dateText,
+        t: h == null ? '' : String(h).padStart(2, '0') + ':00',
+        c: city[1],
+        gender: g
+      }
+    };
+    $('#sOne').textContent = '正在生成单盘报告……';
+    postReport13(payload).then(function(j){
+      fillSelfReport(j);
+    }).catch(function(e){
+      fillSelfFallback('引擎没连上（' + e.message + '）。稍等片刻点「再问一次」；一直这样就找 Codex。');
+    });
+  }
+  function fillSelfFallback(msg){
+    $('#sScore').textContent = '–';
+    $('#sRingFg').setAttribute('stroke-dashoffset', '402');
+    $('#sOne').textContent = msg;
+    $('#sProse').innerHTML = '报告其余频道为演示文案，分数卡未生成。';
+  }
+  function fillSelf13Report(d){
+    var dims = d.dimensions || {};
+    var order = [
+      ['overview', '命格总览'],
+      ['personality', '性格与行为'],
+      ['love', '感情与亲密'],
+      ['career', '事业与职业'],
+      ['wealth', '财富与资源'],
+      ['health', '健康与节律'],
+      ['family', '家庭与手足'],
+      ['children', '子女与照护'],
+      ['relocation', '迁移与变化'],
+      ['friends', '人际与网络'],
+      ['home', '居家与环境'],
+      ['inner_life', '内在与意义'],
+      ['parents', '父母与权威']
+    ];
+    $('#sOne').textContent = '';
+
+    var overview = dims.overview && dims.overview.text ? dims.overview.text : '';
+    var lead = overview.split(/\n\n/).slice(0, 2).join('\n\n');
+    $('#sProse').innerHTML = '<p>' + esc(lead).replace(/\n/g, '<br>') + '</p>' +
+      '<div class="tt"><span>单盘</span><span>命盘依据</span><span>现实场景</span><span>行动与边界</span></div>';
+
+    var cards = '';
+    order.forEach(function(item){
+      var key = item[0], label = item[1];
+      var value = dims[key] || {};
+      cards += '<div class="f" style="display:block;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.09)">' +
+        '<div class="nm" style="font-size:16px;font-weight:700">' + esc(label) + '</div>' +
+        '<div class="sc" style="width:auto;font-size:12px;opacity:.6;margin-top:4px">' +
+        esc((((value.evidence || {}).items || []).length) + ' 条证据') + '</div></div>';
+    });
+    document.getElementById('freqS').innerHTML = cards;
+
+    var detail = '';
+    order.forEach(function(item, index){
+      var key = item[0], label = item[1];
+      var value = dims[key] || {};
+      detail += '<details open style="margin:18px 0"><summary style="cursor:pointer;font-size:17px;font-weight:700;color:var(--amber2)">' +
+        String(index + 1).padStart(2, '0') + ' · ' + esc(label) + '</summary>' +
+        '<div style="opacity:.86;font-size:14px;line-height:1.85;margin-top:10px">' +
+        esc(value.text || '').replace(/\n/g, '<br>') +
+        evidenceBlock(value.evidence, '这一维的证据与出处') +
+        '</div></details>';
+    });
+    document.getElementById('sDimsDetail').innerHTML = detail;
+
+    var astrology = d.astrology || {};
+    document.getElementById('sRhythm').innerHTML =
+      '<p><strong>日主：</strong>' + esc(d.day_master || '') + '</p>' +
+      '<p><strong>西方落点：</strong>太阳 ' + esc(astrology.sun || '') +
+      ' · 月亮 ' + esc(astrology.moon || '') +
+      ' · 金星 ' + esc(astrology.venus || '') +
+      ' · 火星 ' + esc(astrology.mars || '') + '</p>';
+
+    var past = (d.timeline && d.timeline.past) || [];
+    var future = (d.timeline && d.timeline.future) || [];
+    function timelineHtml(items){
+      if(!items.length) return '<p style="opacity:.6">本次未返回时间数据。</p>';
+      return items.map(function(item){
+        return '<p><strong>' + esc(item.year || '') + '</strong>：' + esc(item.label || '') + '</p>';
+      }).join('');
+    }
+    document.getElementById('sTiming').innerHTML = timelineHtml(future.slice(0, 3));
+    document.getElementById('sPast').innerHTML = timelineHtml(past);
+    document.getElementById('sFuture').innerHTML = timelineHtml(future);
+    var summary = document.getElementById('sSummaryItem');
+    if(summary) summary.style.display = 'none';
+    var close = document.getElementById('sClose');
+    if(close){
+      close.style.display = 'block';
+      close.textContent = '这份报告随命盘条件变化，不用同一套形容词套给所有人。';
+    }
+  }
+  function fillSelfReport(d){
+    if(d && d.dimensions && d.metadata && d.metadata.dimension_count === 13){
+      fillSelf13Report(d);
+      return;
+    }
+    var scale = parseScale(d.self_six_dims_scale);           /* 量纲跟着接口走，不写死 */
+    var span = scale.max - scale.min || 1;
+    var dims = d.self_six_dims || {};
+    var hits = d.self_six_dims_hits || {};
+    var unscored = d.self_six_dims_unscored || [];
+    var v = d.self_verdict || {};
+    var CIRC = 402;
+
+    /* 2026-10-19 六叔令：页面不出现分数。总分环整块隐藏，只留文字。 */
+    var _halo = document.getElementById('sHalo');
+    if(_halo) _halo.style.display = 'none';
+
+    /* 总述 headline → 开场一句；opening → CHANNEL 01 正文 */
+    if(v.headline) $('#sOne').textContent = v.headline;
+    if(v.opening) $('#sProse').innerHTML = esc(v.opening).replace(/\n/g,'<br>') +
+      '<div class="tt"><span>单盘</span><span>六维画像</span></div>';
+
+    /* CHANNEL 02 六维条：null 显示「暂无」，绝不显示 0 分 */
+    var order = Object.keys(dims);
+    var html = '';
+    order.forEach(function(n){
+      var s = dims[n];
+      if(s == null){
+        html += '<div class="f"><div class="nm">'+esc(n)+'</div><div class="wave">'+
+                '<i style="height:8px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:24px"></i>'+
+                '</div><div class="sc" style="font-size:12px;opacity:.6">暂无</div></div>';
+      } else {
+        var bars = '';
+        for(var i=0;i<scale.max;i++){ bars += '<i class="'+(i < s - scale.min + 1 ?'f':'')+'" style="height:'+(8+i*4)+'px"></i>'; }
+        html += '<div class="f"><div class="nm">'+esc(n)+'</div><div class="wave">'+bars+
+                '</div><div class="sc" style="width:auto;font-size:12.5px">'+tier3(s)+'</div></div>';
+      }
+    });
+    if(unscored.length){
+      html += '<div style="grid-column:1/-1;font-size:12px;opacity:.55;padding:6px 2px">未算出分的维度：'+
+              esc(unscored.join('、'))+'（规则未命中，不作打分）</div>';
+    }
+    document.getElementById('freqS').innerHTML = html;
+
+    /* CHANNEL 03 六维详解：dim_lines 原文直渲染（别自己拼），末尾挂判定依据（hits） */
+    var det = '';
+    if(Array.isArray(v.dim_lines) && v.dim_lines.length){
+      v.dim_lines.forEach(function(line, i){
+        var m = /^【(.+?)】\s*(?:(短板|居中|偏强)|(\d+)\s*分)?[。.]?/.exec(String(line));
+        var name = m ? m[1] : ('维度' + (i+1));
+        var tier = m ? (m[2] || (m[3] ? tier3(+m[3]) : '')) : '';
+        var bodyText = m ? String(line).slice(m[0].length).trim() : String(line);
+        var dimHits = hits[name] || [];
+        var hitHtml = '';
+        if(dimHits.length){
+          hitHtml = '<details style="margin-top:8px"><summary style="cursor:pointer;opacity:.6;font-size:12px">判定依据（命中 '+
+                    dimHits.length+' 条规则）</summary><div style="opacity:.55;font-size:12px;line-height:1.7;margin-top:4px;word-break:break-all">'+
+                    esc(dimHits.join('、'))+'</div></details>';
+        }
+        det += '<p><strong>'+esc(name)+(tier ? ' · '+tier : '')+'：</strong>'+
+               esc(bodyText).replace(/\n/g,'<br>')+hitHtml+'</p>';
+      });
+    } else {
+      det = '<p>'+esc(v._narration_ok === false ? '解读稿还没接上，六维详解暂缺。' : '六维详解本次未返回。')+'</p>';
+    }
+    document.getElementById('sDimsDetail').innerHTML = det;
+
+    /* ---------- CHANNEL 03 其余段落：同返回体真字段（compat_score 0~10 / timing / timeline / summary / close） ---------- */
+    /* 关系节奏：compat_score 是 0~10，不是六维的 1~5，分开画 */
+    var rh = '';
+    if (d.compat_score != null){
+      var cs = +d.compat_score;
+      rh += '<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px">'+
+            '<span style="font-size:26px;font-weight:800;color:var(--amber2)">'+cs+'</span>'+
+            '<span style="font-size:12px;opacity:.55">/ 10 关系节奏分</span></div>'+
+            '<div style="height:8px;border-radius:4px;background:#39314F;overflow:hidden;margin-bottom:8px">'+
+            '<div style="height:100%;width:'+(Math.max(0,Math.min(10,cs))*10)+'%;background:linear-gradient(90deg,#F5C88F,#E8A25C);border-radius:4px"></div></div>';
+    }
+    if (d.compat_line) rh += '<p>'+esc(d.compat_line)+'</p>';
+    if (!rh) rh = '<p style="opacity:.6">本次未返回关系节奏数据。</p>';
+    document.getElementById('sRhythm').innerHTML = rh;
+
+    /* 顺承期：timing 优先（window 已含「关系顺期：」等前缀），缺了退 timing_free */
+    var tg = '';
+    if (Array.isArray(d.timing) && d.timing.length){
+      d.timing.forEach(function(t){
+        tg += '<p><strong>'+esc(t.window)+'</strong>'+
+              (t.note ? '<br><span style="opacity:.55;font-size:12px">'+esc(t.note)+'</span>' : '')+'</p>';
+      });
+    } else if (Array.isArray(d.timing_free) && d.timing_free.length){
+      d.timing_free.forEach(function(t){
+        tg += '<p><strong>'+esc(t.period)+'</strong>：'+esc(t.text)+'</p>';
+      });
+    }
+    document.getElementById('sTiming').innerHTML = tg || '<p style="opacity:.6">本次未返回时间窗数据。</p>';
+
+    /* 前五年 / 后五年：timeline.past / timeline.future，year+label 做标题行，text 原文直渲染 */
+    function renderTimeline(list){
+      if(!Array.isArray(list) || !list.length) return '<p style="opacity:.6">本次未返回该段数据。</p>';
+      return list.map(function(t){
+        return '<p><strong>'+esc(t.year)+' · '+esc(t.label)+'</strong><br>'+esc(t.text).replace(/\n/g,'<br>')+'</p>';
+      }).join('');
+    }
+    document.getElementById('sPast').innerHTML = renderTimeline(d.timeline && d.timeline.past);
+    document.getElementById('sFuture').innerHTML = renderTimeline(d.timeline && d.timeline.future);
+
+    /* 综合小结：summary 有值才亮出来（整段原文，不拼） */
+    if (d.summary){
+      document.getElementById('sSummary').innerHTML = esc(d.summary).replace(/\n/g,'<br>');
+      document.getElementById('sSummaryItem').style.display = '';
+    }
+
+    /* 收尾句：close 有值才显示 */
+    if (d.close){
+      document.getElementById('sClose').textContent = d.close;
+      document.getElementById('sClose').style.display = '';
+    }
+  }
+
+  /* ============ 双人报告：POST /analyze（mode=partner）→ 真数据填充 ============
+     六叔 2026-10-17 19:5x 定：页面不出现任何分数。
+     六维只用三档词（短板／居中／偏强），关系节奏只出 compat_line 那一句人话。
+     分数只做后台排序与波形高度，不进文字。 */
+  function tier3(s){
+    if(s == null) return '暂无';
+    if(s <= 2) return '短板';
+    if(s >= 4) return '偏强';
+    return '居中';
+  }
+  function wave5(s){
+    var bars = '';
+    for(var i=0;i<5;i++){ bars += '<i class="'+(s != null && i < s ? 'f' : '')+'" style="height:'+(8+i*4)+'px"></i>'; }
+    return '<div class="wave">'+bars+'</div>';
+  }
+  function loadPartnerReport(){
+    var d1 = pickDate('selfDate'), d2 = pickDate('pDate');
+    var c1 = getSelfCity(), c2 = getPCity();
+    var g1 = genderVal('selfg'), g2 = genderVal('pg');
+    if(!d1 || !d2 || !c1 || !c2 || !g1 || !g2){
+      $('#pOne').textContent = '出生信息不完整，报告没跑起来——回上一步补全两个人的生日和出生地。';
+      return;
+    }
+    function isoDate(d){
+      return d.y + '-' + String(d.m).padStart(2, '0') + '-' + String(d.d).padStart(2, '0');
+    }
+    var h1 = hourVal('selfHour'), h2 = hourVal('pHour');
+    var payload = {
+      lang: 'zh',
+      a: {
+        d: isoDate(d1),
+        t: h1 == null ? '' : String(h1).padStart(2, '0') + ':00',
+        c: c1[1],
+        gender: g1
+      },
+      b: {
+        d: isoDate(d2),
+        t: h2 == null ? '' : String(h2).padStart(2, '0') + ':00',
+        c: c2[1],
+        gender: g2
+      }
+    };
+    $('#pOne').textContent = '正在生成双盘……';
+    postPair13(payload).then(function(j){
+      if(!j) throw new Error('返回体为空');
+      if(j.ok === false) throw new Error(j.error || '分析失败');
+      fillPartnerReport(j);
+    }).catch(function(e){
+      $('#pOne').textContent = '引擎没连上（' + e.message + '）。稍等片刻点「再问一次」；一直这样就找 Codex。';
+    });
+  }
+  function fillPartner13Report(d){
+    var order = [
+      ['overview', '命格总览'],
+      ['personality', '性格与行为'],
+      ['love', '感情与亲密'],
+      ['career', '事业与职业'],
+      ['wealth', '财富与资源'],
+      ['health', '健康与节律'],
+      ['family', '家庭与手足'],
+      ['children', '子女与照护'],
+      ['relocation', '迁移与变化'],
+      ['friends', '人际与网络'],
+      ['home', '居家与环境'],
+      ['inner_life', '内在与意义'],
+      ['parents', '父母与权威']
+    ];
+    var dims = d.dimensions || {};
+    var profileA = (d.people && d.people.a && d.people.a.report) || {};
+    var profileB = (d.people && d.people.b && d.people.b.report) || {};
+    var fullA = profileA.dimensions || {};
+    var fullB = profileB.dimensions || {};
+    $('#pOne').textContent = '';
+
+    var overview = dims.overview || {};
+    $('#pProse').innerHTML =
+      '<p>' + esc(overview.interaction || '').replace(/\n/g, '<br>') + '</p>' +
+      '<div class="tt"><span>双盘</span><span>双方各有一份完整报告</span><span>共同行动与边界</span></div>';
+
+    var cards = '';
+    order.forEach(function(item, index){
+      var key = item[0], label = item[1], value = dims[key] || {};
+      cards += '<div class="f" style="display:block;padding:15px 16px">' +
+        '<div class="nm" style="width:auto;font-size:16px;margin-bottom:9px">' +
+          String(index + 1).padStart(2, '0') + ' · ' + esc(label) + '</div>' +
+        '<div style="font-size:15px;line-height:1.75;opacity:.86;margin-bottom:7px">' +
+          '<b style="color:var(--amber2)">你</b> ' + esc(value.a_signal || '') + '</div>' +
+        '<div style="font-size:15px;line-height:1.75;opacity:.86;margin-bottom:7px">' +
+          '<b style="color:var(--amber2)">对方</b> ' + esc(value.b_signal || '') + '</div>' +
+        '<div style="font-size:15px;line-height:1.8;margin-top:12px;color:var(--ink)">' +
+          '<b style="color:var(--amber2)">你们</b> ' + esc(value.interaction || '') + '</div>' +
+      '</div>';
+    });
+    document.getElementById('freqP').innerHTML = cards;
+
+    var detail = '';
+    order.forEach(function(item, index){
+      var key = item[0], label = item[1], value = dims[key] || {};
+      var a = fullA[key] || {}, b = fullB[key] || {};
+      detail += '<details style="margin:18px 0"><summary style="cursor:pointer;font-size:17px;font-weight:700;color:var(--amber2)">' +
+        String(index + 1).padStart(2, '0') + ' · ' + esc(label) + '</summary>' +
+        '<div style="font-size:14px;line-height:1.85;margin-top:10px">' +
+          '<p><strong>你的这一维</strong><br>' + esc(a.text || value.a_signal || '').replace(/\n/g, '<br>') + '</p>' +
+          '<p><strong>对方的这一维</strong><br>' + esc(b.text || value.b_signal || '').replace(/\n/g, '<br>') + '</p>' +
+          '<p><strong>你们之间</strong><br>' + esc(value.interaction || '') + '</p>' +
+          '<p><strong>最容易卡住的地方</strong><br>' + esc(value.friction || '') + '</p>' +
+          '<p><strong>这一维只做一个动作</strong><br>' + esc(value.action || '') + '</p>' +
+          '<p><strong>边界</strong><br>' + esc(value.boundary || '') + '</p>' +
+          evidenceBlock(value.evidence && value.evidence.a, '你的证据与出处') +
+          evidenceBlock(value.evidence && value.evidence.b, '对方的证据与出处') +
+        '</div></details>';
+    });
+
+    var relation = d.relationship_context || {};
+    var relationshipItems = '';
+    if(relation.opening) relationshipItems += '<p><strong>关系底色</strong><br>' + esc(relation.opening) + '</p>';
+    if(relation.rhythm) relationshipItems += '<p><strong>你们的共同节奏</strong><br>' + esc(relation.rhythm) + '</p>';
+    if(Array.isArray(relation.timing) && relation.timing.length){
+      relationshipItems += relation.timing.map(function(t){
+        return '<p><strong>' + esc(t.window || '') + '</strong><br>' + esc(t.note || '') + '</p>';
+      }).join('');
+    }
+    if(relation.closing) relationshipItems += '<p><strong>收束</strong><br>' + esc(relation.closing) + '</p>';
+    if(relationshipItems){
+      detail = '<div class="pitem"><div class="h">你们的合参之后<span class="lv">合参</span></div>' +
+        '<div class="b">' + relationshipItems + '</div></div>' + detail;
+    }
+
+    var pc = document.querySelector('#rptPartner .paycontent');
+    if(pc) pc.innerHTML = detail;
+    var sub = document.querySelector('#rptPartner .paywall .t2');
+    if(sub) sub.innerHTML = '逐条对照 · 双方各自机制 · 共同互动<br>摩擦点 · 行动 · 边界 · 关系节奏';
+  }
+  function fillPartnerReport(d){
+   try{
+    if(d && d.dimensions && d.metadata && d.metadata.dimension_count === 13){
+      fillPartner13Report(d);
+      return;
+    }
+    var v = d.relation_verdict || {};
+    var ds = d.rel_six_dims_self || {}, dp = d.rel_six_dims_partner || {};
+    var hs = d.rel_six_dims_self_hits || {}, hp = d.rel_six_dims_partner_hits || {};
+
+    if(v.headline) $('#pOne').textContent = v.headline;
+    if(v.opening){
+      $('#pProse').innerHTML = esc(v.opening).replace(/\n/g,'<br>') +
+        '<div class="tt"><span>双盘</span><span>六维对读</span></div>';
+    }
+
+    /* CHANNEL 02：同一维度两行波形 + 三档词 */
+    var order = Object.keys(ds).length ? Object.keys(ds) : Object.keys(dp);
+    var html = '';
+    order.forEach(function(n){
+      html += '<div class="f" style="align-items:center">'+
+                '<div class="nm">'+esc(n)+'</div>'+
+                '<div style="flex:1;display:flex;flex-direction:column;gap:4px">'+
+                  wave5(ds[n])+wave5(dp[n])+
+                '</div>'+
+                '<div class="sc" style="width:auto;font-size:12px;line-height:1.6;text-align:right">'+
+                  tier3(ds[n])+'<br>'+tier3(dp[n])+
+                '</div>'+
+              '</div>';
+    });
+    var un = (d.rel_six_dims_self_unscored || []).concat(d.rel_six_dims_partner_unscored || []);
+    un = un.filter(function(x,i,a){ return a.indexOf(x) === i; });
+    if(un.length){
+      html += '<div style="grid-column:1/-1;font-size:12px;opacity:.55;padding:6px 2px">未算出分的维度：'+
+              esc(un.join('、'))+'（规则未命中，不作打分）</div>';
+    }
+    document.getElementById('freqP').innerHTML = html;
+
+    /* CHANNEL 03：全部用返回体原话，不自己拼 */
+    var items = '';
+    var det = '';
+    if(Array.isArray(v.dim_lines) && v.dim_lines.length){
+      v.dim_lines.forEach(function(line, i){
+        var m = /^【(.+?)】\s*(\d+)\s*分[。.]?/.exec(String(line));
+        var nm = m ? m[1] : ('维度' + (i+1));
+        var bodyText = m ? String(line).slice(m[0].length).trim() : String(line);
+        det += '<p style="margin:0 0 10px">'+esc(bodyText).replace(/\n/g,'<br>')+'</p>';
+      });
+    } else {
+      det = '<p style="opacity:.6">本次未返回六维详解。</p>';
+    }
+    items += '<div class="pitem"><div class="h">六维逐条详解<span class="lv">完整版</span></div><div class="b">'+det+'</div></div>';
+
+    var rh = '';
+    if(d.compat_line) rh += '<p>'+esc(d.compat_line)+'</p>';
+    items += '<div class="pitem"><div class="h">你们的节奏</div><div class="b">'+
+             (rh || '<p style="opacity:.6">本次未返回。</p>')+'</div></div>';
+
+    var tg = '';
+    if(Array.isArray(d.timing) && d.timing.length){
+      d.timing.forEach(function(t){
+        tg += '<p><strong>'+esc(t.window)+'</strong>'+
+              (t.note ? '<br><span style="opacity:.55;font-size:12px">'+esc(t.note)+'</span>' : '')+'</p>';
+      });
+    } else if(Array.isArray(d.timing_free) && d.timing_free.length){
+      d.timing_free.forEach(function(t){ tg += '<p><strong>'+esc(t.period)+'</strong>：'+esc(t.text)+'</p>'; });
+    }
+    if(tg) items += '<div class="pitem"><div class="h">顺期 / 承压期<span class="lv">时间窗</span></div><div class="b">'+tg+'</div></div>';
+
+    function tl(list){
+      if(!Array.isArray(list) || !list.length) return '';
+      return list.map(function(t){
+        return '<p><strong>'+esc(t.year)+' · '+esc(t.label)+'</strong><br>'+esc(t.text).replace(/\n/g,'<br>')+'</p>';
+      }).join('');
+    }
+    var past = tl(d.timeline && d.timeline.past), future = tl(d.timeline && d.timeline.future);
+    if(past) items += '<div class="pitem"><div class="h">前五年回顾</div><div class="b">'+past+'</div></div>';
+    if(future) items += '<div class="pitem"><div class="h">后五年展望</div><div class="b">'+future+'</div></div>';
+
+    var risks = d.risks || [];
+    if(Array.isArray(risks) && risks.length){
+      var rk = risks.map(function(r){
+        var sev = /高/.test(r.level || '') ? 'hi' : (/中/.test(r.level || '') ? 'mid' : 'lo');
+        return esc(r.item || r.name || '') + ' <span class="sev '+sev+'">'+esc(r.level || '')+'</span>：'+esc(r.explain || r.text || '');
+      }).join('<br>');
+      if(rk) items += '<div class="pitem"><div class="h">风险点</div><div class="b">'+rk+'</div></div>';
+    }
+
+    if(v.close) items += '<div class="pitem"><div class="h">收个尾</div><div class="b"><p>'+esc(v.close)+'</p></div></div>';
+
+    var pc = document.querySelector('#rptPartner .paycontent');
+    if(pc) pc.innerHTML = items;
+    var sub = document.querySelector('#rptPartner .paywall .t2');
+    if(sub) sub.innerHTML = '六维逐条详解 · 你们的节奏 · 顺期/承压期<br>前五年回顾 · 后五年展望 · 风险点';
+   }catch(e){
+    document.getElementById('pOne').textContent = '报告渲染出错：' + e.message;
+   }
+  }
+  window.__fillPartner = fillPartnerReport; /* 调试用：控制台可直接灌返回体看渲染 */
+  window.__loadPartner = loadPartnerReport; /* 调试用：直接跑完整「取数→渲染」链路 */
+  window.__loadSelf = loadSelfReport;       /* 调试用：单人侧同理 */
+
+  function toast(t){
+    var el = $('#toast'); el.textContent = t; el.classList.add('show');
+    setTimeout(function(){el.classList.remove('show');}, 2200);
+  }
+  $$('.unlock').forEach(function(b){
+    b.addEventListener('click', function(){
+      /* 2026-10-19：支付确实没接，别装成能买。直接放开全文，并说明为什么。 */
+      var wrap = b.closest('.paywrap');
+      if(wrap){
+        wrap.querySelector('.paywall').style.display = 'none';
+        wrap.querySelector('.paycontent').classList.add('free');
+      }
+      toast('支付还没接上，全文先放开给你看');
+    });
+  });
+  $$('.pv').forEach(function(b){
+    b.addEventListener('click', function(){
+      var wrap = b.closest('.paywrap');
+      wrap.querySelector('.paywall').style.display = 'none';
+      wrap.querySelector('.paycontent').classList.add('free');
+    });
+  });
+  $$('.rebuild').forEach(function(b){
+    b.addEventListener('click', function(){ location.reload(); });
+  });
+
+
+  /* ================= 排盘按钮（补）================= */
+  function hourVal(selId){
+    var s = document.getElementById(selId);
+    var v = s.value || '';
+    if(!v || v.indexOf('不知道') !== -1) return null;
+    var m = v.match(/(\d{1,2})\s*-\s*(\d{1,2})/);
+    if(m){ return parseInt(m[1],10) % 24; }
+    m = v.match(/(\d{1,2})/);
+    return m ? (parseInt(m[1],10) % 24) : null;
+  }
+  function genderVal(cls){
+    var hit = null;
+    $$('.'+cls).forEach(function(b){
+      if(b.style.borderColor && b.style.borderColor.indexOf('amber') !== -1) hit = b.dataset.v;
+    });
+    return hit;
+  }
+  function pickDate(dateId){
+    var v = document.getElementById(dateId).value;
+    if(!v) return null;
+    var p = v.split('-');
+    return {y:+p[0], m:+p[1], d:+p[2]};
+  }
+  function renderPan(prefix, label){
+    var dateInfo = pickDate(prefix === 'self' ? 'selfDate' : 'pDate');
+    if(!dateInfo){ toast('请先填出生日期'); return; }
+    var cityGetter = (prefix === 'self') ? getSelfCity : getPCity;
+    var city = cityGetter();
+    if(!city){ toast('出生地点请从列表里点选'); return; }
+    var h  = hourVal(prefix === 'self' ? 'selfHour' : 'pHour');
+    var g  = genderVal(prefix === 'self' ? 'selfg' : 'pg');
+    if(!g){ toast('请选择性别（大运顺逆要用到它）'); return; }
+    var lon = city[2];
+
+    var r = window.BaZi.bazi({y:dateInfo.y, m:dateInfo.m, d:dateInfo.d, h:h, gender:g, lon:lon});
+
+    var order = ['年','月','日','时'];
+    var names = {'年':'年柱','月':'月柱','日':'日柱','时':'时柱'};
+    var html = '<div class="pan-card">';
+    html += '<div class="pan-hint">' + label + '的四柱排盘' +
+            (r.true_solar ? '　·　已按 ' + city[1] + '(东经' + lon.toFixed(2) + '°) 做真太阳时修正' : '') +
+            '</div>';
+    html += '<div class="pan-pillars">';
+    order.forEach(function(k){
+      var p = r.pillars[k];
+      if(!p){
+        html += '<div class="pan-col" style="opacity:.45"><div class="p-n">'+names[k]+'</div>'+
+                '<div class="p-gz" style="font-size:14px">—</div><div class="p-ss">缺时辰</div></div>';
+        return;
+      }
+      var ss = (k === '日') ? '日主（我）' : (r.shishen[k] || '');
+      html += '<div class="pan-col' + (k === '日' ? ' me' : '') + '">' +
+                '<div class="p-n">' + names[k] + '</div>' +
+                '<div class="p-gz">' + p.charAt(0) + '<br>' + p.charAt(1) + '</div>' +
+                '<div class="p-ss">' + ss + '</div>' +
+              '</div>';
+    });
+    html += '</div>';
+    html += '<div class="pan-split"></div>';
+    html += '<div class="pan-t">大运（共八步，' + (r.forward ? '顺排' : '逆排') + '）</div>';
+    html += '<div class="pan-dy">';
+    r.dayun.forEach(function(dy, i){
+      html += '<span' + (i === 0 ? ' class="f"' : '') + '>' +
+              (dy.charAt(0) + '<br>' + dy.charAt(1)) + '</span>';
+    });
+    html += '</div>';
+    if(!r.has_hour){
+      html += '<div class="pan-warn">时辰没填，这里只排到日柱。时柱影响晚年与大运细节，' +
+              '回头问到出生时辰再回来补上，会更完整。</div>';
+    }
+    html += '<div class="pan-note">说明：起运岁数与五行喜忌需要完整推算，' +
+            '此处的干支排法和后台引擎完全一致。</div>';
+    html += '</div>';
+
+    var box = document.getElementById(prefix === 'self' ? 'selfPanBox' : 'pPanBox');
+    box.innerHTML = html;
+    box.classList.add('show');
+    setTimeout(function(){ box.scrollIntoView({behavior:'smooth', block:'nearest'}); }, 80);
+  }
+  document.getElementById('selfPanBtn').addEventListener('click', function(){ renderPan('self','你'); });
+  document.getElementById('pPanBtn').addEventListener('click', function(){ renderPan('p','对方'); });
+
+  buildProg();
+  showStep(0);
+})();
+</script>
+</body>
+</html>

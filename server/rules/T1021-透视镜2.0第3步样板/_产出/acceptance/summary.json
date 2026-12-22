@@ -1,0 +1,8 @@
+{
+ "samples": 20,
+ "tests": 80,
+ "errors": 0,
+ "signature_errors": 0,
+ "non_signature_errors": 0,
+ "pass": true
+}

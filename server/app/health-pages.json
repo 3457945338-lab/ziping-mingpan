@@ -1,0 +1,402 @@
+[
+  {
+    "page_id": "D06-DM-BING",
+    "title": "Bing Fire Day Master and Health Rhythm",
+    "slug": "/health/bing-day-master-health",
+    "file": "health/bing-day-master-health.html",
+    "description": "Bing Fire is the visible sun. In a health-rhythm reading, it describes visibility, activity and the tendency to keep shining for other people.",
+    "source": "content/health/D06-DM-BING.md"
+  },
+  {
+    "page_id": "D06-DM-DING",
+    "title": "Ding Fire Day Master and Health Rhythm",
+    "slug": "/health/ding-day-master-health",
+    "file": "health/ding-day-master-health.html",
+    "description": "Ding Fire is the focused lamp. In a health-rhythm reading, it describes concentration, intimacy and a small field of attention.",
+    "source": "content/health/D06-DM-DING.md"
+  },
+  {
+    "page_id": "D06-DM-GENG",
+    "title": "Geng Metal Day Master and Health Rhythm",
+    "slug": "/health/geng-day-master-health",
+    "file": "health/geng-day-master-health.html",
+    "description": "Geng Metal is raw metal and the clear cut. In a health-rhythm reading, it describes decisive effort, boundary and the ability to push through resistance.",
+    "source": "content/health/D06-DM-GENG.md"
+  },
+  {
+    "page_id": "D06-DM-GUI",
+    "title": "Gui Water Day Master and Health Rhythm",
+    "slug": "/health/gui-day-master-health",
+    "file": "health/gui-day-master-health.html",
+    "description": "Gui Water is mist and fine rain. In a health-rhythm reading, it describes subtle attention, sensitivity to atmosphere and quiet recovery.",
+    "source": "content/health/D06-DM-GUI.md"
+  },
+  {
+    "page_id": "D06-DM-JI",
+    "title": "Ji Earth Day Master and Health Rhythm",
+    "slug": "/health/ji-day-master-health",
+    "file": "health/ji-day-master-health.html",
+    "description": "Ji Earth is cultivated soil. In a health-rhythm reading, it describes maintenance, nourishment, routine and the labor required to keep a small environment working.",
+    "source": "content/health/D06-DM-JI.md"
+  },
+  {
+    "page_id": "D06-DM-JIA",
+    "title": "Jia Wood Day Master and Health Rhythm",
+    "slug": "/health/jia-day-master-health",
+    "file": "health/jia-day-master-health.html",
+    "description": "Jia Wood is the upright tree. In a health-rhythm reading, it describes a tendency toward growth, direction and sustained effort.",
+    "source": "content/health/D06-DM-JIA.md"
+  },
+  {
+    "page_id": "D06-DM-REN",
+    "title": "Ren Water Day Master and Health Rhythm",
+    "slug": "/health/ren-day-master-health",
+    "file": "health/ren-day-master-health.html",
+    "description": "Ren Water is the broad river. In a health-rhythm reading, it describes movement, range and changing conditions.",
+    "source": "content/health/D06-DM-REN.md"
+  },
+  {
+    "page_id": "D06-DM-WU",
+    "title": "Wu Earth Day Master and Health Rhythm",
+    "slug": "/health/wu-day-master-health",
+    "file": "health/wu-day-master-health.html",
+    "description": "Wu Earth is the mountain and stable bank.",
+    "source": "content/health/D06-DM-WU.md"
+  },
+  {
+    "page_id": "D06-DM-XIN",
+    "title": "Xin Metal Day Master and Health Rhythm",
+    "slug": "/health/xin-day-master-health",
+    "file": "health/xin-day-master-health.html",
+    "description": "Xin Metal is refined metal. In a health-rhythm reading, it describes fine attention, sensitivity to quality and awareness of subtle changes.",
+    "source": "content/health/D06-DM-XIN.md"
+  },
+  {
+    "page_id": "D06-DM-YI",
+    "title": "Yi Wood Day Master and Health Rhythm",
+    "slug": "/health/yi-day-master-health",
+    "file": "health/yi-day-master-health.html",
+    "description": "Yi Wood is the climbing plant that adapts to an existing structure.",
+    "source": "content/health/D06-DM-YI.md"
+  },
+  {
+    "page_id": "H01",
+    "title": "What the Health Palace Can and Cannot Tell You",
+    "slug": "/health/what-health-palace-can-tell-you",
+    "file": "health/what-health-palace-can-tell-you.html",
+    "description": "The Health Palace, called the Ji E Palace in Zi Wei Dou Shu, is best understood as a map of how someone tends to meet pressure, where energy is easily spent, and what kind of…",
+    "source": "content/health/H01-what-health-palace-can-tell-you.md"
+  },
+  {
+    "page_id": "H02",
+    "title": "Health Astrology Is a Pattern Map, Not a Diagnosis",
+    "slug": "/health/pattern-map-not-diagnosis",
+    "file": "health/pattern-map-not-diagnosis.html",
+    "description": "A health astrology reading should describe a pattern of stress, expression and recovery. It should not name a disease. The line between those two uses is not stylistic.",
+    "source": "content/health/H02-pattern-map-not-diagnosis.md"
+  },
+  {
+    "page_id": "H03",
+    "title": "What an Empty Health Palace Means",
+    "slug": "/health/empty-health-palace",
+    "file": "health/empty-health-palace.html",
+    "description": "An empty Health Palace does not mean that the body is empty, hidden or doomed.",
+    "source": "content/health/H03-empty-health-palace.md"
+  },
+  {
+    "page_id": "H04",
+    "title": "Why Health Readings Look Beyond the Health Palace",
+    "slug": "/health/beyond-health-palace",
+    "file": "health/beyond-health-palace.html",
+    "description": "A single palace is rarely enough to describe a pattern.",
+    "source": "content/health/H04-beyond-health-palace.md"
+  },
+  {
+    "page_id": "H05",
+    "title": "Why a Star's Element Is Not an Organ Diagnosis",
+    "slug": "/health/star-element-not-organ-diagnosis",
+    "file": "health/star-element-not-organ-diagnosis.html",
+    "description": "Traditional Chinese systems use five-element correspondences to organize experience. Wood can be associated with growth, planning and liver imagery.",
+    "source": "content/health/H05-star-element-not-organ-diagnosis.md"
+  },
+  {
+    "page_id": "H06",
+    "title": "Why Stress Shows Up Before Symptoms",
+    "slug": "/health/stress-before-symptoms",
+    "file": "health/stress-before-symptoms.html",
+    "description": "People often notice a change before they can name a symptom.",
+    "source": "content/health/H06-stress-before-symptoms.md"
+  },
+  {
+    "page_id": "H07",
+    "title": "The Mind That Will Not Shut Down at Night",
+    "slug": "/health/racing-mind-at-night",
+    "file": "health/racing-mind-at-night.html",
+    "description": "The room is quiet, the day is over, and the mind starts a second shift.",
+    "source": "content/health/H07-racing-mind-at-night.md"
+  },
+  {
+    "page_id": "H08",
+    "title": "Capacity Is Not Recovery",
+    "slug": "/health/capacity-versus-recovery",
+    "file": "health/capacity-versus-recovery.html",
+    "description": "Some people are very good at continuing. They can handle a crisis, carry responsibility and keep their outward routine intact longer than others expect. That ability is real.",
+    "source": "content/health/H08-capacity-versus-recovery.md"
+  },
+  {
+    "page_id": "H09",
+    "title": "What a Transformation in the Health Palace Changes",
+    "slug": "/health/health-palace-transformations",
+    "file": "health/health-palace-transformations.html",
+    "description": "The Four Transformations are a central symbolic tool in Zi Wei Dou Shu. They are often translated as Lu, Quan, Ke and Ji.",
+    "source": "content/health/H09-health-palace-transformations.md"
+  },
+  {
+    "page_id": "H10",
+    "title": "Support Stars and Friction Stars in Health Readings",
+    "slug": "/health/support-and-friction-stars",
+    "file": "health/support-and-friction-stars.html",
+    "description": "Traditional charts do not contain only major stars. Supporting stars can add resources, help, visibility or stability.",
+    "source": "content/health/H10-support-and-friction-stars.md"
+  },
+  {
+    "page_id": "H11",
+    "title": "The Body-Mind Loop in Relationship Stress",
+    "slug": "/health/body-mind-loop-relationships",
+    "file": "health/body-mind-loop-relationships.html",
+    "description": "Relationship stress rarely stays inside the conversation. It can change sleep, appetite, muscle tension, patience and the amount of energy available for ordinary tasks.",
+    "source": "content/health/H11-body-mind-loop-relationships.md"
+  },
+  {
+    "page_id": "H12",
+    "title": "How to Build a Routine That Fits Your Temperament",
+    "slug": "/health/routine-for-your-temperament",
+    "file": "health/routine-for-your-temperament.html",
+    "description": "A routine that ignores temperament rarely lasts. One person needs a highly structured day. Another needs room to improvise. One feels safe with an early start.",
+    "source": "content/health/H12-routine-for-your-temperament.md"
+  },
+  {
+    "page_id": "H13",
+    "title": "Energy Cycles Through Different Life Stages",
+    "slug": "/health/energy-through-life-stages",
+    "file": "health/energy-through-life-stages.html",
+    "description": "People often notice that the same routine no longer produces the same result. A schedule that worked at twenty-five may be exhausting at forty.",
+    "source": "content/health/H13-energy-through-life-stages.md"
+  },
+  {
+    "page_id": "H14",
+    "title": "Work Stress, Burnout and the Health Palace",
+    "slug": "/health/work-stress-burnout",
+    "file": "health/work-stress-burnout.html",
+    "description": "Work can shape health without being the sole cause of a symptom.",
+    "source": "content/health/H14-work-stress-burnout.md"
+  },
+  {
+    "page_id": "H15",
+    "title": "Caregiver Fatigue in the Family Chart",
+    "slug": "/health/caregiver-fatigue",
+    "file": "health/caregiver-fatigue.html",
+    "description": "Caregiving can be meaningful and exhausting at the same time.",
+    "source": "content/health/H15-caregiver-fatigue.md"
+  },
+  {
+    "page_id": "H16",
+    "title": "Family History Matters More Than One Star",
+    "slug": "/health/family-history-and-health",
+    "file": "health/family-history-and-health.html",
+    "description": "Family history is medical information. It belongs in a clinician's assessment alongside symptoms, examination and appropriate tests.",
+    "source": "content/health/H16-family-history-and-health.md"
+  },
+  {
+    "page_id": "H17",
+    "title": "A Seven-Day Symptom Journal for Reflection",
+    "slug": "/health/seven-day-symptom-journal",
+    "file": "health/seven-day-symptom-journal.html",
+    "description": "A symptom journal can help turn a fog of worry into a set of observations.",
+    "source": "content/health/H17-seven-day-symptom-journal.md"
+  },
+  {
+    "page_id": "H18",
+    "title": "When to Stop Interpreting and See a Clinician",
+    "slug": "/health/when-to-see-a-clinician",
+    "file": "health/when-to-see-a-clinician.html",
+    "description": "A symbolic reading should have an exit. At some point, the next useful question is no longer about a palace, star or transformation.",
+    "source": "content/health/H18-when-to-see-a-clinician.md"
+  },
+  {
+    "page_id": "H19",
+    "title": "Cultural Correspondences Are Not Clinical Evidence",
+    "slug": "/health/cultural-correspondence-evidence",
+    "file": "health/cultural-correspondence-evidence.html",
+    "description": "Traditions often create elegant systems of correspondence.",
+    "source": "content/health/H19-cultural-correspondence-evidence.md"
+  },
+  {
+    "page_id": "H20",
+    "title": "A Complete Health-Pattern Reading Without Medical Claims",
+    "slug": "/health/health-pattern-sample",
+    "file": "health/health-pattern-sample.html",
+    "description": "A complete health-pattern reading should be detailed enough to be useful and bounded enough to be responsible.",
+    "source": "content/health/H20-health-pattern-sample.md"
+  },
+  {
+    "page_id": "HX01",
+    "title": "Day Master Strength and Stress Recovery",
+    "slug": "/health/day-master-strength-recovery",
+    "file": "health/day-master-strength-recovery.html",
+    "description": "In a health-rhythm reading, day-master strength describes how much support the central function has for carrying pressure.",
+    "source": "content/health/HX01.md"
+  },
+  {
+    "page_id": "HX02",
+    "title": "Month Command and Seasonal Health Rhythm",
+    "slug": "/health/month-command-seasonal-rhythm",
+    "file": "health/month-command-seasonal-rhythm.html",
+    "description": "The month command describes the seasonal environment of the birth chart.",
+    "source": "content/health/HX02.md"
+  },
+  {
+    "page_id": "HX03",
+    "title": "Dominant Element and Overstimulation",
+    "slug": "/health/dominant-element-overstimulation",
+    "file": "health/dominant-element-overstimulation.html",
+    "description": "A dominant element in bazi describes a repeated function, not a physical organ.",
+    "source": "content/health/HX03.md"
+  },
+  {
+    "page_id": "HX04",
+    "title": "Deficient Element and Recovery Habits",
+    "slug": "/health/deficient-element-recovery",
+    "file": "health/deficient-element-recovery.html",
+    "description": "A “deficient” element is a chart hypothesis, not a vitamin deficiency or a medical diagnosis.",
+    "source": "content/health/HX04.md"
+  },
+  {
+    "page_id": "HX05",
+    "title": "Useful God as a Health Routine Lens",
+    "slug": "/health/useful-god-routine",
+    "file": "health/useful-god-routine.html",
+    "description": "The useful god is the condition that helps a chart function with more balance.",
+    "source": "content/health/HX05.md"
+  },
+  {
+    "page_id": "HX06",
+    "title": "Officer and Seven Killings Pressure",
+    "slug": "/health/officer-pressure",
+    "file": "health/officer-pressure.html",
+    "description": "Officer and Seven Killings describe authority, responsibility and pressure in the bazi chart.",
+    "source": "content/health/HX06.md"
+  },
+  {
+    "page_id": "HX07",
+    "title": "Resource Star and Rumination",
+    "slug": "/health/resource-star-rumination",
+    "file": "health/resource-star-rumination.html",
+    "description": "Resource describes support, information, learning and recovery. In a health-rhythm reading, it can help explain why a person seeks more input when stressed.",
+    "source": "content/health/HX07.md"
+  },
+  {
+    "page_id": "HX08",
+    "title": "Output Star and Depletion",
+    "slug": "/health/output-star-depletion",
+    "file": "health/output-star-depletion.html",
+    "description": "Output describes speech, creation, performance and problem-solving. In a health-rhythm reading, it shows how energy leaves the person through activity.",
+    "source": "content/health/HX08.md"
+  },
+  {
+    "page_id": "HX09",
+    "title": "Wealth Star and Overwork",
+    "slug": "/health/wealth-star-overwork",
+    "file": "health/wealth-star-overwork.html",
+    "description": "Wealth describes what the day master manages and exchanges. In a health-rhythm reading, it can show how money, resources, clients or practical obligations increase demand.",
+    "source": "content/health/HX09.md"
+  },
+  {
+    "page_id": "HX10",
+    "title": "Peer Star and Overextension",
+    "slug": "/health/peer-star-overextension",
+    "file": "health/peer-star-overextension.html",
+    "description": "Peer describes equals, siblings, friends and shared capacity. In a health-rhythm reading, it can show how other people's needs, competition or cooperation affect recovery.",
+    "source": "content/health/HX10.md"
+  },
+  {
+    "page_id": "HX11",
+    "title": "Clashes and Sleep Disruption",
+    "slug": "/health/clashes-sleep",
+    "file": "health/clashes-sleep.html",
+    "description": "Clashes describe movement and opposition between earthly branches.",
+    "source": "content/health/HX11.md"
+  },
+  {
+    "page_id": "HX12",
+    "title": "Combinations and Shared Stress",
+    "slug": "/health/combinations-shared-stress",
+    "file": "health/combinations-shared-stress.html",
+    "description": "Combinations describe functions that become linked. In a health-rhythm reading, they can show how stress is shared or transferred between people.",
+    "source": "content/health/HX12.md"
+  },
+  {
+    "page_id": "HX13",
+    "title": "Major Luck and Health Transitions",
+    "slug": "/health/major-luck-transitions",
+    "file": "health/major-luck-transitions.html",
+    "description": "A major luck cycle is a ten-year interpretive background.",
+    "source": "content/health/HX13.md"
+  },
+  {
+    "page_id": "HX14",
+    "title": "Annual Triggers and Recovery Windows",
+    "slug": "/health/annual-triggers",
+    "file": "health/annual-triggers.html",
+    "description": "An annual cycle is a yearly layer in bazi, read against the natal chart and current major luck.",
+    "source": "content/health/HX14.md"
+  },
+  {
+    "page_id": "HX15",
+    "title": "How to Track Capacity Without Self-Diagnosis",
+    "slug": "/health/track-capacity",
+    "file": "health/track-capacity.html",
+    "description": "Tracking capacity can make a health-rhythm reading practical. The purpose is to notice sleep, energy, recovery, load and function, not to diagnose a disease.",
+    "source": "content/health/HX15.md"
+  },
+  {
+    "page_id": "HX16",
+    "title": "When Family History Changes the Reading",
+    "slug": "/health/family-history",
+    "file": "health/family-history.html",
+    "description": "Family history can change the practical meaning of a health reading, but it does not change the chart's symbolic function into a diagnosis.",
+    "source": "content/health/HX16.md"
+  },
+  {
+    "page_id": "HX17",
+    "title": "Stress, Habits and Medical Evidence",
+    "slug": "/health/stress-habits-evidence",
+    "file": "health/stress-habits-evidence.html",
+    "description": "A bazi chart can help a person notice patterns of load, recovery and habit. It cannot establish a medical cause, diagnosis or treatment.",
+    "source": "content/health/HX17.md"
+  },
+  {
+    "page_id": "HX18",
+    "title": "What Symptoms Require a Clinician",
+    "slug": "/health/symptoms-clinician",
+    "file": "health/symptoms-clinician.html",
+    "description": "A bazi reading must not delay medical care.",
+    "source": "content/health/HX18.md"
+  },
+  {
+    "page_id": "HX19",
+    "title": "Sleep, Energy and Rhythm Review",
+    "slug": "/health/sleep-energy-rhythm",
+    "file": "health/sleep-energy-rhythm.html",
+    "description": "Sleep and energy are useful health-rhythm indicators because they reflect load, recovery and daily function. They are not proof of a chart diagnosis.",
+    "source": "content/health/HX19.md"
+  },
+  {
+    "page_id": "HX20",
+    "title": "A Personal Health-Pattern Sample",
+    "slug": "/health/personal-pattern-sample",
+    "file": "health/personal-pattern-sample.html",
+    "description": "A health-pattern sample should show how a bazi reading stays within bounds. It can describe load, recovery, routine and help-seeking.",
+    "source": "content/health/HX20.md"
+  }
+]

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Thirty seconds — see your shape | Two Charts</title>
+<meta name="description" content="Two birth dates, two cities, thirty seconds. See the shape of your relationship across six dimensions. No email, nothing stored.">
+<style>
+  :root{--bg:#0E0C16;--card:#1A1626;--line:#2E2740;--ink:#F4F0FA;--dim:#9C93B5;--gold:#E8A25C;--gold2:#F5C88F;--bad:#F08A8A;}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{background:radial-gradient(120% 55% at 50% -8%,#241C3A 0%,var(--bg) 58%) fixed,var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;line-height:1.68;padding-bottom:48px}
+  .wrap{max-width:520px;margin:0 auto;padding:0 22px}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0 4px;font-size:12px;letter-spacing:.12em;color:var(--dim)}
+  .nav a{color:var(--dim);text-decoration:none}
+  h1{font-size:28px;line-height:1.25;font-weight:800;margin-top:24px;letter-spacing:-.5px}
+  .sub{margin-top:12px;color:var(--dim);font-size:14.5px}
+  fieldset{border:none;margin-top:22px}
+  legend{font-size:11.5px;letter-spacing:2px;color:var(--gold2);margin-bottom:9px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px}
+  .row.one{grid-template-columns:1fr}
+  label{display:block;font-size:11px;color:var(--dim);letter-spacing:.06em;margin-bottom:4px}
+  input{width:100%;background:#151121;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--ink);font-size:15px;font-family:inherit}
+  button{width:100%;margin-top:18px;padding:16px;border:none;border-radius:13px;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241300;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer}
+  button:disabled{opacity:.55}
+  .err{color:var(--bad);font-size:12.5px;margin-top:10px;min-height:16px}
+  #res{display:none;margin-top:26px}
+  .bar{margin-bottom:11px}
+  .bar .lab{display:flex;justify-content:space-between;font-size:12.5px;color:#C9C2DC;margin-bottom:5px}
+  .bar .track{height:7px;background:#221B33;border-radius:4px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#8C6A3E,var(--gold2));width:0;transition:width .6s ease}
+  .verdict{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin:16px 0 6px;font-size:14px;color:#DCD6EA}
+  .verdict b{color:#fff}
+  .cta{display:block;text-align:center;text-decoration:none;margin-top:14px;padding:15px;border-radius:13px;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241300;font-weight:800}
+  .ghost{display:block;text-align:center;text-decoration:none;margin-top:10px;font-size:13px;color:var(--gold2)}
+  .fine{text-align:center;font-size:11.5px;color:#6F6788;margin-top:14px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="nav"><a href="/en">← TWO CHARTS</a><a href="/sample">SAMPLES</a></div>
+
+  <h1>Thirty seconds.<br>Six dimensions.<br>No email.</h1>
+  <div class="sub">Two birth dates, two cities. You will see the shape of this pairing — which parts carry it, which parts run thin. We show the shape, not a score.</div>
+
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>PERSON A</legend>
+      <div class="row">
+        <div><label>BIRTH DATE</label><input id="ad" type="date" min="1900-01-01" max="2030-12-31"></div>
+        <div><label>TIME (OPTIONAL)</label><input id="at" type="time"></div>
+      </div>
+      <div class="row one"><div><label>CITY OF BIRTH</label><input id="ac" type="text" placeholder="Beijing" maxlength="40"></div></div>
+    </fieldset>
+    <fieldset>
+      <legend>PERSON B</legend>
+      <div class="row">
+        <div><label>BIRTH DATE</label><input id="bd" type="date" min="1900-01-01" max="2030-12-31"></div>
+        <div><label>TIME (OPTIONAL)</label><input id="bt" type="time"></div>
+      </div>
+      <div class="row one"><div><label>CITY OF BIRTH</label><input id="bc" type="text" placeholder="Shanghai" maxlength="40"></div></div>
+    </fieldset>
+    <button id="go" type="submit">Show our shape</button>
+    <div class="err" id="err"></div>
+  </form>
+
+  <div id="res">
+    <div id="bars"></div>
+    <div class="verdict" id="verdict"></div>
+    <a class="cta" href="/order">Get the reading that explains it — $19</a>
+    <a class="ghost" href="/sample">Or read a full sample first</a>
+    <div class="fine">Free, no email, nothing stored. The full reading adds the why — and the source under every section.</div>
+  </div>
+
+</div>
+<script>
+(function(){
+  var NAMES={communication:"Communication",emotion:"Emotion",values:"Values",rhythm:"Pace",expression:"Expression",stability:"Stability"};
+  var ORDER=["communication","emotion","values","rhythm","expression","stability"];
+  var f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go');
+  var $=function(id){return document.getElementById(id)};
+
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault(); err.textContent='';
+    var a={d:$('ad').value,t:$('at').value,c:$('ac').value.trim()};
+    var b={d:$('bd').value,t:$('bt').value,c:$('bc').value.trim()};
+    if(!a.d||!a.c){err.textContent='Person A needs a birth date and a city.';return}
+    if(!b.d||!b.c){err.textContent='Person B needs a birth date and a city.';return}
+    go.disabled=true; go.textContent='Reading…';
+    fetch('/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:a,b:b})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+      .then(function(x){
+        if(!x.ok||!x.j.dims) throw new Error(x.j&&x.j.error?x.j.error:'Something went wrong.');
+        draw(x.j.dims);
+        go.textContent='Show our shape'; go.disabled=false;
+      })
+      .catch(function(e){err.textContent=e.message;go.disabled=false;go.textContent='Show our shape'});
+  });
+
+  function draw(dims){
+    var map={}; dims.forEach(function(d){map[d.key]=d.score});
+    var html='';
+    ORDER.forEach(function(k){
+      var v=map[k]; if(v==null) return;
+      var w=Math.max(6,Math.min(100,(v-40)*100/60));   // 40–100 映射到 0–100，避免六根柱子看着一样长
+      html+='<div class="bar"><div class="lab"><span>'+NAMES[k]+'</span></div>'+
+            '<div class="track"><div class="fill" data-w="'+w.toFixed(1)+'"></div></div></div>';
+    });
+    $('bars').innerHTML=html;
+    var top=ORDER.slice().sort(function(x,y){return map[y]-map[x]})[0];
+    var low=ORDER.slice().sort(function(x,y){return map[x]-map[y]})[0];
+    $('verdict').innerHTML='This pairing is carried by <b>'+NAMES[top].toLowerCase()+'</b>, and runs thinnest in <b>'+NAMES[low].toLowerCase()+'</b>. '+
+      'That shape is the whole argument: most of your bad weeks will start in the thin one.';
+    $('res').style.display='block';
+    requestAnimationFrame(function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.fill'),function(el){el.style.width=el.dataset.w+'%'});
+    });
+    $('res').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+})();
+</script>
+</body>
+</html>

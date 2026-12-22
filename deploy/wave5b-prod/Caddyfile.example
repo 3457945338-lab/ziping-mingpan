@@ -1,0 +1,38 @@
+# Wave 5B 生产环境 Caddy 反向代理模板（纯占位示例，上线前请替换为正式域名）
+# 作用：自动申请与续签 HTTPS 证书、强制 HTTP 跳转 HTTPS、单层覆写客户端真实 IP、封禁 /bridge*、下发安全头。
+# 注意：Caddy 核心本身未内置请求速率限制（rate limit）；若公网生产选用 Caddy，
+# 请在云防火墙 / CDN 边缘层补齐限流策略，或改用集成限流插件（如 caddy-ratelimit）的构建版本。
+
+your-domain.example.com {
+    encode zstd gzip
+
+    # 限制单次请求体上限，防止恶意大包耗尽内存（与服务端导出/问答单次上限匹配）
+    request_body {
+        max_size 2MB
+    }
+
+    # 生产环境直接封禁本机飞书桥接入口，不向公网暴露
+    handle /bridge* {
+        respond "Not found" 404
+    }
+
+    # 生产基础安全响应头（移除 Server 指纹，强制 HTTPS 与禁止 iframe 嵌套）
+    # Referrer-Policy 使用 ? 前缀仅在上游未下发时补默认值，避免覆写 /share/* 的 no-referrer
+    header {
+        -Server
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        ?Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    }
+
+    # 反代至仅监听本机回环地址的 serve.py（ZIPING_BIND_HOST=127.0.0.1）
+    # 显式用直连对端地址 {remote_host} 覆写 X-Real-IP 与 X-Forwarded-For，杜绝客户端伪造代理头绕过限流
+    reverse_proxy 127.0.0.1:8787 {
+        header_up Host {host}
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+}

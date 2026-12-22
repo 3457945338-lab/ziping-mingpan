@@ -1,0 +1,86 @@
+{
+ "communication": {
+  "pairs": 169,
+  "unique_full_texts": 169,
+  "max_identical_full_text": 1,
+  "tiers": {
+   "clear": 12,
+   "developing": 135,
+   "open": 22
+  },
+  "words_min_median_max": [
+   198,
+   211,
+   350
+  ],
+  "paragraph_variants": 351,
+  "most_repeated_paragraph_count": 135
+ },
+ "emotion": {
+  "pairs": 169,
+  "unique_full_texts": 169,
+  "max_identical_full_text": 1,
+  "tiers": {
+   "high-friction": 3,
+   "repairing": 1,
+   "steady": 11,
+   "tender": 154
+  },
+  "words_min_median_max": [
+   189,
+   201,
+   347
+  ],
+  "paragraph_variants": 357,
+  "most_repeated_paragraph_count": 154
+ },
+ "values": {
+  "pairs": 169,
+  "unique_full_texts": 169,
+  "max_identical_full_text": 1,
+  "tiers": {
+   "no signed signal": 169
+  },
+  "words_min_median_max": [
+   204,
+   207,
+   211
+  ],
+  "paragraph_variants": 343,
+  "most_repeated_paragraph_count": 169
+ },
+ "pace": {
+  "pairs": 169,
+  "unique_full_texts": 169,
+  "max_identical_full_text": 1,
+  "tiers": {
+   "no signed signal": 169
+  },
+  "words_min_median_max": [
+   201,
+   202,
+   204
+  ],
+  "paragraph_variants": 343,
+  "most_repeated_paragraph_count": 169
+ },
+ "expression": {
+  "pairs": 169,
+  "unique_full_texts": 169,
+  "max_identical_full_text": 1,
+  "tiers": {
+   "adaptive": 33,
+   "guarded": 22,
+   "plain": 22,
+   "sharp-edged": 37,
+   "warm-structured": 55
+  },
+  "words_min_median_max": [
+   187,
+   202,
+   344
+  ],
+  "paragraph_variants": 368,
+  "most_repeated_paragraph_count": 129
+ }
+}

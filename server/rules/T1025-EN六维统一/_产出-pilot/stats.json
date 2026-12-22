@@ -1,0 +1,200 @@
+{
+ "report_version": "en-six-dim-v0.1",
+ "pairs": 169,
+ "dimensions": 6,
+ "dimension_outputs": 1014,
+ "unique_full_reports": 169,
+ "unique_dimension_texts": {
+  "communication": 169,
+  "emotion": 169,
+  "values": 169,
+  "pace": 169,
+  "expression": 169,
+  "stability": 169
+ },
+ "full_report_words_min_median_max": [
+  1952,
+  2194,
+  2492
+ ],
+ "dimension_tier_counts": {
+  "communication": {
+   "clear": 12,
+   "developing": 135,
+   "open": 22
+  },
+  "emotion": {
+   "high-friction": 3,
+   "repairing": 1,
+   "steady": 11,
+   "tender": 154
+  },
+  "values": {
+   "no signed signal": 169
+  },
+  "pace": {
+   "no signed signal": 169
+  },
+  "expression": {
+   "adaptive": 33,
+   "guarded": 22,
+   "plain": 22,
+   "sharp-edged": 37,
+   "warm-structured": 55
+  },
+  "stability": {
+   "mixed": 58,
+   "pressured": 111
+  }
+ },
+ "source_lines_total": 1262,
+ "selected": [
+  {
+   "sample": "sample-01",
+   "man": "b04",
+   "woman": "b17",
+   "words": 2327,
+   "tiers": {
+    "communication": "developing",
+    "emotion": "tender",
+    "values": "no signed signal",
+    "pace": "no signed signal",
+    "expression": "sharp-edged",
+    "stability": "pressured"
+   },
+   "coverage_keys": [
+    "cross-relation:三合",
+    "cross-relation:六冲",
+    "cross-relation:六合",
+    "cross-relation:半合",
+    "cross-relation:四库同见",
+    "cross-relation:相破",
+    "man-pathology:印星偏重",
+    "man-pathology:财星偏旺",
+    "man-pathology:食伤偏旺",
+    "man-relation:三会",
+    "man-relation:六冲",
+    "man-relation:六合",
+    "man-relation:六害",
+    "man-relation:半合",
+    "man-relation:四库同见",
+    "man-use:财",
+    "stability-pressure:adverse_control",
+    "stability-pressure:day_palace_pressure",
+    "stability-pressure:shared_taboo",
+    "stability-pressure:use_control",
+    "stability-support:day_palace_support",
+    "stability-support:use_supply",
+    "tier:communication:developing",
+    "tier:emotion:tender",
+    "tier:expression:sharp-edged",
+    "tier:pace:no signed signal",
+    "tier:stability:pressured",
+    "tier:values:no signed signal",
+    "woman-pathology:比劫偏旺",
+    "woman-pathology:财星偏旺",
+    "woman-relation:六冲",
+    "woman-relation:六合",
+    "woman-relation:六害",
+    "woman-relation:半合",
+    "woman-relation:四库同见",
+    "woman-relation:相破",
+    "woman-use:食伤"
+   ]
+  },
+  {
+   "sample": "sample-02",
+   "man": "b22",
+   "woman": "b06",
+   "words": 2071,
+   "tiers": {
+    "communication": "open",
+    "emotion": "tender",
+    "values": "no signed signal",
+    "pace": "no signed signal",
+    "expression": "plain",
+    "stability": "mixed"
+   },
+   "coverage_keys": [
+    "cross-relation:三会",
+    "cross-relation:六合",
+    "cross-relation:六害",
+    "cross-relation:半合",
+    "man-pathology:官杀偏重",
+    "man-pathology:比劫偏旺",
+    "man-pathology:食伤偏旺",
+    "man-relation:六害",
+    "man-use:食伤",
+    "stability-pressure:adverse_element_overlap",
+    "stability-pressure:day_palace_pressure",
+    "stability-pressure:use_control",
+    "stability-support:day_palace_support",
+    "stability-support:strength_supply",
+    "stability-support:use_supply",
+    "tier:communication:open",
+    "tier:emotion:tender",
+    "tier:expression:plain",
+    "tier:pace:no signed signal",
+    "tier:stability:mixed",
+    "tier:values:no signed signal",
+    "woman-pathology:官杀偏重",
+    "woman-pathology:食伤偏旺",
+    "woman-relation:六冲",
+    "woman-relation:四库同见",
+    "woman-relation:自刑",
+    "woman-use:印"
+   ]
+  },
+  {
+   "sample": "sample-03",
+   "man": "b04",
+   "woman": "b14",
+   "words": 2231,
+   "tiers": {
+    "communication": "developing",
+    "emotion": "repairing",
+    "values": "no signed signal",
+    "pace": "no signed signal",
+    "expression": "adaptive",
+    "stability": "mixed"
+   },
+   "coverage_keys": [
+    "cross-relation:三刑",
+    "cross-relation:六冲",
+    "cross-relation:六合",
+    "cross-relation:六害",
+    "cross-relation:四库同见",
+    "cross-relation:相破",
+    "cross-relation:自刑",
+    "man-pathology:印星偏重",
+    "man-pathology:财星偏旺",
+    "man-pathology:食伤偏旺",
+    "man-relation:三会",
+    "man-relation:六冲",
+    "man-relation:六合",
+    "man-relation:六害",
+    "man-relation:半合",
+    "man-relation:四库同见",
+    "man-use:财",
+    "stability-pressure:adverse_control",
+    "stability-pressure:adverse_element_overlap",
+    "stability-pressure:day_palace_pressure",
+    "stability-support:day_palace_support",
+    "stability-support:shared_use_elements",
+    "stability-support:use_supply",
+    "tier:communication:developing",
+    "tier:emotion:repairing",
+    "tier:expression:adaptive",
+    "tier:pace:no signed signal",
+    "tier:stability:mixed",
+    "tier:values:no signed signal",
+    "woman-pathology:比劫偏旺",
+    "woman-pathology:财星偏旺",
+    "woman-relation:三合",
+    "woman-relation:六合",
+    "woman-relation:相破",
+    "woman-use:食伤"
+   ]
+  }
+ ]
+}

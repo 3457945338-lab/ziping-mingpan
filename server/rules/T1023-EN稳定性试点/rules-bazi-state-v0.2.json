@@ -1,0 +1,151 @@
+{
+  "version": "bazi-state-v0.2.2-20261105",
+  "method": "扶抑法",
+  "scope_note": "仅用于 Stability 样板。所有规则来自 T1020 reference 级候选，未签字，不进入生产评分。",
+  "feature_scale": {
+    "stem": 1.0,
+    "branch_main_qi": 1.0,
+    "branch_middle_qi": 0.5,
+    "branch_residual_qi": 0.25
+  },
+  "rules": [
+    {
+      "id": "strong-peer-discharge",
+      "priority": 100,
+      "when": {
+        "direction": "strong",
+        "min_scores": {"比劫": 2.0}
+      },
+      "use_categories": ["食伤"],
+      "secondary_categories": [],
+      "taboo_categories": ["印", "比劫"],
+      "source_rule": "S-BZ-1502"
+    },
+    {
+      "id": "weak-wealth-peer",
+      "priority": 95,
+      "when": {
+        "direction": "weak",
+        "min_scores": {"财": 2.0},
+        "max_scores": {"印": 0.5}
+      },
+      "use_categories": ["比劫"],
+      "secondary_categories": [],
+      "taboo_categories": ["财", "官杀"],
+      "source_rule": "S-BZ-1503"
+    },
+    {
+      "id": "weak-officer-resource",
+      "priority": 95,
+      "when": {
+        "direction": "weak",
+        "min_scores": {"官杀": 2.0}
+      },
+      "use_categories": ["印"],
+      "secondary_categories": [],
+      "taboo_categories": ["官杀", "财"],
+      "source_rule": "S-BZ-1504"
+    },
+    {
+      "id": "strong-peer-output",
+      "priority": 90,
+      "when": {
+        "direction": "strong",
+        "min_scores": {"比劫": 2.0, "食伤": 1.5}
+      },
+      "use_categories": ["食伤"],
+      "secondary_categories": ["财"],
+      "taboo_categories": ["印", "比劫"],
+      "source_rule": "S-BZ-1558"
+    },
+    {
+      "id": "strong-officer-output",
+      "priority": 88,
+      "when": {
+        "direction": "strong",
+        "min_scores": {"官杀": 1.0, "食伤": 1.0}
+      },
+      "use_categories": ["食伤"],
+      "secondary_categories": ["官杀"],
+      "taboo_categories": ["印", "比劫"],
+      "source_rule": "S-BZ-1550"
+    },
+    {
+      "id": "strong-wealth-rooted",
+      "priority": 84,
+      "when": {
+        "direction": "strong",
+        "min_scores": {"财": 1.0},
+        "min_rooted_categories": {"财": 1}
+      },
+      "use_categories": ["财"],
+      "secondary_categories": ["官杀"],
+      "taboo_categories": ["比劫", "印"],
+      "source_rule": "S-BZ-1621"
+    },
+    {
+      "id": "strong-output-wealth",
+      "priority": 82,
+      "when": {
+        "direction": "strong",
+        "min_scores": {"食伤": 1.5, "财": 0.5}
+      },
+      "use_categories": ["食伤"],
+      "secondary_categories": ["财"],
+      "taboo_categories": ["印"],
+      "source_rule": "S-BZ-1640"
+    },
+    {
+      "id": "strong-peer-wealth-choice",
+      "priority": 80,
+      "when": {
+        "direction": "strong",
+        "min_scores": {"比劫": 2.0, "财": 1.0}
+      },
+      "use_categories": ["食伤"],
+      "secondary_categories": ["官杀"],
+      "taboo_categories": ["比劫"],
+      "source_rule": "S-BZ-1554"
+    },
+    {
+      "id": "weak-output-resource",
+      "priority": 78,
+      "when": {
+        "direction": "weak",
+        "min_scores": {"食伤": 2.0}
+      },
+      "use_categories": ["印"],
+      "secondary_categories": ["比劫"],
+      "taboo_categories": ["食伤", "财"],
+      "source_rule": "S-BZ-1553"
+    },
+    {
+      "id": "weak-balance",
+      "priority": 20,
+      "when": {
+        "direction": "weak"
+      },
+      "use_categories": ["印"],
+      "secondary_categories": ["比劫"],
+      "taboo_categories": ["官杀", "食伤", "财"],
+      "source_rule": null
+    },
+    {
+      "id": "strong-balance",
+      "priority": 20,
+      "when": {
+        "direction": "strong"
+      },
+      "use_categories": ["食伤"],
+      "secondary_categories": ["财", "官杀"],
+      "taboo_categories": ["印", "比劫"],
+      "source_rule": null
+    }
+  ],
+  "unsupported": {
+    "count": 113,
+    "reference_not_compiled": 58,
+    "reason": "条件为空、引文为空或无法由当前命盘字段稳定机器化；不得补猜。",
+    "render_policy": "报告写未覆盖，不进入 conclusion"
+  }
+}

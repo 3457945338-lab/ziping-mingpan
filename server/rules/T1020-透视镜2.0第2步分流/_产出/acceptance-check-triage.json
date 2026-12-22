@@ -1,0 +1,21 @@
+{
+ "rules": 1998,
+ "legacy_keys": 1928,
+ "legacy_records": 1998,
+ "by_status": {
+  "reference": 1301,
+  "needs_review": 697
+ },
+ "by_scope": {
+  "single_fact": 1777,
+  "cross_formula": 56,
+  "advice": 165
+ },
+ "by_layer": {
+  "evidence": 1833,
+  "advice": 165
+ },
+ "errors": 0,
+ "warnings": 0,
+ "pass": true
+}

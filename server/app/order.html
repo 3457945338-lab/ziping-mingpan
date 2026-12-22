@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Start your reading — Two Charts</title>
+<meta name="description" content="Start your Two Charts reading — $19 once, no subscription. Two sets of birth details, delivered within 48 hours.">
+<link rel="canonical" href="https://twocharts.app/order">
+<style>
+  :root{--bg:#0E0C16;--card:#1A1626;--line:#2E2740;--ink:#F4F0FA;--dim:#9C93B5;--gold:#E8A25C;--gold2:#F5C88F;--bad:#F08A8A;}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{background:radial-gradient(120% 50% at 50% -8%,#241C3A 0%,var(--bg) 55%) fixed,var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.68;padding-bottom:52px}
+  .wrap{max-width:560px;margin:0 auto;padding:0 22px}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0 4px;font-size:12px;letter-spacing:.12em;color:var(--dim)}
+  .nav a{color:var(--dim);text-decoration:none}
+  h1{font-size:27px;line-height:1.28;font-weight:800;margin-top:22px;letter-spacing:-.4px}
+  .sub{margin-top:10px;color:var(--dim);font-size:14.5px}
+  .warmup{animation:warmup-in .7s cubic-bezier(.22,.61,.36,1) both}
+  .warmup-kicker{margin-top:18px;font-size:12px;letter-spacing:2px;color:var(--gold2)}
+  .warmup h1{margin-top:8px}
+  .warmup-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  .warmup-links a{display:flex;flex-direction:column;min-height:100%;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px 12px;color:#C3BBD6;transition:border-color .18s ease,background .18s ease,box-shadow .18s ease}
+  .warmup-links a:hover,.warmup-links a:focus-visible{border-color:#8C6A3E;background:#211C30;outline:none;box-shadow:0 0 0 2px rgba(232,162,92,.35)}
+  .warmup-card-k{font-size:11px;letter-spacing:1.6px;color:var(--gold2)}
+  .warmup-links b{display:block;margin:4px 0 3px;color:#fff;font-size:14.5px;line-height:1.35;font-weight:700}
+  .warmup-card-d{font-size:12.5px;line-height:1.45;color:var(--dim)}
+  .warmup-card-go{margin-top:auto;padding-top:8px;font-size:12px;color:var(--gold2)}
+  .warmup-bridge{margin-top:18px;padding-top:14px;color:var(--dim);font-size:14.5px;line-height:1.6;background:linear-gradient(90deg,transparent,rgba(232,162,92,.5) 14%,rgba(232,162,92,.5) 86%,transparent) top left / 100% 1px no-repeat}
+  .warmup-bridge strong{color:var(--gold2);font-weight:700}
+  .warmup-compare{margin-top:8px;color:var(--dim);font-size:13.5px;line-height:1.55}
+  .warmup-compare strong{color:var(--gold2);font-weight:700}
+  .warmup + h1{margin-top:16px}
+  @keyframes warmup-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .warmup{animation:none}
+    .warmup-links a{transition:none}
+  }
+  .expect{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  .expect span{display:block;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 10px;font-size:11.5px;color:#C3BBD6}
+  .expect b{display:block;color:#fff;font-size:12.5px;margin-bottom:1px}
+  fieldset{border:none;margin-top:26px}
+  legend{font-size:12px;letter-spacing:2px;color:var(--gold2);margin-bottom:10px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .row.one{grid-template-columns:1fr}
+  label{display:block;font-size:11.5px;color:var(--dim);letter-spacing:.06em;margin-bottom:5px}
+  input[type=text],input[type=email],input[type=date],input[type=time],select,textarea{
+    width:100%;background:#151121;border:1px solid var(--line);border-radius:11px;padding:12px 13px;
+    color:var(--ink);font-size:15px;font-family:inherit;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:#5A4A32}
+  textarea{min-height:88px;resize:vertical;line-height:1.6}
+  .unknown{display:flex;align-items:center;gap:8px;margin:2px 0 12px;font-size:12.5px;color:var(--dim)}
+  .unknown input{accent-color:#E8A25C;width:15px;height:15px}
+  .hint{font-size:11.5px;color:#B4ABC6;margin-top:-4px;margin-bottom:12px}
+  .gift{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-top:20px}
+  .gift b{display:block;font-size:13.5px;margin-bottom:8px}
+  .gift ul{margin:0 0 0 16px}
+  .gift li{font-size:13px;color:#C3BBD6;line-height:1.6;margin-bottom:5px}
+  .agree{display:flex;gap:10px;align-items:flex-start;margin:18px 0 6px;font-size:12.5px;color:var(--dim);line-height:1.6}
+  .agree input{accent-color:#E8A25C;width:16px;height:16px;margin-top:3px;flex:none}
+  button{width:100%;margin-top:16px;padding:17px;border:none;border-radius:14px;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241300;font-size:16px;font-weight:800;
+    font-family:inherit;cursor:pointer;box-shadow:0 8px 30px rgba(232,162,92,.22)}
+  button:disabled{opacity:.55;cursor:default}
+  .pay-note{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 15px;margin-top:22px;font-size:12.8px;color:#C3BBD6;line-height:1.75}
+  .pay-note b{color:#fff}
+  .submit-note{text-align:center;font-size:11.5px;color:#B4ABC6;line-height:1.6;margin-top:9px}
+  .err{color:var(--bad);font-size:12.5px;margin-top:10px;min-height:18px}
+  .foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:#B4ABC6;text-align:center;line-height:1.8}
+  .foot a{color:#8C82A8}
+
+  @media(max-width:640px){
+    h1{font-size:25px}
+    .row,.expect,.warmup-links{grid-template-columns:1fr}
+    .wrap{padding:0 16px}
+    button,.cta{padding-left:14px;padding-right:14px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="nav">
+    <a href="/en">← TWO CHARTS</a>
+    <a href="/sample">SAMPLE</a>
+  </div>
+
+  <!-- FREE WARM-UP — paste above the order H1 -->
+  <section class="warmup" aria-label="Free sample before you order">
+    <p class="warmup-kicker">FREE FIRST</p>
+    <h1>You already know the pattern.<br>You want the map.</h1>
+    <p class="sub">
+      Before you pay, read a full sample — a finished relationship reflection,
+      not a teaser. See how we name the loop that keeps coming back.
+    </p>
+    <div class="warmup-links" role="group" aria-label="Free samples">
+      <a href="/sample">
+        <span class="warmup-card-k">ALL THREE</span>
+        <b>Browse free samples</b>
+        <span class="warmup-card-d">Finished readings. Pick the one that sounds like you.</span>
+        <span class="warmup-card-go">Read free →</span>
+      </a>
+      <a href="/sample/after">
+        <span class="warmup-card-k">ONE COMPLETE SAMPLE</span>
+        <b>After it ended</b>
+        <span class="warmup-card-d">The loop, named — a full reflection, not a teaser.</span>
+        <span class="warmup-card-go">Read free →</span>
+      </a>
+    </div>
+    <p class="warmup-bridge">If it feels familiar, the form is just below. Two birth details. One private page. <strong>$19 once</strong> — no subscription.</p>
+    <p class="warmup-compare">A private consult for this kind of reading often runs $80–$200. This page stays <strong>$19 once</strong>.</p>
+  </section>
+
+  <h1>Two sets of birth details.<br>That's the whole form.</h1>
+  <div class="sub">No account, no password, no app. You will get one private page, normally within 48 hours.</div>
+  <div class="expect" role="group" aria-label="Order expectations">
+    <span><b>About 5 minutes</b>Most people finish in one sitting.</span>
+    <span><b>$19 once</b>No subscription or renewal.</span>
+    <span><b>48-hour target</b>One private web link by email.</span>
+    <span><b>7-day refund</b>If the finished reading misses.</span>
+  </div>
+
+  <div class="gift">
+    <b>What arrives with your reading</b>
+    <ul>
+      <li>Six dimensions written out — communication, emotion, values, pace, expression, stability.</li>
+      <li>Six sections in a complete report, typically around 1,300 words.</li>
+      <li>A source line under every section: the classical text the claim comes from.</li>
+      <li>Where friction is likely to recur — the three pressure points that may keep returning.</li>
+      <li>Three things to do this month, about your behavior rather than theirs.</li>
+      <li>One private page. Nothing to install; personal order details are removed within 30 days.</li>
+    </ul>
+  </div>
+
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>PERSON A — probably you</legend>
+      <div class="row">
+        <div><label for="ad">BIRTH DATE</label><input id="ad" type="date" required min="1900-01-01" max="2030-12-31"></div>
+        <div><label for="at">BIRTH TIME</label><input id="at" type="time"></div>
+      </div>
+      <div class="unknown"><input id="at_unknown" type="checkbox"><label for="at_unknown" style="margin:0">I don't know the birth time</label></div>
+      <div class="row">
+        <div><label for="ag">BIRTH CHART GENDER</label><select id="ag" required><option value="">Choose</option><option value="female">Female</option><option value="male">Male</option></select></div>
+        <div><label for="tz_a">BIRTHPLACE TIME ZONE</label><select id="tz_a" required><option value="" selected>Choose time zone</option></select></div>
+      </div>
+      <div class="row one"><div><label for="ac">CITY OF BIRTH</label><input id="ac" type="text" placeholder="Beijing, London, or 51.5074,-0.1278" required maxlength="40"></div></div>
+      <div class="hint">If the city is not recognized, enter its latitude and longitude. Birth chart gender is used only for the calculation, not as a question about identity.</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>PERSON B — the other one</legend>
+      <div class="row">
+        <div><label for="bd">BIRTH DATE</label><input id="bd" type="date" required min="1900-01-01" max="2030-12-31"></div>
+        <div><label for="bt">BIRTH TIME</label><input id="bt" type="time"></div>
+      </div>
+      <div class="unknown"><input id="bt_unknown" type="checkbox"><label for="bt_unknown" style="margin:0">I don't know the birth time</label></div>
+      <div class="row">
+        <div><label for="bg">BIRTH CHART GENDER</label><select id="bg" required><option value="">Choose</option><option value="female">Female</option><option value="male">Male</option></select></div>
+        <div><label for="tz_b">BIRTHPLACE TIME ZONE</label><select id="tz_b" required><option value="" selected>Choose time zone</option></select></div>
+      </div>
+      <div class="row one"><div><label for="bc">CITY OF BIRTH</label><input id="bc" type="text" placeholder="Shanghai, New York, or 40.7128,-74.0060" required maxlength="40"></div></div>
+      <div class="hint">If the city is not recognized, enter its latitude and longitude.</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>WHERE TO SEND IT</legend>
+      <div class="row one"><div><label for="em">EMAIL</label><input id="em" type="email" placeholder="you@example.com" required maxlength="120"></div></div>
+      <div class="hint">One email with the link to your reading. We won't add you to a newsletter.</div>
+      <div class="row one"><div><label for="nt">OPTIONAL — WHAT KEEPS HAPPENING?</label>
+        <textarea id="nt" maxlength="300" placeholder="One line is enough. “We don't fight, we just stop talking.”"></textarea></div></div>
+      <div class="hint">It doesn't change the reading. It tells the person writing it where to look first.</div>
+    </fieldset>
+
+    <div class="agree">
+      <input id="ok" type="checkbox" required>
+      <label for="ok" style="margin:0">I'm 18 or over. I understand this is an interpretive reading for reflection and entertainment, not medical, legal, financial or psychological advice, and it does not promise a future outcome.</label>
+    </div>
+
+    <button id="go" type="submit">Continue to secure checkout — $19 once</button>
+    <div class="submit-note">You will see the total again on Gumroad before paying. No birth details are sent to Gumroad.</div>
+    <noscript><p class="submit-note">Checkout is open at $19 once. This form needs JavaScript to continue. The total is shown again before you pay. Email <a href="mailto:3457945338@qq.com">3457945338@qq.com</a> if you cannot run JavaScript.</p></noscript>
+    <div class="err" id="err"></div>
+  </form>
+
+  <div class="pay-note" id="payNote">
+    <b>$19, once.</b> Checkout is handled securely by Gumroad. Your Gumroad receipt will carry the order reference; no subscription or renewal is created.
+  </div>
+
+  <div class="foot">
+    Sold by 六叔工作室, an individual seller in China, not a company.<br>
+    Contact: <a href="mailto:3457945338@qq.com">3457945338@qq.com</a><br>
+    
+    Your birth details are used for this reading and deleted within 30 days.<br>
+    The private report stays available until you ask us to delete it.<br>
+    No trackers, no account, no newsletter unless you ask for one.<br>
+    <a href="/delivery">What happens after you order</a> ·
+    <a href="/en/privacy">Privacy</a> · <a href="/en/terms">Terms</a> · <a href="/en/refunds">Refunds</a>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  fetch('/api/claims').then(function(r){ return r.json(); }).then(function(j){
+    if (j && j.payment_enabled) {
+      document.getElementById('payNote').innerHTML =
+        '<b>$19, once.</b> Checkout is handled securely by Gumroad. Your Gumroad receipt will carry the order reference; no subscription or renewal is created.';
+      document.getElementById('go').textContent = 'Continue to secure checkout — $19 once';
+    } else if (j && typeof j.free_left === 'number' && j.free_left > 0) {
+      document.getElementById('payNote').innerHTML =
+        '<b>Founding offer: this reading is free.</b> The first ten paid slots are still being switched on, so a limited number of founding readings are free. No card details are requested. When this closes, a reading is $19 once.';
+      document.getElementById('go').textContent = 'Claim a free founding reading';
+    } else if (j && typeof j.free_left === 'number' && j.free_left <= 0) {
+      document.getElementById('payNote').innerHTML =
+        '<b>The founding ten are full.</b> New orders reopen when payment is connected. A reading will be $19, once, with no subscription or renewal.';
+      var button = document.getElementById('go');
+      button.disabled = true;
+      button.textContent = 'Payment is being switched on';
+    }
+    if (j && typeof j.orders_left_today === 'number' && j.orders_left_today <= 0) {
+      document.getElementById('payNote').innerHTML =
+        '<b>Today’s queue is full.</b> No order can be created and no payment can be taken until the next opening.';
+      var fullButton = document.getElementById('go');
+      fullButton.disabled = true;
+      fullButton.textContent = 'Queue full — try again later';
+    }
+  }).catch(function(){});
+})();
+(function(){
+  var f = document.getElementById('f'), err = document.getElementById('err'), go = document.getElementById('go');
+  function $(id){ return document.getElementById(id); }
+  var FALLBACK_ZONES = ['UTC','Europe/London','Europe/Paris','Europe/Berlin','America/New_York','America/Chicago','America/Denver','America/Los_Angeles','America/Toronto','America/Vancouver','Australia/Sydney','Australia/Melbourne','Pacific/Auckland','Asia/Tokyo','Asia/Seoul','Asia/Singapore','Asia/Kolkata','Asia/Hong_Kong','Asia/Taipei','Asia/Shanghai'];
+  var detectedZone = '';
+  try { detectedZone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) {}
+  var zones = FALLBACK_ZONES.slice();
+  try {
+    if (Intl.supportedValuesOf) zones = Intl.supportedValuesOf('timeZone').slice();
+  } catch (_) {}
+  if (detectedZone && zones.indexOf(detectedZone) < 0) zones.unshift(detectedZone);
+  ['tz_a','tz_b'].forEach(function(id){
+    var el = $(id);
+    if (!el.querySelector('option[value=""]')) {
+      var blank = document.createElement('option');
+      blank.value = '';
+      blank.textContent = 'Choose time zone';
+      el.insertBefore(blank, el.firstChild);
+    }
+    zones.forEach(function(z){
+      var o = document.createElement('option');
+      o.value = z; o.textContent = z.replace(/_/g,' ');
+      el.appendChild(o);
+    });
+    el.value = (detectedZone && zones.indexOf(detectedZone) >= 0) ? detectedZone : '';
+  });
+  function utcOffsetFor(dateText, timeText, zone){
+    if (!dateText || !zone) return null;
+    var d = dateText.split('-').map(Number);
+    var t = (timeText || '12:00').split(':').map(Number);
+    var guess = Date.UTC(d[0], d[1]-1, d[2], t[0] || 0, t[1] || 0);
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: zone, year:'numeric', month:'2-digit', day:'2-digit',
+        hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'
+      }).formatToParts(new Date(guess));
+      var p = {};
+      parts.forEach(function(x){ if (x.type !== 'literal') p[x.type] = Number(x.value); });
+      var shownUTC = Date.UTC(p.year, p.month-1, p.day, p.hour, p.minute, p.second || 0);
+      return Math.round((shownUTC - guess) / 60000);
+    } catch (_) { return null; }
+  }
+  ['at','at_unknown'].forEach(function(x){ $(x).addEventListener('change', function(){
+    if ($('at_unknown').checked) { $('at').value = ''; $('at').disabled = true; } else { $('at').disabled = false; }
+  }); });
+  ['bt','bt_unknown'].forEach(function(x){ $(x).addEventListener('change', function(){
+    if ($('bt_unknown').checked) { $('bt').value = ''; $('bt').disabled = true; } else { $('bt').disabled = false; }
+  }); });
+
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    err.textContent = '';
+    var a = {d:$('ad').value, t:$('at_unknown').checked ? '' : $('at').value, c:$('ac').value.trim(), g:$('ag').value};
+    var b = {d:$('bd').value, t:$('bt_unknown').checked ? '' : $('bt').value, c:$('bc').value.trim(), g:$('bg').value};
+    var em = $('em').value.trim();
+    if (!a.d || !a.c) { err.textContent = 'Person A needs a birth date and a city.'; return; }
+    if (!b.d || !b.c) { err.textContent = 'Person B needs a birth date and a city.'; return; }
+    if (!a.g || !b.g) { err.textContent = 'Please choose the birth chart gender for both people.'; return; }
+    a.tz_offset = utcOffsetFor(a.d, a.t, $('tz_a').value);
+    b.tz_offset = utcOffsetFor(b.d, b.t, $('tz_b').value);
+    if (a.tz_offset == null || b.tz_offset == null) { err.textContent = 'Please choose both birthplace time zones.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)) { err.textContent = 'That email looks incomplete.'; return; }
+    if (!$('ok').checked) { err.textContent = 'Please tick the box so we know you have read what this is.'; return; }
+    go.disabled = true; go.textContent = 'Sending…';
+    var requestId = '';
+    try { requestId = crypto.randomUUID(); } catch (_) { requestId = 'order-' + Date.now() + '-' + Math.random().toString(16).slice(2); }
+    fetch('/order', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({a:a, b:b, email:em, note:$('nt').value.trim(), request_id:requestId})})
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+      .then(function(x){
+        if (x.ok && x.j && x.j.payment_url) { location.href = x.j.payment_url; return; }
+        if (x.ok && x.j && x.j.ref) { location.href = '/delivery?ref=' + encodeURIComponent(x.j.ref); return; }
+        throw new Error((x.j && x.j.error) || 'Something went wrong on our side.');
+      })
+      .catch(function(e){ err.textContent = e.message + ' Nothing was lost — wait a minute and try again.'; go.disabled = false; go.textContent = 'Try again'; });
+  });
+})();
+</script>
+</body>
+</html>

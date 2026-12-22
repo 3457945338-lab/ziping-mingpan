@@ -1,0 +1,362 @@
+[
+  {
+    "page_id": "C01",
+    "title": "How to Read a Bazi Chart on Two Charts",
+    "slug": "/guides/how-to-read-bazi",
+    "hub": "guides",
+    "file": "guides/how-to-read-bazi.html",
+    "description": "Reading a bazi chart is not a matter of memorizing one phrase for each element. It is a sequence of comparisons.",
+    "source": "content/common/C01.md"
+  },
+  {
+    "page_id": "C02",
+    "title": "Day Master and Month Command",
+    "slug": "/guides/day-master-month-command",
+    "hub": "guides",
+    "file": "guides/day-master-month-command.html",
+    "description": "The day master is the heavenly stem of the birth day. It gives a chart its central point of reference.",
+    "source": "content/common/C02.md"
+  },
+  {
+    "page_id": "C03",
+    "title": "Strength Is Not a Good-or-Bad Score",
+    "slug": "/guides/strength-not-score",
+    "hub": "guides",
+    "file": "guides/strength-not-score.html",
+    "description": "In bazi, strength describes the balance between support and drain around the day master. It is not a rating of willpower, morality or life potential.",
+    "source": "content/common/C03.md"
+  },
+  {
+    "page_id": "C04",
+    "title": "The Five Elements in Practical Reading",
+    "slug": "/guides/five-elements",
+    "hub": "guides",
+    "file": "guides/five-elements.html",
+    "description": "Wood, Fire, Earth, Metal and Water are relationships in bazi, not five personality boxes.",
+    "source": "content/common/C04.md"
+  },
+  {
+    "page_id": "C05",
+    "title": "Warmth, Dryness, Cold and Dampness",
+    "slug": "/guides/temperature-moisture",
+    "hub": "guides",
+    "file": "guides/temperature-moisture.html",
+    "description": "Seasonal temperature and moisture are central in bazi because a chart is not only a count of elements. A wood chart in winter faces different conditions from one in summer.",
+    "source": "content/common/C05.md"
+  },
+  {
+    "page_id": "C06",
+    "title": "Ten Gods Without Labels",
+    "slug": "/guides/ten-gods",
+    "hub": "guides",
+    "file": "guides/ten-gods.html",
+    "description": "The ten gods are relational functions in bazi.",
+    "source": "content/common/C06.md"
+  },
+  {
+    "page_id": "C07",
+    "title": "Peer and Rob Wealth",
+    "slug": "/guides/peer-and-rob-wealth",
+    "hub": "guides",
+    "file": "guides/peer-and-rob-wealth.html",
+    "description": "Peer stars describe similarity with the day master. They can support confidence, cooperation and shared capacity.",
+    "source": "content/common/C07.md"
+  },
+  {
+    "page_id": "C08",
+    "title": "Output and Expression",
+    "slug": "/guides/output-and-expression",
+    "hub": "guides",
+    "file": "guides/output-and-expression.html",
+    "description": "Output stars describe what flows out from the day master: speech, communication, creation, performance, teaching and problem-solving.",
+    "source": "content/common/C08.md"
+  },
+  {
+    "page_id": "C09",
+    "title": "Wealth as Resource and Pressure",
+    "slug": "/guides/wealth-star",
+    "hub": "guides",
+    "file": "guides/wealth-star.html",
+    "description": "The wealth star in bazi describes what the day master manages, controls or exchanges. It can relate to money, resources, projects, people or practical opportunity.",
+    "source": "content/common/C09.md"
+  },
+  {
+    "page_id": "C10",
+    "title": "Officer and Seven Killings",
+    "slug": "/guides/officer-seven-killings",
+    "hub": "guides",
+    "file": "guides/officer-seven-killings.html",
+    "description": "Officer stars describe rules, responsibility, hierarchy and accountability. Seven Killings carries a more intense image of pressure, challenge and the ability to act under threat.",
+    "source": "content/common/C10.md"
+  },
+  {
+    "page_id": "C11",
+    "title": "Resource, Support and Rumination",
+    "slug": "/guides/resource-star",
+    "hub": "guides",
+    "file": "guides/resource-star.html",
+    "description": "Resource is the ten-god family that supports the day master. It can appear as knowledge, care, rest, memory, protection or access to help.",
+    "source": "content/common/C11.md"
+  },
+  {
+    "page_id": "C12",
+    "title": "Favorable and Unfavorable Conditions",
+    "slug": "/guides/favorable-unfavorable",
+    "hub": "guides",
+    "file": "guides/favorable-unfavorable.html",
+    "description": "Favorable and unfavorable are conditional terms in bazi. They describe whether an element or function helps balance the whole chart, not whether it is spiritually good or bad.",
+    "source": "content/common/C12.md"
+  },
+  {
+    "page_id": "C13",
+    "title": "Useful God as a Working Hypothesis",
+    "slug": "/guides/useful-god",
+    "hub": "guides",
+    "file": "guides/useful-god.html",
+    "description": "The useful god is the element or condition that helps the whole chart function with greater balance. It is not a lucky charm, a guaranteed remedy or a permanent identity.",
+    "source": "content/common/C13.md"
+  },
+  {
+    "page_id": "C14",
+    "title": "Three Meetings and Three Combinations",
+    "slug": "/guides/three-meetings-combinations",
+    "hub": "guides",
+    "file": "guides/three-meetings-combinations.html",
+    "description": "Three meetings and three combinations describe larger branch groupings that bring several functions together.",
+    "source": "content/common/C14.md"
+  },
+  {
+    "page_id": "C15",
+    "title": "Half Combinations and Six Combinations",
+    "slug": "/guides/half-and-six-combinations",
+    "hub": "guides",
+    "file": "guides/half-and-six-combinations.html",
+    "description": "Half combinations and six combinations are branch relationships that bring two functions together. A half combination is often a partial version of a larger elemental pattern.",
+    "source": "content/common/C15.md"
+  },
+  {
+    "page_id": "C16",
+    "title": "Clash, Harm, Punishment and Break",
+    "slug": "/guides/clash-harm-punishment",
+    "hub": "guides",
+    "file": "guides/clash-harm-punishment.html",
+    "description": "Clash, harm, punishment and break are traditional names for structural friction among earthly branches.",
+    "source": "content/common/C16.md"
+  },
+  {
+    "page_id": "C17",
+    "title": "How Shensha Should Be Used",
+    "slug": "/guides/shensha",
+    "hub": "guides",
+    "file": "guides/shensha.html",
+    "description": "Shensha are auxiliary symbols.",
+    "source": "content/common/C17.md"
+  },
+  {
+    "page_id": "C18",
+    "title": "Major Luck Cycles",
+    "slug": "/guides/major-luck",
+    "hub": "guides",
+    "file": "guides/major-luck.html",
+    "description": "A major luck cycle is a ten-year background derived from the birth chart and the direction of the luck sequence.",
+    "source": "content/common/C18.md"
+  },
+  {
+    "page_id": "C19",
+    "title": "Annual Pillars",
+    "slug": "/guides/annual-pillars",
+    "hub": "guides",
+    "file": "guides/annual-pillars.html",
+    "description": "An annual pillar is the heavenly stem and earthly branch assigned to a year in the sexagenary cycle.",
+    "source": "content/common/C19.md"
+  },
+  {
+    "page_id": "C20",
+    "title": "Single Chart and Two Charts",
+    "slug": "/guides/single-and-two-charts",
+    "hub": "guides",
+    "file": "guides/single-and-two-charts.html",
+    "description": "A single-chart reading asks what one person's bazi structure emphasizes. A two-chart reading adds another person or context and asks how the two patterns meet.",
+    "source": "content/common/C20.md"
+  },
+  {
+    "page_id": "C21",
+    "title": "How to Check a Bazi Claim",
+    "slug": "/guides/check-a-claim",
+    "hub": "guides",
+    "file": "guides/check-a-claim.html",
+    "description": "A bazi claim can sound persuasive because the language is flexible and the reader already knows some of the person's life.",
+    "source": "content/common/C21.md"
+  },
+  {
+    "page_id": "C22",
+    "title": "What a Bazi Reading Cannot Predict",
+    "slug": "/guides/boundaries",
+    "hub": "guides",
+    "file": "guides/boundaries.html",
+    "description": "A bazi reading can organize symbolic patterns and ask useful questions.",
+    "source": "content/common/C22.md"
+  },
+  {
+    "page_id": "C23",
+    "title": "Source Hierarchy: Classics, Rule Tables and Editorial Notes",
+    "slug": "/guides/source-hierarchy",
+    "hub": "guides",
+    "file": "guides/source-hierarchy.html",
+    "description": "Bazi has a long textual tradition, but not every sentence carries the same authority.",
+    "source": "content/common/C23.md"
+  },
+  {
+    "page_id": "C24",
+    "title": "Yuanhai Ziping: Where It Helps",
+    "slug": "/library/yuanhai-ziping",
+    "hub": "library",
+    "file": "library/yuanhai-ziping.html",
+    "description": "Yuanhai Ziping is traditionally attributed to Xu Dasheng of the Song period, though editions and transmission history require care.",
+    "source": "content/common/C24.md"
+  },
+  {
+    "page_id": "C25",
+    "title": "Sanming Tonghui: Where It Helps",
+    "slug": "/library/sanming-tonghui",
+    "hub": "library",
+    "file": "library/sanming-tonghui.html",
+    "description": "Sanming Tonghui is a major Ming-era compilation traditionally associated with Wan Minying.",
+    "source": "content/common/C25.md"
+  },
+  {
+    "page_id": "C26",
+    "title": "Ditian Sui: Where It Helps",
+    "slug": "/library/ditian-sui",
+    "hub": "library",
+    "file": "library/ditian-sui.html",
+    "description": "Ditian Sui is traditionally associated with Jing Tu and later commentary traditions, including the well-known annotations attributed to Liu Ji and the critical commentary of Ren…",
+    "source": "content/common/C26.md"
+  },
+  {
+    "page_id": "C27",
+    "title": "Ziping Zhenquan: Where It Helps",
+    "slug": "/library/ziping-zhenquan",
+    "hub": "library",
+    "file": "library/ziping-zhenquan.html",
+    "description": "Ziping Zhenquan is a Qing-era bazi text traditionally associated with Shen Xiaozhan.",
+    "source": "content/common/C27.md"
+  },
+  {
+    "page_id": "C28",
+    "title": "Qiongtong Baojian: Where It Helps",
+    "slug": "/library/qiongtong-baojian",
+    "hub": "library",
+    "file": "library/qiongtong-baojian.html",
+    "description": "Qiongtong Baojian is associated with practical seasonal analysis of the day master by month.",
+    "source": "content/common/C28.md"
+  },
+  {
+    "page_id": "C29",
+    "title": "Shenfeng Tongkao: Where It Helps",
+    "slug": "/library/shenfeng-tongkao",
+    "hub": "library",
+    "file": "library/shenfeng-tongkao.html",
+    "description": "Shenfeng Tongkao is a Ming-era bazi compilation traditionally associated with Zhang Nan.",
+    "source": "content/common/C29.md"
+  },
+  {
+    "page_id": "C30",
+    "title": "How We Distinguish Rule, Interpretation and Evidence",
+    "slug": "/guides/rule-vs-interpretation",
+    "hub": "guides",
+    "file": "guides/rule-vs-interpretation.html",
+    "description": "A bazi reading contains several different kinds of statement. A rule may describe a technical relation. An interpretation explains what that relation might mean.",
+    "source": "content/common/C30.md"
+  },
+  {
+    "page_id": "C31",
+    "title": "Why the Same Trait Has an Upside and a Cost",
+    "slug": "/guides/trait-and-cost",
+    "hub": "guides",
+    "file": "guides/trait-and-cost.html",
+    "description": "A trait is usually described as if it had one meaning.",
+    "source": "content/common/C31.md"
+  },
+  {
+    "page_id": "C32",
+    "title": "How to Test a Reading in Ordinary Life",
+    "slug": "/guides/test-a-reading",
+    "hub": "guides",
+    "file": "guides/test-a-reading.html",
+    "description": "A bazi reading becomes more honest when it produces something observable. “This chart has strong output” is technical.",
+    "source": "content/common/C32.md"
+  },
+  {
+    "page_id": "C33",
+    "title": "Stories and Examples: Index",
+    "slug": "/guides/examples-index",
+    "hub": "guides",
+    "file": "guides/examples-index.html",
+    "description": "Examples help readers understand bazi concepts, but they can also create false confidence.",
+    "source": "content/common/C33.md"
+  },
+  {
+    "page_id": "C34",
+    "title": "Terms: Day Master",
+    "slug": "/glossary/day-master",
+    "hub": "glossary",
+    "file": "glossary/day-master.html",
+    "description": "The day master is the heavenly stem of the birth day. It is the central reference for the ten-god relationships and for judgments about support, drain, strength and seasonal fit.",
+    "source": "content/common/C34.md"
+  },
+  {
+    "page_id": "C35",
+    "title": "Terms: Ten Gods",
+    "slug": "/glossary/ten-gods",
+    "hub": "glossary",
+    "file": "glossary/ten-gods.html",
+    "description": "The ten gods are ten relational categories between the day master and the other heavenly stems.",
+    "source": "content/common/C35.md"
+  },
+  {
+    "page_id": "C36",
+    "title": "Terms: Useful God",
+    "slug": "/glossary/useful-god",
+    "hub": "glossary",
+    "file": "glossary/useful-god.html",
+    "description": "The useful god is the element or condition that helps a bazi chart operate with greater balance.",
+    "source": "content/common/C36.md"
+  },
+  {
+    "page_id": "C37",
+    "title": "Terms: Major Luck and Annual Cycle",
+    "slug": "/glossary/luck-cycle",
+    "hub": "glossary",
+    "file": "glossary/luck-cycle.html",
+    "description": "Major luck and annual cycle are timing layers in bazi. Major luck describes a broad ten-year background.",
+    "source": "content/common/C37.md"
+  },
+  {
+    "page_id": "C38",
+    "title": "How We Handle Conflicting Classical Readings",
+    "slug": "/guides/conflicting-sources",
+    "hub": "guides",
+    "file": "guides/conflicting-sources.html",
+    "description": "Classical bazi sources do not always agree.",
+    "source": "content/common/C38.md"
+  },
+  {
+    "page_id": "C39",
+    "title": "Free Knowledge and Personalized Readings",
+    "slug": "/guides/free-vs-personal",
+    "hub": "guides",
+    "file": "guides/free-vs-personal.html",
+    "description": "Free bazi knowledge helps readers understand vocabulary, method and boundaries. A personalized reading applies that method to a specific chart, question and current context.",
+    "source": "content/common/C39.md"
+  },
+  {
+    "page_id": "C40",
+    "title": "Complete Sample Reading Map",
+    "slug": "/guides/sample-map",
+    "hub": "guides",
+    "file": "guides/sample-map.html",
+    "description": "A complete bazi reading is easier to understand when its parts are visible.",
+    "source": "content/common/C40.md"
+  }
+]

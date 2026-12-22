@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>双盘报告：两套机制如何互动</title>
+<meta name="description" content="双盘报告界面示意：分别展示双方机制、共同互动、摩擦、共同行动和边界。">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="prototype.css">
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="index.html"><span class="mark mark--initial" aria-hidden="true">子</span>旧版演示</a>
+    <nav class="nav__links" aria-label="主导航">
+      <div class="nav__item"><a class="nav__link" href="index.html">旧版首页</a></div>
+      <div class="nav__item"><a class="nav__link" href="single.html">单盘</a></div>
+      <div class="nav__item"><a class="nav__link" href="pair.html" aria-current="page">双盘</a></div>
+      <div class="nav__item"><a class="nav__link" href="evidence.html">证据</a></div>
+      <div class="nav__item"><a class="nav__link" href="form.html">排盘演示</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="/preview/g6c/">返回新版</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="打开菜单"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top" class="app-page">
+  <div class="app-frame app-frame--pair">
+    <aside class="app-rail" aria-label="双盘报告目录">
+      <span class="app-kicker">双盘报告</span>
+      <ul class="app-list">
+        <li><a href="#overview" aria-current="page"><span>关系总览</span><small>01</small></a></li>
+        <li><a href="#personality"><span>性格互动</span><small>02</small></a></li>
+        <li><a href="#love"><span>亲密回应</span><small>03</small></a></li>
+        <li><a href="#career"><span>工作节奏</span><small>04</small></a></li>
+        <li><a href="#wealth"><span>资源决定</span><small>05</small></a></li>
+        <li><a href="#family"><span>家庭与权威</span><small>06</small></a></li>
+      </ul>
+      <div class="app-panel">
+        <span class="label">当前阅读</span>
+        <p class="muted">辛日主 × 乙日主</p>
+      </div>
+    </aside>
+    <section class="app-main app-main--wide" id="overview" aria-labelledby="pair-title">
+      <span class="app-kicker">双盘报告 · 辛日主 × 乙日主</span>
+      <h1 class="app-title" id="pair-title">两套机制如何互动</h1>
+      <p class="app-lead">先分别看两个人怎么处理同一个生活议题，再看两套机制碰在一起时，哪里互补、哪里容易误读。</p>
+      <div class="pair-head" id="personality">
+        <div class="person-chip"><b>你的机制</b><span>辛金 · 重标准与边界 · 压力下容易提高要求</span></div>
+        <div class="person-chip"><b>对方的机制</b><span>乙木 · 重连接与路径 · 压力下容易让出边界</span></div>
+      </div>
+      <div class="pair-columns">
+        <article class="app-panel">
+          <span class="label">你的路径</span>
+          <h2>先确认标准</h2>
+          <p>你会先看事实是否清楚、责任是否明确。标准被破坏时，容易先收紧边界再谈感受。</p>
+          <a class="evidence-link" href="evidence.html">查看你的证据</a>
+        </article>
+        <article class="app-panel">
+          <span class="label">对方的路径</span>
+          <h2>先维持连接</h2>
+          <p>对方会先找一条还能继续谈的路径。关系紧张时，可能为了避免冲突而推迟说“不”。</p>
+          <a class="evidence-link" href="evidence.html">查看对方的证据</a>
+        </article>
+        <article class="app-panel pair-interaction" id="love">
+          <span class="label">共同互动</span>
+          <h2>追问与沉默会互相放大</h2>
+          <p>一方越想确认规则，另一方越可能先留出缓冲；一方以为对方在逃避，另一方以为自己在维护关系。真正需要约定的，是冲突后的暂停时长、重新联系的信号，以及哪些问题必须当天说清。</p>
+        </article>
+        <article class="app-panel">
+          <span class="label">摩擦</span>
+          <h2>把让步当默契</h2>
+          <p>如果一直没有说出成本，让步会被误读成同意，积累后又会突然变成怨气。</p>
+        </article>
+        <article class="app-panel">
+          <span class="label">共同行动</span>
+          <h2>先说清下一次怎么停</h2>
+          <p>冲突升级前约定一个暂停词、暂停时长和恢复联系的负责人。下一轮按这个约定做一次。</p>
+        </article>
+      </div>
+      <div class="app-panel" id="family">
+        <span class="label">边界</span>
+        <p class="muted">双盘报告解释的是互动方式，不替双方决定关系结果。暴力、控制或威胁需要现实安全支持。</p>
+      </div>
+      <p class="app-footer">子平命盘 · 双盘报告 · 演示静态稿</p>
+    </section>
+  </div>
+</main>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+</body>
+</html>

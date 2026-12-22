@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "checks": {
+    "total_is_1998": true,
+    "migration_rows_is_1998": true,
+    "new_rule_ids_unique": true,
+    "legacy_rows_unique": true,
+    "all_status_allowed": true,
+    "all_rule_ids_match_contract": true,
+    "psych_only_advice": true,
+    "advice_never_scored": true,
+    "no_duplicate_new_ids": true,
+    "all_rows_have_disposition": true,
+    "no_active_without_step3": true,
+    "required_all_strings": true,
+    "empty_required_not_reference": true,
+    "cross_formula_guarded": true,
+    "claims_have_no_absolutes": true
+  },
+  "counts": {
+    "records": 1998,
+    "migration": 1998,
+    "unique_new_ids": 1998,
+    "unique_legacy_rows": 1998
+  }
+}

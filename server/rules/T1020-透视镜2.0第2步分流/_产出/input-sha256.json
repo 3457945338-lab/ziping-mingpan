@@ -1,0 +1,30 @@
+{
+  "docs\\透视镜\\透视镜-规则数据体检清单-20261031.csv": {
+    "sha256": "6b2aa8be4322410c58a2a2e65fa74e7abaa61e94bfd3e101ae8fb30518fc9783",
+    "bytes": 668362
+  },
+  "server\\rules\\T1017-单人六维蒸馏\\_产出\\单人六维规则表-古籍侧.json": {
+    "sha256": "928fa518577f5c0c9ca928910bcde747fa9f9ec1f6c57b4b43ed49c53766ddf2",
+    "bytes": 1034836
+  },
+  "server\\rules\\T1015-六维分换有出处规则\\规则表-六维.json": {
+    "sha256": "83d8b9e772a57cc334d9939466fb0b7dc718f3327b32b1f1a3b89c6649fb3afb",
+    "bytes": 476203
+  },
+  "server\\rules\\T1016-用神篇原料\\_产出\\用神规则-汇总.json": {
+    "sha256": "7fcee505023da0cb7666af672fcc015baed5746e1fdc3eb38061f519d86c8225",
+    "bytes": 101400
+  },
+  "docs\\透视镜\\透视镜2.0-第0步-规则与报告合同v2-船长-20261031-v0.3.md": {
+    "sha256": "fd3ebcecf8915acf8687ce73b517304b6552bd09fab5f1041f63c1d0b6d79ab3",
+    "bytes": 8655
+  },
+  "docs\\透视镜\\第1步试跑记录-Tetrabiblos引文核对-船长-20261031.md": {
+    "sha256": "73267c4a0d495249f34c6a02e6fb41da31ac536ccb9bb5327acce288c0682210",
+    "bytes": 3441
+  },
+  "server\\rules\\T1020-透视镜2.0第2步分流\\_产出\\quote-check-used.csv": {
+    "sha256": "1d4dff31ba63a03b5e2982df10a95e26883d1fb47f191b513d44a78416b566e9",
+    "bytes": 629468
+  }
+}

@@ -1,0 +1,85 @@
+# Ziping Mingpan · Open-source Four Pillars chart & evidence engine
+
+[简体中文](./README.md) · **English**
+
+> A traditional Chinese Four Pillars (Bazi) learning tool that keeps its explanations close to verifiable facts and classical sources.
+
+[![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](./LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
+
+**Website** · [ziping.twocharts.app](https://ziping.twocharts.app/?from=gh-readme)　**Privacy** · [Privacy & disclaimer](https://ziping.twocharts.app/privacy)　**Community** · [Issues](https://github.com/3457945338-lab/ziping-mingpan/issues) · [Discussions](https://github.com/3457945338-lab/ziping-mingpan/discussions)
+
+![Home page](docs/screenshot-home.png)
+
+Ziping Mingpan is an open-source learning tool for reading Four Pillars charts. Start with a sample chart — no real birth details needed — then inspect the facts, the rule behind a statement, and the classical source it points to.
+
+## What it does
+
+- Four Pillars charting: year, month, day and hour pillars, Ten Gods, hidden stems, Luck Cycles, annual/monthly cycles and solar-term data.
+- Single-chart and two-chart views.
+- Evidence: chart facts, rule references and classical Chinese source text. The bundled corpus currently has **4,732** curated segments and **405** citation cards.
+- Explanations across 13 topics, from chart overview and character to relationships, career, wealth, health, family and more.
+- Report export and print.
+- Three ways in: direct website entry, channel landing pages (`/go/card`, `/go/poster`, `/go/app`) and a home-screen entry (`/app`). The former root page remains at `/legacy`.
+- Runs locally: core charting and evidence reading need no cloud account.
+
+## Run locally
+
+Requires Python **3.12+** (Windows, macOS or Linux).
+
+```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+# source .venv/bin/activate
+
+pip install -r requirements.txt
+python run_local.py
+```
+
+Open <http://127.0.0.1:8787/>. The launcher uses a temporary database and access log and removes them on exit; no secret needs to be prepared. To use another port:
+
+```bash
+python run_local.py 8790
+```
+
+For production hardening and deployment, read [the operations manual](./docs/Wave5B-公网生产加固与运维手册.md) and [`deploy/wave5b-prod/`](./deploy/wave5b-prod/). Inject production secrets through environment variables only — never commit them.
+
+## Data and evidence
+
+- Runtime corpus: `zhiming-data/g8-04-corpus-v2/` (`manifests/`, `segments/`, `citations/`, `attribution/`).
+- Sources and licences: the classical texts are treated as public domain; the transcription based on Chinese Wikisource pages is used under **CC BY-SA 4.0**. Per-volume oldid and SHA-256 values are in [ATTRIBUTION.md](./zhiming-data/g8-04-corpus-v2/attribution/ATTRIBUTION.md) and [NOTICE.jsonl](./zhiming-data/g8-04-corpus-v2/attribution/NOTICE.jsonl).
+- This repository ships the five core corpus files needed to run the site; larger data releases will follow.
+
+## Scope
+
+This repository contains the **Ziping Mingpan** product: charting engine, pages and entries, rule and evidence corpus, deployment templates, backup tool and build script.
+
+It does **not** contain production secrets, real user data, server logs or databases, or unrelated material from other older projects. Those must never be committed to a public repository.
+
+## Licence
+
+- Code: **MIT**, see [LICENSE](./LICENSE).
+- Original documentation and data: **CC BY 4.0**, unless stated otherwise.
+- Classical corpus: used under the source terms described above, with attribution kept.
+
+## Contributing
+
+- For a charting or evidence issue, include a reproducible example, the settings used and the expected result. Remove real birth dates, names and contact details from public reports.
+- Corrections, tests, documentation and source references are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening an issue or pull request.
+- Please do not put real birth details or private reports into issues, screenshots or commits.
+
+## Disclaimer
+
+This project is for learning about traditional culture. It is not medical, legal, financial or life-decision advice, and it makes no claim of predictive accuracy. Sample charts are fictional; do not infer anything about a real person from them.
+
+## Status
+
+- `v0.1.0`: public runtime code, classical evidence corpus, deployment templates and backup tool.
+- Next: full regression tests and CI, further data releases, and more documentation. Suggestions are welcome in Discussions.
+
+## Acknowledgements
+
+- The editors and transcribers of the Chinese Wikisource texts; see [ATTRIBUTION.md](./zhiming-data/g8-04-corpus-v2/attribution/ATTRIBUTION.md) for versions and checksums.
+- Everyone who wants to treat traditional astrology as checkable knowledge rather than a black box.

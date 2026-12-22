@@ -1,0 +1,6 @@
+# Runtime dependencies for the Ziping site.
+ephem==4.2.1
+tzdata==2026.6
+
+# Used by tools/g8_01_backup.py for encrypted backups.
+cryptography>=42

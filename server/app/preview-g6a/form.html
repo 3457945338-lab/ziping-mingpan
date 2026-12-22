@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>出生信息：开始免费排盘</title>
+<meta name="description" content="填写出生日期、时间、地点和性别，开始生成免费单盘或双盘报告。">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="prototype.css">
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="index.html"><span class="mark mark--initial" aria-hidden="true">子</span>旧版演示</a>
+    <nav class="nav__links" aria-label="主导航">
+      <div class="nav__item"><a class="nav__link" href="index.html">旧版首页</a></div>
+      <div class="nav__item"><a class="nav__link" href="single.html">单盘</a></div>
+      <div class="nav__item"><a class="nav__link" href="pair.html">双盘</a></div>
+      <div class="nav__item"><a class="nav__link" href="evidence.html">证据</a></div>
+      <div class="nav__item"><a class="nav__link" href="form.html">排盘演示</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="/preview/g6c/">返回新版</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="打开菜单"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top" class="app-page">
+  <div class="app-frame app-frame--form">
+    <section class="app-main form-intro" aria-labelledby="form-title">
+      <span class="app-kicker">出生信息</span>
+      <h1 class="app-title" id="form-title">先确认命盘输入</h1>
+      <p class="app-lead">日期、时间、地点和性别会影响排盘结果。单盘只需要你的信息；双盘再增加对方的信息。</p>
+      <div class="app-panel">
+        <span class="label">这份信息怎么用</span>
+        <p>出生信息只用于生成本次排盘。报告会把计算字段、证据原文、现实解释和行动边界分开呈现。</p>
+        <p class="muted">页面不展示支付入口，也不把出生信息用于支付或营销。</p>
+      </div>
+      <div class="app-panel">
+        <span class="label">当前选择</span>
+        <h3>单盘报告</h3>
+        <p class="muted">生成后可继续进入证据页，查看每段结论对应的命盘字段与规则来源。</p>
+      </div>
+    </section>
+
+    <aside class="form-side" aria-labelledby="input-title">
+      <div class="form-card">
+        <h2 id="input-title">你的出生信息</h2>
+        <form action="single.html" method="get">
+          <div class="form-grid">
+            <div class="field field--full">
+              <label for="birth-date">出生日期</label>
+              <input id="birth-date" name="birth_date" type="text" inputmode="numeric" placeholder="1992-09-12" autocomplete="bday">
+            </div>
+            <div class="field">
+              <label for="birth-time">出生时间</label>
+              <input id="birth-time" name="birth_time" type="text" inputmode="numeric" placeholder="10:00" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="birth-city">出生地</label>
+              <select id="birth-city" name="city">
+                <option>北京</option>
+                <option>上海</option>
+                <option>广州</option>
+                <option>深圳</option>
+                <option>杭州</option>
+                <option>成都</option>
+              </select>
+            </div>
+            <fieldset class="field field--full">
+              <legend>性别</legend>
+              <div class="segmented">
+                <button type="button" class="is-on">女</button>
+                <button type="button">男</button>
+              </div>
+            </fieldset>
+            <fieldset class="field field--full">
+              <legend>报告类型</legend>
+              <div class="segmented">
+                <button type="button" class="is-on">单盘</button>
+                <a class="btn btn--secondary" href="pair.html">双盘</a>
+              </div>
+            </fieldset>
+          </div>
+          <p class="form-note">时间尽量填写到小时；不确定时可以留空，但部分节律判断会减少。</p>
+          <div class="form-actions">
+            <button class="btn btn--primary btn--wide" type="submit">生成免费报告</button>
+          </div>
+        </form>
+      </div>
+    </aside>
+  </div>
+  <div class="wrap"><p class="app-footer">子平命盘 · 出生信息 · 免费使用</p></div>
+</main>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+</body>
+</html>

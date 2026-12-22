@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "project": "T1006-EMOSKILL-01",
+  "product": "关系透视镜",
+  "updated": "2026-10-07",
+  "calibration_status": "initial（盲测结果回来后校准）",
+  "rollback": "本文件即版本档；改动前先复制为 weights-v<旧版本号>.json",
+  "dimensions": {
+    "性格偏好": {
+      "type": "score",
+      "range": [0, 10],
+      "normalize": "各源先各自归一化到 0~10，再加权求和",
+      "sources": [
+        { "id": "八字", "weight": 0.40, "input": "内倾外倾 + 十神性情" },
+        { "id": "占星", "weight": 0.30, "input": "上升/日月/火星" },
+        { "id": "EI", "weight": 0.20, "input": "三档 E/I 映射" },
+        { "id": "心理学", "weight": 0.10, "input": "投射/内倾" }
+      ]
+    },
+    "和好概率": {
+      "type": "score",
+      "range": [0, 1],
+      "sources": [
+        { "id": "八字", "weight": 0.45, "input": "夫妻宫+官财星+合冲" },
+        { "id": "占星", "weight": 0.45, "input": "七宫+金星+相位" },
+        { "id": "心理学", "weight": 0.05, "input": "冷战机制（仅解释）" },
+        { "id": "依恋", "weight": 0.05, "input": "焦虑/回避行为项" }
+      ]
+    },
+    "桃花时机": {
+      "type": "time_window",
+      "sources": [
+        { "id": "八字", "weight": 0.55, "input": "大运+流年" },
+        { "id": "占星", "weight": 0.45, "input": "transit+返照" }
+      ],
+      "rule": "两源指向同一时段→强度升；分歧→降并标「时段参考性低」；只给时间窗不给具体年份；缺时辰则窗口放宽"
+    },
+    "风险点": {
+      "type": "ranked_list",
+      "sources": ["八字", "占星", "心理学", "依恋"],
+      "rule": "四源各自出风险项→去重→按(严重度 + 来源一致度)排序→只取前3"
+    }
+  }
+}

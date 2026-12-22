@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="ink" data-type="software" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<link rel="icon" href="data:,">
+<title>子平命盘 · 十三维综合报告</title>
+<meta name="description" content="真实排盘、十三维综合报告、逐段证据与命盘事实图。">
+<link rel="stylesheet" href="/preview/g6a/assets/system.css">
+<link rel="stylesheet" href="/preview/g6a/assets/ui/cards.css">
+<link rel="stylesheet" href="/preview/g6a/assets/motion/motion.css">
+<link rel="stylesheet" href="/preview/g6a/assets/layout/layout.css">
+<link rel="stylesheet" href="/preview/g6a/prototype.css">
+<link rel="stylesheet" href="/preview/g6c/g6c.css">
+<link rel="stylesheet" href="/preview/g6c/g8_01.css">
+<link rel="stylesheet" href="/preview/g6c/g8_05.css">
+<script>
+(() => {
+  const root = document.documentElement;
+  const key = "ziping-theme";
+  try {
+    if (localStorage.getItem(key) === "paper") root.dataset.theme = "paper";
+  } catch { /* Storage is optional in private browsing. */ }
+  document.addEventListener("DOMContentLoaded", () => {
+    const button = document.querySelector("#theme");
+    function label() {
+      const next = root.dataset.theme === "paper" ? "深墨" : "宣纸";
+      button.querySelector("span").textContent = next;
+      button.setAttribute("aria-label", "切换至" + next + "主题");
+    }
+    label();
+    button.onclick = () => {
+      root.dataset.theme = root.dataset.theme === "paper" ? "ink" : "paper";
+      label();
+      try { localStorage.setItem(key, root.dataset.theme); } catch {}
+    };
+    const ring = document.querySelector(".branches");
+    [..."子丑寅卯辰巳午未申酉戌亥"].forEach((branch, i) => {
+      const tick = document.createElementNS(ring.namespaceURI, "text");
+      tick.setAttribute("transform", "rotate(" + i * 30 + ") translate(0 -73) rotate(" + -i * 30 + ")");
+      tick.setAttribute("y", "5");
+      tick.textContent = branch;
+      ring.append(tick);
+    });
+  });
+})();
+</script>
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#app">跳到主要内容</a>
+    <div class="version-links"><a class="nav__logo" href="/preview/g6c/" data-route="home"><span class="mark mark--initial" aria-hidden="true">子</span>子平命盘</a><a class="legacy-link" href="/preview/g6a/">进入旧版</a></div>
+    <nav class="nav__links" aria-label="主导航">
+      <div class="nav__item"><a class="nav__link" href="/preview/g6c/" data-route="home">首页</a></div>
+      <div class="nav__item"><a class="nav__link" href="/preview/g6c/single" data-route="single">单盘</a></div>
+      <div class="nav__item"><a class="nav__link" href="/preview/g6c/pair" data-route="pair">双盘</a></div>
+      <div class="nav__item"><a class="nav__link" href="/preview/g6c/evidence" data-route="evidence">证据</a></div>
+      <div class="nav__item tool-hub">
+        <a class="nav__link" href="/preview/g6c/tools" data-route="tools" aria-expanded="false" aria-controls="tool-shortcuts">工具课程</a>
+        <div class="tool-shortcuts" id="tool-shortcuts">
+          <a href="/preview/g6c/tools/rhythm">节气节律速查</a>
+          <a href="/preview/g6c/tools/pair-sync">双人干支同频</a>
+          <a href="/preview/g6c/academy">子平实战学院</a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav__actions"><button id="theme" type="button" aria-label="切换深墨与宣纸主题">◐ <span>宣纸</span></button><button class="btn btn--secondary" id="g801-open" type="button">登录 / 历史</button><a class="btn btn--primary" href="/preview/g6c/form" data-route="form">开始免费排盘</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="打开菜单"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="app" class="g6c-app" tabindex="-1">
+  <section class="g6c-view g6c-home g6c-home-hero" data-view="home">
+    <div class="wrap home-hero">
+      <div class="home-hero__copy" data-enter="copy">
+        <span class="app-kicker">干支历法　/　四柱排盘</span>
+        <h1>子平命盘<br><span class="home-h1__keep">十三维</span>综合报告</h1>
+        <p class="home-thesis">命盘不只回答感情，它要回答一整段生活。</p>
+        <p class="home-lead">从出生时刻排出四柱，读懂事业、关系与生活节律。每段解读都能回查古籍原文和出处。</p>
+        <div class="home-actions">
+          <a class="btn btn--primary" href="/preview/g6c/form" data-route="form">开始免费排盘</a>
+          <a class="btn btn--secondary" href="/preview/g6b/">查看命盘事实图</a>
+        </div>
+        <dl class="home-facts" aria-label="报告规模">
+          <div><dt>13</dt><dd>个生活维度</dd></div>
+          <div><dt>329</dt><dd>段正文</dd></div>
+          <div><dt>104</dt><dd>条规则证据</dd></div>
+        </dl>
+        <p class="home-proof">单盘与双盘均免费 · 仅供文化参考</p>
+      </div>
+      <div class="home-preview" data-enter="preview" aria-label="十三维报告界面预览">
+        <div class="home-preview__top"><span>四柱样盘</span><b>单盘 · 13 维</b><i>证据可回查</i></div>
+        <div class="home-preview__plate">
+          <span class="home-preview__thread" aria-hidden="true"></span>
+          <svg class="dial" viewBox="-104 -104 208 208" aria-hidden="true" fill="none" stroke="currentColor">
+            <circle r="98"/>
+            <g class="star-track">
+              <circle r="101" opacity=".5" stroke-dasharray="58 24 4 96 16 128 2 74 96 138"/>
+              <circle cy="-101" r="2.6" fill="currentColor"/>
+              <circle cx="101" r="1.5" fill="currentColor"/>
+              <circle cx="-80" cy="61.6" r="2" fill="currentColor"/>
+            </g><circle r="93" stroke-width="6" stroke-dasharray="1 3.8695"/>
+            <circle r="85"/><circle r="62"/><circle r="58" stroke-dasharray="2 3"/>
+            <g class="orbit"><ellipse rx="57" ry="23"/><ellipse rx="23" ry="57"/><path d="M-67 0H67M0 -67V67"/><circle cx="57" r="4" fill="currentColor"/></g>
+            <g class="branches" fill="currentColor" stroke="none" text-anchor="middle"></g>
+          </svg>
+          <span class="home-preview__seal" aria-hidden="true">四柱</span>
+          <dl class="home-pillars" aria-label="样例四柱">
+            <div><dt>年柱</dt><dd><span>壬</span><span>申</span></dd></div>
+            <div><dt>月柱</dt><dd><span>己</span><span>酉</span></dd></div>
+            <div><dt>日柱</dt><dd><span>辛</span><span>卯</span></dd></div>
+            <div><dt>时柱</dt><dd><span>癸</span><span>巳</span></dd></div>
+          </dl>
+          <span class="home-preview__axis" aria-hidden="true">四柱 · 五行 · 十神 · 关系 · 大运</span>
+        </div>
+        <div class="home-preview__body">
+          <div class="dimension-index" role="group" aria-label="十三维目录预览">
+            <button type="button" data-preview-dim="overview" class="is-on" aria-pressed="true"><span>01</span>总览</button>
+            <button type="button" data-preview-dim="personality" aria-pressed="false"><span>02</span>性格</button>
+            <button type="button" data-preview-dim="love" aria-pressed="false"><span>03</span>感情</button>
+            <button type="button" data-preview-dim="career" aria-pressed="false"><span>04</span>事业</button>
+            <button type="button" data-preview-dim="wealth" aria-pressed="false"><span>05</span>财富</button>
+            <button type="button" data-preview-dim="health" aria-pressed="false"><span>06</span>健康</button>
+            <button type="button" data-preview-dim="family" aria-pressed="false"><span>07</span>家庭</button>
+            <button type="button" data-preview-dim="children" aria-pressed="false"><span>08</span>子女</button>
+            <button type="button" data-preview-dim="relocation" aria-pressed="false"><span>09</span>迁移</button>
+            <button type="button" data-preview-dim="friends" aria-pressed="false"><span>10</span>人际</button>
+            <button type="button" data-preview-dim="home" aria-pressed="false"><span>11</span>居家</button>
+            <button type="button" data-preview-dim="inner_life" aria-pressed="false"><span>12</span>内在</button>
+            <button type="button" data-preview-dim="parents" aria-pressed="false"><span>13</span>父母</button>
+          </div>
+          <div class="home-preview__report" aria-live="polite" aria-atomic="true">
+            <div class="home-preview__heading"><span>当前维度</span><b id="home-preview-label">命格总览</b><i>可回查</i></div>
+            <p id="home-preview-summary">先看你在资源有限、意见冲突和时间被挤压时，习惯守住什么，又愿意为什么改变。</p>
+            <div class="home-preview__citations">
+              <span id="home-preview-fact">命盘依据 · 四柱与旺衰</span>
+              <span id="home-preview-rule">解读依据 · 古籍规则</span>
+              <span id="home-preview-evidence">原文溯源 · 可回查</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="g6c-view g6c-home-modes" data-view="home" hidden>
+    <div class="wrap home-modes">
+      <article><div class="mode-visual mode-visual--single" aria-hidden="true"><span>命格</span><i></i><b>13 维</b></div><b>单盘</b><p>完整 13 维、325+ 段正文、104 条证据和五类命盘事实图。</p></article>
+      <article><div class="mode-visual mode-visual--pair" aria-hidden="true"><span>A</span><i></i><span>B</span></div><b>双盘</b><p>保留双方各自机制，同时解释共同互动、摩擦、行动和安全边界。</p></article>
+      <article><div class="mode-visual mode-visual--evidence" aria-hidden="true"><span>判断</span><i></i><span>证据</span><i></i><span>来源</span></div><b>证据</b><p>事实回到字段，规则回到原文和定位，建议与边界明确标记。</p></article>
+    </div>
+  </section>
+
+  <section class="g6c-view" data-view="form" hidden>
+    <div class="wrap g6c-form-wrap">
+      <div class="form-intro">
+        <span class="app-kicker">出生信息</span>
+        <h1 class="app-title">填写出生信息</h1>
+        <p class="app-lead">可以直接用样例试排，也可以换成自己的出生时间和地点。</p>
+        <div class="privacy-note"><strong>当次会话有效 · 文化参考声明</strong><span>输入只保存在当前浏览器会话，用于页面间流转；关闭会话后可清除。报告仅供文化研究与自我反思参考，详见 <a class="g6c-footer__link" href="/preview/g6c/privacy">隐私与免责声明</a>。</span></div>
+      </div>
+      <div class="form-side">
+        <form id="birth-form" class="form-card" novalidate>
+          <div class="mode-switch" role="group" aria-label="报告类型">
+            <button type="button" data-mode="single" class="is-on">单盘报告</button>
+            <button type="button" data-mode="pair">双盘报告</button>
+          </div>
+          <h2>你的出生信息</h2>
+          <div class="form-grid">
+            <div class="field field--full"><label for="a-date">出生日期</label><input id="a-date" name="a-date" type="date" value="1992-09-12" required></div>
+            <div class="field"><label for="a-time">出生时间</label><input id="a-time" name="a-time" type="time" value="10:00"></div>
+            <div class="field"><label for="a-city">出生地</label><select id="a-city" name="a-city"><option value="beijing">北京</option><option value="shanghai">上海</option><option value="guangzhou">广州</option><option value="shenzhen">深圳</option><option value="hangzhou">杭州</option><option value="chengdu">成都</option><option value="hong kong">香港</option><option value="taipei">台北</option><option value="tokyo">东京</option><option value="new york">纽约</option><option value="los angeles">洛杉矶</option><option value="london">伦敦</option><option value="sydney">悉尼</option></select></div>
+            <div class="field"><label for="a-timezone">出生时区</label><select id="a-timezone" name="a-timezone"><option value="Asia/Shanghai">中国标准时</option><option value="Asia/Hong_Kong">香港</option><option value="Asia/Taipei">台北</option><option value="Asia/Tokyo">东京</option><option value="America/New_York">纽约</option><option value="America/Los_Angeles">洛杉矶</option><option value="Europe/London">伦敦</option><option value="Australia/Sydney">悉尼</option></select></div>
+            <fieldset class="field field--full"><legend>性别</legend><div class="segmented gender-switch"><button type="button" data-gender="female" class="is-on">女</button><button type="button" data-gender="male">男</button></div></fieldset>
+          </div>
+          <div class="partner-fields" hidden>
+            <h2>对方出生信息</h2>
+            <div class="form-grid">
+              <div class="field field--full"><label for="b-date">对方出生日期</label><input id="b-date" name="b-date" type="date" value="1990-05-20"></div>
+              <div class="field"><label for="b-time">对方出生时间</label><input id="b-time" name="b-time" type="time" value="10:00"></div>
+              <div class="field"><label for="b-city">对方出生地</label><select id="b-city" name="b-city"><option value="shanghai">上海</option><option value="beijing">北京</option><option value="guangzhou">广州</option><option value="shenzhen">深圳</option><option value="hangzhou">杭州</option><option value="chengdu">成都</option><option value="hong kong">香港</option><option value="taipei">台北</option><option value="tokyo">东京</option><option value="new york">纽约</option><option value="los angeles">洛杉矶</option><option value="london">伦敦</option><option value="sydney">悉尼</option></select></div>
+              <div class="field"><label for="b-timezone">对方出生时区</label><select id="b-timezone" name="b-timezone"><option value="Asia/Shanghai">中国标准时</option><option value="Asia/Hong_Kong">香港</option><option value="Asia/Taipei">台北</option><option value="Asia/Tokyo">东京</option><option value="America/New_York">纽约</option><option value="America/Los_Angeles">洛杉矶</option><option value="Europe/London">伦敦</option><option value="Australia/Sydney">悉尼</option></select></div>
+              <fieldset class="field field--full"><legend>对方性别</legend><div class="segmented gender-switch"><button type="button" data-partner-gender="male" class="is-on">男</button><button type="button" data-partner-gender="female">女</button></div></fieldset>
+            </div>
+          </div>
+          <details class="method-panel" id="method-panel">
+            <summary>
+              <span>排盘口径</span>
+              <small id="method-summary">当前默认 · 兼容旧结果</small>
+            </summary>
+            <div class="method-panel__body">
+              <div class="method-panel__head">
+                <p>任一选项改动后切换到自定义口径；四柱变化会在报告顶部列出。</p>
+                <button class="btn btn--secondary" type="button" data-method-default>恢复当前默认</button>
+              </div>
+              <div class="form-grid method-grid">
+                <label class="field">时间基准<select id="m-time-basis" data-method-option><option value="true_solar">真太阳时</option><option value="solar_longitude">经度平太阳时</option><option value="clock_time">输入钟表时间</option></select></label>
+                <label class="field">夏令时<select id="m-dst" data-method-option><option value="auto">按历史时区</option><option value="force_off">不启用</option><option value="force_on">强制开启</option></select></label>
+                <label class="field">子时换日<select id="m-zi" data-method-option><option value="00:00">00:00 换日</option><option value="23:00">23:00 换日</option></select></label>
+                <label class="field">年柱分界<select id="m-year" data-method-option><option value="lichun">精确立春</option><option value="lunar_new_year">农历正月初一</option></select></label>
+                <label class="field">月柱分界<select id="m-month" data-method-option><option value="jieqi">精确节令</option><option value="lunar_month">农历月</option></select></label>
+                <label class="field">大运顺逆<select id="m-luck-direction" data-method-option><option value="traditional">传统阳男阴女</option><option value="forward">固定顺排</option><option value="reverse">固定逆排</option></select></label>
+                <label class="field">起运算法<select id="m-luck-start" data-method-option><option value="current_three_year">简化三年</option><option value="exact_jie_minutes">交节分钟折算</option></select></label>
+                <label class="field">旺衰权重<select id="m-strength" data-method-option><option value="current_ratio">当前全盘比例</option><option value="month_command_weighted">月令与藏干加权</option></select></label>
+                <label class="field field--full">取用优先<select id="m-useful" data-method-option><option value="current">当前综合</option><option value="seasonal_adjust">调候优先</option><option value="channeling">通关优先</option></select></label>
+              </div>
+            </div>
+          </details>
+          <p class="form-note">时间未知时留空；依赖时柱的判断会相应减少。</p>
+          <div class="form-actions"><button class="btn btn--primary btn--wide" type="submit">生成免费报告</button></div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="g6c-view" data-view="single" hidden>
+    <div class="report-shell report-shell--single">
+      <aside class="report-rail"><span class="app-kicker">单盘 · 13 维</span><div class="report-person" id="single-person"></div><nav class="dimension-nav" id="single-nav" aria-label="单盘十三维目录"></nav><a class="rail-link" href="/preview/g6c/form" data-route="form">返回修改出生信息</a></aside>
+      <section class="report-main" id="single-main" aria-live="polite"></section>
+      <aside class="report-aside" id="single-evidence" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="g6c-view" data-view="pair" hidden>
+    <div class="report-shell report-shell--pair">
+      <aside class="report-rail"><span class="app-kicker">双盘 · 13 维</span><div class="report-person" id="pair-person"></div><nav class="dimension-nav" id="pair-nav" aria-label="双盘十三维目录"></nav><a class="rail-link" href="/preview/g6c/form" data-route="form">返回修改双方信息</a></aside>
+      <section class="report-main" id="pair-main" aria-live="polite"></section>
+    </div>
+  </section>
+
+  <section class="g6c-view" data-view="evidence" hidden>
+    <div class="report-shell report-shell--evidence">
+      <aside class="report-rail"><span class="app-kicker">证据页</span><div class="report-person" id="evidence-person"></div><nav class="dimension-nav" id="evidence-nav" aria-label="证据维度目录"></nav><a class="rail-link" id="evidence-back" href="/preview/g6c/single" data-route="single">返回报告正文</a></aside>
+      <section class="report-main" id="evidence-main" aria-live="polite"></section>
+    </div>
+  </section>
+
+  <section class="g6c-view" data-view="tools" hidden>
+    <div class="wrap g805-page" id="g805-tools-root" aria-live="polite"></div>
+  </section>
+
+  <section class="g6c-view" data-view="academy" hidden>
+    <div class="wrap g805-page" id="g805-academy-root" aria-live="polite"></div>
+  </section>
+
+  <div class="g7ai-scrim" id="g7ai-scrim" hidden></div>
+  <aside class="g7ai-drawer" id="g7ai-panel" role="dialog" aria-modal="false" aria-labelledby="g7ai-title" hidden>
+    <header class="g7ai-head">
+      <div><span class="app-kicker">当前报告内</span><h2 id="g7ai-title">连续追问</h2></div>
+      <button class="g7ai-icon" id="g7ai-close" type="button" aria-label="关闭连续追问">关闭</button>
+    </header>
+    <div class="g8ai-channel-switch" role="group" aria-label="回答通道">
+      <button class="is-on" id="g8ai-local" type="button" aria-pressed="true">本地证据引擎</button>
+      <button id="g8ai-byok" type="button" aria-pressed="false">用户自带模型</button>
+    </div>
+    <div class="g8ai-body">
+      <details class="g7ai-boundary">
+        <summary>报告内证据问答</summary>
+        <span>默认使用本地报告证据。开启自带模型时，发送前会强制脱敏，只发送当前问题、1–3 个维度和有限结论/证据；不发送姓名、出生日期、出生时钟、具体地名、联系方式或完整报告。</span>
+      </details>
+      <div class="g8ai-controls">
+        <div class="g8ai-byok-config" id="g8ai-byok-config" hidden>
+          <div class="g8ai-privacy-confirm" id="g8ai-privacy-confirm">
+            <strong>首次启用用户自带模型</strong>
+            <p>将发送：当前问题、命中的 1–3 个维度，以及有限的报告结论和证据。</p>
+            <p>不会发送：姓名、公历出生年月日、出生时钟、具体地名、手机号、邮箱、身份证号或完整报告。</p>
+            <label class="g8ai-consent">
+              <input id="g8ai-consent" type="checkbox">
+              <span>我已了解并同意将上述最小范围内容发送给我选择的官方模型。</span>
+            </label>
+            <button id="g8ai-consent-confirm" type="button" disabled>确认并继续</button>
+          </div>
+          <div class="g8ai-byok-form" id="g8ai-byok-form" hidden>
+            <div class="g8ai-field-grid">
+              <label class="g8ai-field">供应商
+                <select id="g8ai-provider">
+                  <option value="openai">OpenAI</option>
+                  <option value="anthropic">Anthropic</option>
+                  <option value="google">Google</option>
+                  <option value="deepseek">DeepSeek</option>
+                </select>
+              </label>
+              <label class="g8ai-field">模型
+                <select id="g8ai-model">
+                  <option value="gpt-5">gpt-5</option>
+                  <option value="gpt-5-mini">gpt-5-mini</option>
+                </select>
+              </label>
+            </div>
+            <label class="g8ai-field g8ai-field--key">API Key
+              <input id="g8ai-key" type="password" autocomplete="off" spellcheck="false" placeholder="只保存在本页会话">
+            </label>
+            <div class="g8ai-privacy">
+              <span>模型费用由你的供应商账户按官方价格结算；本产品不收模型费用。</span>
+              <button class="g8ai-clear-key" id="g8ai-clear-key" type="button">立即清空密钥</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="g7ai-usage" id="g7ai-usage" aria-live="polite">等待建立会话</div>
+      <div class="g7ai-messages" id="g7ai-messages" role="log" aria-live="polite">
+        <article class="g7ai-message g7ai-message--assistant">
+          <span>报告助手</span>
+          <p>可以问当前 13 维报告里的事实、规则依据或现实落点。比如：“事业和家庭冲突时先看什么？”</p>
+        </article>
+      </div>
+    </div>
+    <form class="g7ai-form" id="g7ai-form">
+      <label for="g7ai-question">继续追问</label>
+      <textarea id="g7ai-question" maxlength="500" rows="3" placeholder="只问当前报告能回答的问题" required></textarea>
+      <div class="g7ai-form__actions">
+        <button class="btn btn--primary" id="g7ai-send" type="submit">发送</button>
+        <button class="btn btn--secondary" id="g7ai-regenerate" type="button">重新生成</button>
+        <button class="btn btn--secondary" id="g7ai-clear" type="button">清空会话与密钥</button>
+      </div>
+      <p class="g7ai-status" id="g7ai-status" role="status"></p>
+    </form>
+  </aside>
+
+  <aside class="g801-panel" id="g801-account-panel" role="dialog" aria-modal="false" aria-labelledby="g801-title" hidden>
+    <header class="g801-head">
+      <div><span class="app-kicker">可选账号 · 跨设备历史</span><h2 id="g801-title">账号与历史</h2></div>
+      <button class="g801-icon" id="g801-close" type="button" aria-label="关闭账号与历史">关闭</button>
+    </header>
+    <div class="g801-body">
+      <p class="g801-status" id="g801-status" role="status" aria-live="polite"></p>
+
+      <section id="g801-anonymous">
+        <div class="g801-tabs" role="group" aria-label="登录或注册">
+          <button class="is-on" type="button" data-g801-tab="login">登录</button>
+          <button type="button" data-g801-tab="register">注册</button>
+        </div>
+        <form class="g801-form" id="g801-login-form">
+          <label>登录名或邮箱<input id="g801-login-id" name="login_id" autocomplete="username" required maxlength="64"></label>
+          <label>密码<input id="g801-login-password" name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+          <button class="g801-primary" type="submit">登录</button>
+        </form>
+
+        <form class="g801-form" id="g801-register-form" hidden>
+          <label>登录名或邮箱<input id="g801-register-id" name="login_id" autocomplete="username" required minlength="3" maxlength="64"></label>
+          <label>密码<input id="g801-register-password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+          <div class="g801-privacy-copy">
+            <strong>云端历史隐私摘要</strong>
+            <p>会保存：登录标识、出生参数、排盘流派设置、报告摘要和你主动填写的备注。</p>
+            <p>不会保存：API Key、AI 对话全文或完整报告正文。你可以随时删除记录、清空历史，或用密码复验后彻底注销。</p>
+          </div>
+          <p class="g801-form-hint">邮箱只作为登录标识，不验证真实性；忘记密码无法远程找回。密码需 12 字以上并包含大小写、数字、符号中的三类。</p>
+          <label class="g801-check"><input id="g801-privacy-consent" type="checkbox"><span>我已了解并同意上述云端历史保存范围</span></label>
+          <button class="g801-primary" id="g801-register-submit" type="submit" disabled>注册并登录</button>
+        </form>
+      </section>
+
+      <section id="g801-authenticated" hidden>
+        <div class="g801-me">
+          <div><span>当前账号</span><strong id="g801-login-display"></strong></div>
+          <button type="button" id="g801-logout">退出当前设备</button>
+        </div>
+        <div class="g801-actions">
+          <button class="g801-primary" type="button" id="g801-save-panel">保存当前报告</button>
+          <button type="button" id="g801-logout-all">退出全部设备</button>
+        </div>
+        <h3>云端历史</h3>
+        <div class="g801-history" id="g801-history" aria-live="polite"></div>
+        <button class="g801-load-more" id="g801-load-more" type="button" hidden>加载更多历史</button>
+        <div class="g801-danger">
+          <button type="button" id="g801-clear-history">清空全部历史</button>
+          <button type="button" id="g801-delete-open">彻底注销账号</button>
+        </div>
+        <form class="g801-delete-form" id="g801-delete-form" hidden>
+          <strong>彻底注销</strong>
+          <p>这会物理删除账号、全部历史与全部登录会话，无法恢复。</p>
+          <label>再次输入密码<input id="g801-delete-password" type="password" autocomplete="current-password" required maxlength="128"></label>
+          <label>输入 DELETE 二次确认<input id="g801-delete-confirmation" autocomplete="off" required></label>
+          <div>
+            <button class="g801-primary" type="submit">确认彻底注销</button>
+            <button type="button" id="g801-delete-cancel">取消</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </aside>
+
+  <div class="g6c-loading" data-loading hidden role="status"><span></span><b>正在生成真实报告…</b></div>
+</main>
+
+<footer class="g6c-footer"><div class="wrap"><span>子平命盘 · 13 维综合分析（传统文化研究与自我反思参考）</span><span>非医疗、法律、财务、婚恋决定或安全建议；未登录输入仅留当次会话。</span><a class="g6c-footer__link" href="/preview/g6c/privacy">隐私与免责声明</a></div></footer>
+<script type="module" src="/preview/g6a/assets/system.js"></script>
+<script type="module" src="/preview/g6c/g6c.js"></script>
+<script type="module" src="/preview/g6c/g8_01.js"></script>
+<script type="module" src="/preview/g6c/g8_05.js"></script>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<dialog id="reading" aria-labelledby="reading-title">
+  <form method="dialog"><h2 id="reading-title">古籍证据</h2><button class="btn btn--secondary" autofocus>关闭</button></form>
+  <div></div>
+</dialog>
+<script>
+(() => {
+  const fine = matchMedia("(hover:hover) and (pointer:fine)");
+  // Let the source button and the surrounding card open the same reading view.
+  const evidence = document.querySelector("#single-evidence");
+  const reading = document.querySelector("#reading");
+  new MutationObserver(() => {
+    for (const card of evidence.querySelectorAll(".evidence-card")) {
+      const source = card.querySelector(".evidence-card__source");
+      if (!source || source.querySelector("button")) continue;
+      const open = document.createElement("button");
+      open.type = "button";
+      open.textContent = "放大阅读";
+      open.setAttribute("aria-haspopup", "dialog");
+      source.append(open);
+    }
+  }).observe(evidence, {childList:true});
+  evidence.addEventListener("click", e => {
+    const card = e.target.closest(".evidence-card");
+    if (!card || (!e.target.closest("button") && !window.getSelection().isCollapsed)) return;
+    const copy = card.cloneNode(true);
+    copy.querySelector("button")?.remove();
+    copy.removeAttribute("data-evidence-id");
+    reading.querySelector("div").replaceChildren(copy);
+    reading.showModal();
+  });
+
+  const hub = document.querySelector(".tool-hub");
+  const trigger = hub.querySelector(".nav__link");
+  const panels = "#method-panel, details.method-badge, details.export-panel, .tool-hub";
+  const timers = new WeakMap();
+  function expand(panel, on) {
+    if (panel === hub) {
+      hub.classList.toggle("expanded", on);
+      trigger.setAttribute("aria-expanded", String(on));
+    } else {
+      panel.open = on;
+    }
+  }
+  function schedule(panel, on) {
+    clearTimeout(timers.get(panel));
+    timers.set(panel, setTimeout(() => {
+      if (!panel.isConnected || panel.hasAttribute("data-pinned")) return;
+      if (on ? !panel.matches(":hover") : panel.matches(":hover,:focus-within")) return;
+      expand(panel, on);
+    }, on ? 190 : 400));
+  }
+  for (const event of ["pointerover","pointerout"]) {
+    document.addEventListener(event, e => {
+      if (!fine.matches || e.pointerType !== "mouse") return;
+      const panel = e.target.closest(panels);
+      if (panel && !panel.contains(e.relatedTarget)) schedule(panel, event === "pointerover");
+    });
+  }
+  document.addEventListener("focusout", e => {
+    const panel = e.target.closest(panels);
+    if (panel && !panel.contains(e.relatedTarget)) schedule(panel, false);
+  });
+  document.addEventListener("click", e => {
+    const panel = e.target.closest("summary")?.parentElement;
+    if (panel?.matches(panels)) {
+      e.preventDefault();
+      clearTimeout(timers.get(panel));
+      const pin = panel.toggleAttribute("data-pinned");
+      expand(panel, pin);
+    }
+    clearTimeout(timers.get(hub));
+    expand(hub, false);
+  });
+  trigger.addEventListener("focus", () => {
+    if (trigger.matches(":focus-visible") && innerWidth >= 1024) expand(hub, true);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (hub.contains(document.activeElement)) trigger.focus();
+    clearTimeout(timers.get(hub));
+    expand(hub, false);
+  });
+
+  // Single reports originally render a static label. Preserve their generated content.
+  const single = document.querySelector("#single-main");
+  function disclosure() {
+    const badge = single.querySelector("div.method-badge");
+    if (!badge) return;
+    const details = document.createElement("details");
+    details.className = badge.className;
+    const summary = document.createElement("summary");
+    summary.textContent = badge.firstElementChild.textContent;
+    details.append(summary, ...Array.from(badge.children).slice(1));
+    badge.replaceWith(details);
+  }
+  new MutationObserver(disclosure).observe(single, {childList:true});
+  disclosure();
+
+  // One status surface. Replace pending feedback rather than queueing it.
+  const toast = document.querySelector("#toast");
+  let timeout;
+  function notify(text, error = false) {
+    clearTimeout(timeout);
+    toast.textContent = text;
+    toast.classList.toggle("failed", error);
+    toast.classList.add("shown");
+    timeout = setTimeout(() => toast.classList.remove("shown"), 2000);
+  }
+  document.addEventListener("click", event => {
+    if (event.target.closest("#theme")) {
+      notify(document.documentElement.dataset.theme === "paper" ? "已切换至宣纸昼间" : "已切换至深墨星历");
+    }
+  });
+
+  const homeLabel = document.querySelector("#home-preview-label");
+  new MutationObserver(() => {
+    const number = document.querySelector("[data-preview-dim].is-on span");
+    if (number) notify("已定位至 " + number.textContent + " · " + homeLabel.textContent);
+  }).observe(homeLabel, {childList:true});
+
+  // Observe rendered outcomes, including failed exports. Never echo a private link.
+  let samplePending = false;
+  document.addEventListener("click", event => {
+    if (event.target.closest("[data-evidence-sample]")) {
+      samplePending = true;
+      notify("正在加载样例命盘…");
+    }
+  }, true);
+  const updates = new MutationObserver(records => {
+    for (const {target: node} of records) {
+      if (!node.isConnected || node.closest("[hidden]")) continue;
+      if (node.matches(".export-panel__status") && node.textContent) {
+        const failed = node.dataset.state === "error";
+        notify(failed ? "操作未完成，请查看面板提示" : node.textContent, failed);
+      } else if (samplePending && node.matches("#evidence-main") && !node.querySelector("#evidence-empty")) {
+        samplePending = false;
+        notify("样例命盘已加载，可查看解读依据");
+      } else if (samplePending && node.matches("#evidence-empty-status") && node.textContent.includes("失败")) {
+        samplePending = false;
+        notify("样例命盘加载失败，请重试", true);
+      }
+    }
+  });
+  document.querySelectorAll(".report-main").forEach(main => updates.observe(main, {childList:true, subtree:true}));
+  document.querySelectorAll(".dimension-nav").forEach(nav => {
+    nav.addEventListener("click", event => {
+      const button = event.target.closest("[data-dim]");
+      if (!button) return;
+      const label = button.querySelector("span").textContent;
+      requestAnimationFrame(() => {
+        if (nav.querySelector('[aria-pressed="true"]')?.dataset.dim === button.dataset.dim) {
+          notify("已定位至 " + label);
+        }
+      });
+    }, true);
+  });
+
+  const dial = document.querySelector(".dial");
+  const dimensions = [...document.querySelectorAll("[data-preview-dim]")];
+  dimensions.forEach((button, index) => button.addEventListener("click", () => {
+    dial.style.setProperty("--angle", (360 * index / dimensions.length - 32) + "deg");
+  }));
+})();
+</script>
+</body>
+</html>

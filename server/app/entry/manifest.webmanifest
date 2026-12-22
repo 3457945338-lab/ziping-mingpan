@@ -1,0 +1,23 @@
+{
+  "name": "子平命盘",
+  "short_name": "子平命盘",
+  "lang": "zh-CN",
+  "id": "/",
+  "start_url": "/go/app",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#102c2b",
+  "background_color": "#0c2424",
+  "icons": [
+    {
+      "src": "/icon192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

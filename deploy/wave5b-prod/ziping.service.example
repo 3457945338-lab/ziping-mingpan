@@ -1,0 +1,35 @@
+# Wave 5B 生产环境 Systemd 非 root 加固服务单元模板
+# 部署路径示例：/etc/systemd/system/ziping.service
+
+[Unit]
+Description=Ziping Chart Web Service (Wave 5B Hardened)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ziping
+Group=ziping
+EnvironmentFile=/etc/ziping/ziping.env
+WorkingDirectory=/opt/ziping/server/app
+# 若在 Python 虚拟环境（venv）中安装 cryptography 等依赖，请将下面 ExecStart 与定时备份 cron 中的
+# /usr/bin/python3 同步替换为 venv 路径（例如 /opt/ziping/.venv/bin/python3）
+ExecStart=/usr/bin/python3 /opt/ziping/server/app/serve.py 8787
+Restart=on-failure
+RestartSec=3
+UMask=0027
+
+# 最小权限沙箱加固（除指定数据与日志目录外，整机文件系统只读）
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/ziping /var/log/ziping
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+LockPersonality=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target
