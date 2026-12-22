@@ -801,11 +801,10 @@ def _six_dim_birth(raw, *, person_id, role, default_gender, method=None):
     if timezone_name:
         birth["timezone"] = timezone_name
     t = str(raw.get("t", "")).strip()
-    if t:
-        if not _TIME_RE.match(t):
-            raise ValueError("time")
-        birth["_clock_text"] = t
-        birth["h"] = chart_method.parse_clock_hour(t)
+    if not t or not _TIME_RE.match(t):
+        raise ValueError("time")
+    birth["_clock_text"] = t
+    birth["h"] = chart_method.parse_clock_hour(t)
     if isinstance(raw.get("method"), dict):
         method = raw["method"]
     _validate_city_timezone(place, birth.get("timezone"), method)
@@ -1572,12 +1571,11 @@ class H(BaseHTTPRequestHandler):
             timezone_name = str(birth.get("timezone") or "").strip()
             if timezone_name:
                 payload["timezone"] = timezone_name
-            if birth.get("t"):
-                clock_time = str(birth["t"]).strip()
-                if not _TIME_RE.match(clock_time):
-                    raise ValueError("time")
-                payload["_clock_text"] = clock_time
-                payload["h"] = chart_method.parse_clock_hour(clock_time)
+            clock_time = str(birth.get("t") or "").strip()
+            if not clock_time or not _TIME_RE.match(clock_time):
+                raise ValueError("time")
+            payload["_clock_text"] = clock_time
+            payload["h"] = chart_method.parse_clock_hour(clock_time)
             method_value = req.get("method") or birth.get("method")
             _validate_city_timezone(place, payload.get("timezone"), method_value)
             payload = chart_method.attach_chart_method(payload, method_value)
@@ -1593,7 +1591,8 @@ class H(BaseHTTPRequestHandler):
             self._send(
                 400,
                 json.dumps(
-                    {"ok": False, "error": "Write a valid birth date and city."}
+                    {"ok": False, "error": "请填写完整的出生日期、出生时间（HH:MM）和出生地点。"},
+                    ensure_ascii=False,
                 ).encode("utf-8"),
                 "application/json; charset=utf-8",
             )
@@ -1644,12 +1643,11 @@ class H(BaseHTTPRequestHandler):
             timezone_name = str(birth.get("timezone") or "").strip()
             if timezone_name:
                 payload["timezone"] = timezone_name
-            if birth.get("t"):
-                clock_time = str(birth["t"]).strip()
-                if not _TIME_RE.match(clock_time):
-                    raise ValueError("time")
-                payload["_clock_text"] = clock_time
-                payload["h"] = chart_method.parse_clock_hour(clock_time)
+            clock_time = str(birth.get("t") or "").strip()
+            if not clock_time or not _TIME_RE.match(clock_time):
+                raise ValueError("time")
+            payload["_clock_text"] = clock_time
+            payload["h"] = chart_method.parse_clock_hour(clock_time)
             method_value = req.get("method") or birth.get("method")
             _validate_city_timezone(place, payload.get("timezone"), method_value)
             payload = chart_method.attach_chart_method(payload, method_value)
@@ -1665,7 +1663,10 @@ class H(BaseHTTPRequestHandler):
         except ValueError:
             self._send(
                 400,
-                json.dumps({"ok": False, "error": "Write a valid birth date and city."}).encode("utf-8"),
+                json.dumps(
+                    {"ok": False, "error": "请填写完整的出生日期、出生时间（HH:MM）和出生地点。"},
+                    ensure_ascii=False,
+                ).encode("utf-8"),
                 "application/json; charset=utf-8",
             )
         except Exception as exc:
@@ -1737,7 +1738,8 @@ class H(BaseHTTPRequestHandler):
             self._send(
                 400,
                 json.dumps(
-                    {"ok": False, "error": "Write valid birth dates and cities for both people."}
+                    {"ok": False, "error": "请完整填写双方的出生日期、出生时间（HH:MM）和出生地点。"},
+                    ensure_ascii=False,
                 ).encode("utf-8"),
                 "application/json; charset=utf-8",
             )

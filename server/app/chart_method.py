@@ -16,6 +16,7 @@ from typing import Any
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import ephem
+from citytable import OVERSEAS_TIMEZONES as _CITYTABLE_OVERSEAS_TIMEZONES
 
 
 METHOD_VERSION = "g8-06-v1"
@@ -77,6 +78,8 @@ LOCATION_TIMEZONES = {
     "约翰内斯堡": "Africa/Johannesburg",
     "圣保罗": "America/Sao_Paulo",
 }
+for _loc_name, _loc_tz in _CITYTABLE_OVERSEAS_TIMEZONES.items():
+    LOCATION_TIMEZONES.setdefault(_loc_name, _loc_tz)
 
 _TIME_BASES = {"clock_time", "solar_longitude", "true_solar"}
 _TIMEZONE_MODES = {"manual", "auto"}

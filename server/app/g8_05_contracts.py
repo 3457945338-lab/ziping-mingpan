@@ -147,9 +147,9 @@ def normalize_person(
     else:
         raise G805Error("性别参数无效。", code="invalid_request")
 
-    clock_text = str(raw.get("t") or "")
-    if clock_text and not TIME_RE.match(clock_text):
-        raise G805Error("出生时间无效。", code="invalid_request")
+    clock_text = str(raw.get("t") or "").strip()
+    if not clock_text or not TIME_RE.match(clock_text):
+        raise G805Error("请填写出生时间（HH:MM），八字须四柱齐全。", code="invalid_request")
     engine_birth: dict[str, Any] = {
         "id": person_id,
         "role": role,
@@ -160,9 +160,8 @@ def normalize_person(
         "地点": place,
         "timezone": timezone_name,
     }
-    if clock_text:
-        engine_birth["_clock_text"] = clock_text
-        engine_birth["h"] = chart_method.parse_clock_hour(clock_text)
+    engine_birth["_clock_text"] = clock_text
+    engine_birth["h"] = chart_method.parse_clock_hour(clock_text)
     if method["timezone_mode"] == "manual":
         offset = method.get("tz_offset_minutes")
         if offset is None:

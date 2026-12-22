@@ -170,19 +170,19 @@
           </div>
           <h2>你的出生信息</h2>
           <div class="form-grid">
-            <div class="field field--full"><label for="a-date">出生日期</label><input id="a-date" name="a-date" type="date" required></div>
-            <div class="field"><label for="a-time">出生时间</label><input id="a-time" name="a-time" type="time" required></div>
-            <div class="field"><label for="a-city">出生地</label><select id="a-city" name="a-city"><option value="">请选择出生地</option><option value="beijing">北京</option><option value="shanghai">上海</option><option value="guangzhou">广州</option><option value="shenzhen">深圳</option><option value="hangzhou">杭州</option><option value="chengdu">成都</option><option value="hong kong">香港</option><option value="taipei">台北</option><option value="tokyo">东京</option><option value="new york">纽约</option><option value="los angeles">洛杉矶</option><option value="london">伦敦</option><option value="sydney">悉尼</option></select></div>
-            <div class="field"><label for="a-timezone">出生时区</label><select id="a-timezone" name="a-timezone"><option value="Asia/Shanghai">中国标准时</option><option value="Asia/Hong_Kong">香港</option><option value="Asia/Taipei">台北</option><option value="Asia/Tokyo">东京</option><option value="America/New_York">纽约</option><option value="America/Los_Angeles">洛杉矶</option><option value="Europe/London">伦敦</option><option value="Australia/Sydney">悉尼</option></select></div>
+            <div class="field"><label for="a-date">出生日期（必填）</label><input id="a-date" name="a-date" type="date" required></div>
+            <div class="field"><label for="a-time">出生时间（必填）</label><input id="a-time" name="a-time" type="time" required></div>
+            <div class="field field--full field--city"><label for="a-city">出生地（必填）</label><input id="a-city-search" class="city-search" type="search" placeholder="输入搜索国内地级市或国外国家，如：哈尔滨、日本、美国西部" autocomplete="off" aria-label="筛选你的出生地"><select id="a-city" name="a-city" required><option value="">请选择出生地</option><option value="beijing">北京</option><option value="shanghai">上海</option><option value="guangzhou">广州</option><option value="shenzhen">深圳</option><option value="hangzhou">杭州</option><option value="chengdu">成都</option><option value="hong kong">香港</option><option value="taipei">台北</option><option value="tokyo">东京</option><option value="new york">纽约</option><option value="los angeles">洛杉矶</option><option value="london">伦敦</option><option value="sydney">悉尼</option></select><small class="city-match-hint" id="a-city-hint" aria-live="polite">含全国地级市/港澳台与全球国家（美/加/澳/俄/巴/墨/印尼按时区分区）</small></div>
+            <div class="field field--full"><label for="a-timezone">出生时区</label><select id="a-timezone" name="a-timezone"><option value="Asia/Shanghai">中国标准时</option><option value="Asia/Hong_Kong">香港</option><option value="Asia/Taipei">台北</option><option value="Asia/Tokyo">东京</option><option value="America/New_York">纽约</option><option value="America/Los_Angeles">洛杉矶</option><option value="Europe/London">伦敦</option><option value="Australia/Sydney">悉尼</option></select></div>
             <fieldset class="field field--full"><legend>性别</legend><div class="segmented gender-switch"><button type="button" data-gender="female" class="is-on">女</button><button type="button" data-gender="male">男</button></div></fieldset>
           </div>
           <div class="partner-fields" hidden>
             <h2>对方出生信息</h2>
             <div class="form-grid">
-              <div class="field field--full"><label for="b-date">对方出生日期</label><input id="b-date" name="b-date" type="date" required></div>
-              <div class="field"><label for="b-time">对方出生时间</label><input id="b-time" name="b-time" type="time" required></div>
-              <div class="field"><label for="b-city">对方出生地</label><select id="b-city" name="b-city"><option value="">请选择出生地</option><option value="shanghai">上海</option><option value="beijing">北京</option><option value="guangzhou">广州</option><option value="shenzhen">深圳</option><option value="hangzhou">杭州</option><option value="chengdu">成都</option><option value="hong kong">香港</option><option value="taipei">台北</option><option value="tokyo">东京</option><option value="new york">纽约</option><option value="los angeles">洛杉矶</option><option value="london">伦敦</option><option value="sydney">悉尼</option></select></div>
-              <div class="field"><label for="b-timezone">对方出生时区</label><select id="b-timezone" name="b-timezone"><option value="Asia/Shanghai">中国标准时</option><option value="Asia/Hong_Kong">香港</option><option value="Asia/Taipei">台北</option><option value="Asia/Tokyo">东京</option><option value="America/New_York">纽约</option><option value="America/Los_Angeles">洛杉矶</option><option value="Europe/London">伦敦</option><option value="Australia/Sydney">悉尼</option></select></div>
+              <div class="field"><label for="b-date">对方出生日期（必填）</label><input id="b-date" name="b-date" type="date"></div>
+              <div class="field"><label for="b-time">对方出生时间（必填）</label><input id="b-time" name="b-time" type="time"></div>
+              <div class="field field--full field--city"><label for="b-city">对方出生地（必填）</label><input id="b-city-search" class="city-search" type="search" placeholder="输入搜索国内地级市或国外国家，如：成都、法国、加拿大西部" autocomplete="off" aria-label="筛选对方出生地"><select id="b-city" name="b-city"><option value="">请选择出生地</option><option value="shanghai">上海</option><option value="beijing">北京</option><option value="guangzhou">广州</option><option value="shenzhen">深圳</option><option value="hangzhou">杭州</option><option value="chengdu">成都</option><option value="hong kong">香港</option><option value="taipei">台北</option><option value="tokyo">东京</option><option value="new york">纽约</option><option value="los angeles">洛杉矶</option><option value="london">伦敦</option><option value="sydney">悉尼</option></select><small class="city-match-hint" id="b-city-hint" aria-live="polite">含全国地级市/港澳台与全球国家（美/加/澳/俄/巴/墨/印尼按时区分区）</small></div>
+              <div class="field field--full"><label for="b-timezone">对方出生时区</label><select id="b-timezone" name="b-timezone"><option value="Asia/Shanghai">中国标准时</option><option value="Asia/Hong_Kong">香港</option><option value="Asia/Taipei">台北</option><option value="Asia/Tokyo">东京</option><option value="America/New_York">纽约</option><option value="America/Los_Angeles">洛杉矶</option><option value="Europe/London">伦敦</option><option value="Australia/Sydney">悉尼</option></select></div>
               <fieldset class="field field--full"><legend>对方性别</legend><div class="segmented gender-switch"><button type="button" data-partner-gender="male" class="is-on">男</button><button type="button" data-partner-gender="female">女</button></div></fieldset>
             </div>
           </div>
@@ -209,7 +209,7 @@
               </div>
             </div>
           </details>
-          <p class="form-note">时间未知时留空；依赖时柱的判断会相应减少。</p>
+          <p class="form-note">出生日期、出生时间与出生地点均为必填，确保年、月、日、时四柱齐全方可排盘。</p>
           <div class="form-actions"><button class="btn btn--primary btn--wide" type="submit">生成免费报告</button></div>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
@@ -389,6 +389,7 @@
 
 <footer class="g6c-footer"><div class="wrap"><span>子平命盘 · 13 维综合分析（传统文化研究与自我反思参考）</span><span>非医疗、法律、财务、婚恋决定或安全建议；未登录输入仅留当次会话。</span><a class="g6c-footer__link" href="/preview/g6c/privacy">隐私与免责声明</a></div></footer>
 <script type="module" src="/preview/g6a/assets/system.js"></script>
+<script src="/preview/g6c/locations.js"></script>
 <script type="module" src="/preview/g6c/g6c.js"></script>
 <script type="module" src="/preview/g6c/g8_01.js"></script>
 <script type="module" src="/preview/g6c/g8_05.js"></script>

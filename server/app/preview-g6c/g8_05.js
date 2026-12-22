@@ -177,13 +177,34 @@ function defaultMethod(timezone = "Asia/Shanghai") {
   };
 }
 
+const G805_EMPTY = {
+  a: {
+    d: "",
+    t: "",
+    c: "beijing",
+    timezone: "Asia/Shanghai",
+    gender: "female",
+  },
+  b: {
+    d: "",
+    t: "",
+    c: "shanghai",
+    timezone: "Asia/Shanghai",
+    gender: "male",
+  },
+};
+
 function normalizeBirth(value, fallback) {
-  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(String(value.d || ""))) {
+  if (
+    !value
+    || !/^\d{4}-\d{2}-\d{2}$/.test(String(value.d || ""))
+    || !/^([01]\d|2[0-3]):[0-5]\d$/.test(String(value.t || ""))
+  ) {
     return { ...fallback };
   }
   return {
     d: value.d,
-    t: value.t || "",
+    t: value.t,
     c: value.c || fallback.c,
     timezone: value.timezone || fallback.timezone,
     gender: value.gender || fallback.gender,
@@ -191,14 +212,18 @@ function normalizeBirth(value, fallback) {
 }
 
 function currentBirth() {
-  return normalizeBirth(readSession("g6c_birth"), G805_SAMPLES.a);
+  if (readSession("g6c_single_sample")) return { ...G805_EMPTY.a };
+  return normalizeBirth(readSession("g6c_birth"), G805_EMPTY.a);
 }
 
 function currentPair() {
+  if (readSession("g6c_pair_sample")) {
+    return { a: { ...G805_EMPTY.a }, b: { ...G805_EMPTY.b } };
+  }
   const pair = readSession("g6c_pair_birth");
   return {
-    a: normalizeBirth(pair?.a, G805_SAMPLES.a),
-    b: normalizeBirth(pair?.b, G805_SAMPLES.b),
+    a: normalizeBirth(pair?.a, G805_EMPTY.a),
+    b: normalizeBirth(pair?.b, G805_EMPTY.b),
   };
 }
 
@@ -288,63 +313,148 @@ function setBusy(button, busy, busyText) {
   }
 }
 
-function citySelect(value) {
-  const select = node("select");
-  G805_CITIES.forEach(([key, label]) => {
-    const option = node("option", "", `${label} · ${key.replaceAll("_", " ")}`);
-    option.value = key;
-    select.append(option);
+function g805LocationCatalog() {
+  const catalog = window.__G6C_LOCATIONS__;
+  if (!catalog) return null;
+  const groups = [
+    { group: "常用快捷", items: catalog.quick || [] },
+    ...(catalog.china || []),
+    ...(catalog.world || []),
+  ];
+  const cityToTz = {};
+  groups.forEach((sec) => {
+    sec.items.forEach(([val, _lbl, tz]) => {
+      if (val && tz) cityToTz[val] = tz;
+    });
   });
-  select.value = value || "beijing";
-  return select;
+  return { groups, cityToTz, timezones: catalog.timezones || [] };
+}
+
+function populateG805CityOptions(select, catalog, query = "", prefer = "beijing") {
+  if (!catalog) {
+    select.replaceChildren();
+    G805_CITIES.forEach(([key, label]) => {
+      const option = node("option", "", label);
+      option.value = key;
+      select.append(option);
+    });
+    select.value = prefer || "beijing";
+    return select.options.length;
+  }
+  const current = prefer ?? select.value ?? "beijing";
+  const tokens = String(query || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const compactQuery = tokens.join("").replace(/[（）()·\s]+/g, "");
+  const frag = document.createDocumentFragment();
+  const matched = [];
+  const seen = new Set();
+
+  catalog.groups.forEach((sec) => {
+    const picked = [];
+    sec.items.forEach(([val, label, tz, kw]) => {
+      if (!tokens.length) {
+        picked.push([val, label]);
+        return;
+      }
+      const hay = `${sec.group} ${label} ${val} ${kw || ""}`.toLowerCase();
+      const compactHay = hay.replace(/[（）()·\s]+/g, "");
+      if (!(tokens.every((t) => hay.includes(t)) || (compactQuery && compactHay.includes(compactQuery)))) return;
+      const key = `${label}|${tz}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      const norm = label.toLowerCase().replace(/[（）()·\s]+/g, "");
+      const score = norm === compactQuery || val.toLowerCase() === compactQuery
+        ? 4 : norm.startsWith(compactQuery) ? 3 : norm.includes(compactQuery) ? 2 : 1;
+      picked.push([val, label]);
+      matched.push({ val, score });
+    });
+    if (picked.length) {
+      const og = document.createElement("optgroup");
+      og.label = sec.group;
+      picked.forEach(([val, label]) => {
+        const opt = node("option", "", label);
+        opt.value = val;
+        og.append(opt);
+      });
+      frag.append(og);
+    }
+  });
+
+  if (!frag.childNodes.length) return 0;
+  select.replaceChildren(frag);
+  if (tokens.length) {
+    matched.sort((a, b) => b.score - a.score);
+    select.value = matched[0].val;
+    return matched.length;
+  }
+  const vals = new Set([...select.options].map((o) => o.value));
+  select.value = vals.has(current) ? current : "beijing";
+  return select.options.length;
 }
 
 function birthFields(birth, prefix) {
+  const catalog = g805LocationCatalog();
   const grid = node("div", "g805-form-grid");
-  const dateLabel = node("label", "g805-field", "出生日期");
+  const dateLabel = node("label", "g805-field", "出生日期（必填）");
   const date = node("input");
   date.type = "date";
-  date.value = birth.d;
+  date.value = birth.d || "";
   date.id = `g805-${prefix}-date`;
   date.required = true;
   dateLabel.append(date);
 
-  const timeLabel = node("label", "g805-field", "出生时间（可留空）");
+  const timeLabel = node("label", "g805-field", "出生时间（必填）");
   const time = node("input");
   time.type = "time";
   time.value = birth.t || "";
   time.id = `g805-${prefix}-time`;
+  time.required = true;
   timeLabel.append(time);
 
   const cityLabel = node("label", "g805-field", "出生地");
-  const city = citySelect(birth.c);
+  const search = node("input", "city-search");
+  search.type = "search";
+  search.id = `g805-${prefix}-city-search`;
+  search.placeholder = "搜国内地级市或国外国家，如：哈尔滨、日本、美国西部";
+  search.autocomplete = "off";
+  const city = node("select");
   city.id = `g805-${prefix}-city`;
-  cityLabel.append(city);
+  populateG805CityOptions(city, catalog, "", birth.c || "beijing");
+  append(cityLabel, search, city);
 
   const zoneLabel = node("label", "g805-field", "出生时区");
   const zone = node("select");
-  [
-    ["Asia/Shanghai", "中国标准时"],
-    ["Asia/Hong_Kong", "香港"],
-    ["Asia/Taipei", "台北"],
-    ["Asia/Tokyo", "东京"],
-    ["America/New_York", "纽约"],
-    ["America/Los_Angeles", "洛杉矶"],
-    ["Europe/London", "伦敦"],
-    ["Australia/Sydney", "悉尼"],
-  ].forEach(([key, label]) => {
-    const option = node("option", "", `${label} · ${key.replaceAll("_", " ")}`);
+  const tzList = catalog?.timezones?.length
+    ? catalog.timezones
+    : [
+        ["Asia/Shanghai", "UTC+08:00 · 中国标准时"],
+        ["Asia/Hong_Kong", "UTC+08:00 · 香港"],
+        ["Asia/Taipei", "UTC+08:00 · 台北"],
+        ["Asia/Tokyo", "UTC+09:00 · 日本（东京）"],
+        ["America/New_York", "UTC-05:00 · 美国东部（纽约）"],
+        ["America/Los_Angeles", "UTC-08:00 · 美国西部（洛杉矶）"],
+        ["Europe/London", "UTC+00:00 · 英国（伦敦）"],
+        ["Australia/Sydney", "UTC+10:00 · 澳大利亚东部（悉尼）"],
+      ];
+  tzList.forEach(([key, label]) => {
+    const option = node("option", "", label);
     option.value = key;
     zone.append(option);
   });
-  if (![...zone.options].some((option) => option.value === birth.timezone)) {
-    const option = node("option", "", birth.timezone.replaceAll("_", " "));
-    option.value = birth.timezone;
-    zone.append(option);
-  }
-  zone.value = birth.timezone;
+  zone.value = birth.timezone || "Asia/Shanghai";
   zone.id = `g805-${prefix}-timezone`;
   zoneLabel.append(zone);
+
+  const syncTz = () => {
+    const tz = catalog?.cityToTz?.[city.value];
+    if (tz && [...zone.options].some((o) => o.value === tz)) {
+      zone.value = tz;
+    }
+  };
+  city.addEventListener("change", syncTz);
+  search.addEventListener("input", () => {
+    const cnt = populateG805CityOptions(city, catalog, search.value, city.value);
+    if (search.value.trim() && cnt > 0) syncTz();
+  });
 
   append(grid, dateLabel, timeLabel, cityLabel, zoneLabel);
   return grid;
@@ -546,7 +656,7 @@ function renderRhythm(root) {
   append(
     formHead,
     node("h2", "", "查询当前命盘"),
-    node("p", "", "已自动带入当前浏览器里的单盘出生信息，也可以临时修改。"),
+    node("p", "", "请完整填写出生日期、出生时间与出生地点；若当前会话已排过真实单盘会自动带入。"),
   );
   form.append(formHead, birthFields(birth, "rhythm"));
 
@@ -569,10 +679,20 @@ function renderRhythm(root) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (G805.busy) return;
+    const inputBirth = readBirth("rhythm", birth.gender);
+    if (!inputBirth.d) {
+      setStatus(status, "请填写出生日期（公历年月日）。", true);
+      byId("g805-rhythm-date").focus();
+      return;
+    }
+    if (!inputBirth.t) {
+      setStatus(status, "请填写出生时间（八字须年、月、日、时四柱齐全）。", true);
+      byId("g805-rhythm-time").focus();
+      return;
+    }
     setStatus(status, "正在用精确节令重新计算…");
     setBusy(submit, true, "计算中…");
     try {
-      const inputBirth = readBirth("rhythm", birth.gender);
       const result = await requestJson("/api/g8-05/rhythm", {
         method: "POST",
         body: {
@@ -768,7 +888,7 @@ function renderPair(root) {
   append(
     head,
     node("h2", "", "双方出生信息"),
-    node("p", "", "有当前双盘时自动带入；没有时使用样例，可直接修改。"),
+    node("p", "", "请完整填写双方出生日期、出生时间与出生地点；若当前会话已排过真实双盘会自动带入。"),
   );
   form.append(head);
   ["a", "b"].forEach((prefix) => {
@@ -791,11 +911,21 @@ function renderPair(root) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (G805.busy) return;
+    const a = readBirth("pair-a", "female");
+    const b = readBirth("pair-b", "male");
+    if (!a.d || !a.t) {
+      setStatus(status, "请完整填写 A 方的出生日期与出生时间（八字须四柱齐全）。", true);
+      byId(!a.d ? "g805-pair-a-date" : "g805-pair-a-time").focus();
+      return;
+    }
+    if (!b.d || !b.t) {
+      setStatus(status, "请完整填写 B 方的出生日期与出生时间（八字须四柱齐全）。", true);
+      byId(!b.d ? "g805-pair-b-date" : "g805-pair-b-time").focus();
+      return;
+    }
     setStatus(status, "正在核对双方四柱与报告证据…");
     setBusy(submit, true, "核对中…");
     try {
-      const a = readBirth("pair-a", "female");
-      const b = readBirth("pair-b", "male");
       const result = await requestJson("/api/g8-05/pair-sync", {
         method: "POST",
         body: {

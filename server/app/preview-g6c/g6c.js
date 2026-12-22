@@ -775,6 +775,140 @@ const CITY_TIMEZONE = {
   sydney: "Australia/Sydney",
 };
 
+const LOCATION_CATALOG = window.__G6C_LOCATIONS__ || null;
+const LOCATION_GROUPS = (() => {
+  if (!LOCATION_CATALOG) return [];
+  const groups = [
+    { group: "常用快捷", items: LOCATION_CATALOG.quick || [] },
+    ...(LOCATION_CATALOG.china || []),
+    ...(LOCATION_CATALOG.world || []),
+  ];
+  groups.forEach((section) => {
+    section.items.forEach(([value, _label, tz]) => {
+      if (value && tz) {
+        CITY_TIMEZONE[value] = tz;
+        if (!TIMEZONE_CITY[tz]) TIMEZONE_CITY[tz] = value;
+      }
+    });
+  });
+  return groups;
+})();
+
+const LOCATION_DEFAULT_HINT =
+  "含全国地级市/港澳台与全球国家（美/加/澳/俄/巴/墨/印尼按时区分区）";
+
+function populateTimezoneSelect(prefix) {
+  const select = qs(`#${prefix}-timezone`);
+  if (!select || !LOCATION_CATALOG?.timezones?.length) return;
+  const current = select.value || "Asia/Shanghai";
+  select.innerHTML = LOCATION_CATALOG.timezones
+    .map(([value, label]) => `<option value="${esc(value)}">${esc(label)}</option>`)
+    .join("");
+  select.value = current;
+}
+
+function renderCityOptions(prefix, query = "", preferValue = null) {
+  const select = qs(`#${prefix}-city`);
+  const hint = qs(`#${prefix}-city-hint`);
+  if (!select || !LOCATION_GROUPS.length) return 0;
+  const current = preferValue ?? select.value ?? "";
+  const tokens = String(query || "")
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean);
+  const compactQuery = tokens.join("");
+
+  const html = [];
+  const matched = [];
+  const seenWhenSearching = new Set();
+
+  if (!tokens.length) {
+    html.push('<option value="">请选择出生地</option>');
+  }
+
+  LOCATION_GROUPS.forEach((section) => {
+    const picked = [];
+    section.items.forEach(([value, label, tz, keywords]) => {
+      if (!tokens.length) {
+        picked.push([value, label]);
+        return;
+      }
+      const haystack = `${section.group} ${label} ${value} ${keywords || ""}`.toLowerCase();
+      const compactHay = haystack.replace(/[（）()·\s]+/g, "");
+      const ok =
+        tokens.every((token) => haystack.includes(token)) ||
+        (compactQuery && compactHay.includes(compactQuery));
+      if (!ok) return;
+      const dedupKey = `${label}|${tz}`;
+      if (seenWhenSearching.has(dedupKey)) return;
+      seenWhenSearching.add(dedupKey);
+      const labelNorm = label.toLowerCase().replace(/[（）()·\s]+/g, "");
+      const queryNorm = compactQuery.replace(/[（）()·\s]+/g, "");
+      const score =
+        labelNorm === queryNorm || value.toLowerCase() === queryNorm
+          ? 4
+          : labelNorm.startsWith(queryNorm)
+            ? 3
+            : labelNorm.includes(queryNorm)
+              ? 2
+              : 1;
+      picked.push([value, label]);
+      matched.push({ value, label, score });
+    });
+    if (picked.length) {
+      html.push(
+        `<optgroup label="${esc(section.group)}">${picked
+          .map(([value, label]) => `<option value="${esc(value)}">${esc(label)}</option>`)
+          .join("")}</optgroup>`,
+      );
+    }
+  });
+
+  if (!html.length) {
+    if (hint) {
+      hint.textContent = "未找到匹配地名，请改搜省名、地级市或国家名（清空可恢复全部）";
+    }
+    return 0;
+  }
+
+  select.innerHTML = html.join("");
+  if (tokens.length) {
+    matched.sort((a, b) => b.score - a.score);
+    const chosen = matched[0];
+    select.value = chosen.value;
+    if (hint) {
+      hint.textContent = `已匹配 ${matched.length} 项，当前已选：${chosen.label}`;
+    }
+    return matched.length;
+  }
+
+  const values = new Set([...select.options].map((opt) => opt.value));
+  select.value = values.has(current) ? current : "";
+  if (hint) hint.textContent = LOCATION_DEFAULT_HINT;
+  return select.options.length;
+}
+
+function filterCityOptions(prefix) {
+  const input = qs(`#${prefix}-city-search`);
+  const query = input ? input.value : "";
+  const count = renderCityOptions(prefix, query);
+  if (query.trim() && count > 0) {
+    syncCityToTimezone(prefix);
+  }
+}
+
+function initLocationSelectors() {
+  ["a", "b"].forEach((prefix) => {
+    populateTimezoneSelect(prefix);
+    renderCityOptions(prefix, "", "");
+    const search = qs(`#${prefix}-city-search`);
+    if (search) {
+      search.addEventListener("input", () => filterCityOptions(prefix));
+    }
+  });
+}
+
 function setMethodPreset(preset) {
   state.methodPreset = preset;
   const custom = preset === "custom";
@@ -792,16 +926,41 @@ function selectCustomMethod() {
 }
 
 function syncCityToTimezone(prefix) {
-  const city = qs(`#${prefix}-city`).value;
+  const select = qs(`#${prefix}-city`);
+  const city = select.value;
   const timezone = CITY_TIMEZONE[city];
-  if (timezone) qs(`#${prefix}-timezone`).value = timezone;
+  if (timezone) {
+    const tzSelect = qs(`#${prefix}-timezone`);
+    if (tzSelect && [...tzSelect.options].some((opt) => opt.value === timezone)) {
+      tzSelect.value = timezone;
+    }
+  }
+  const hint = qs(`#${prefix}-city-hint`);
+  const search = qs(`#${prefix}-city-search`);
+  if (hint && (!search || !search.value.trim())) {
+    const label = select.selectedOptions?.[0]?.textContent || city;
+    hint.textContent = city ? `当前已选：${label}（已自动联动时区）` : LOCATION_DEFAULT_HINT;
+  }
   selectCustomMethod();
 }
 
 function syncTimezoneToCity(prefix) {
   const timezone = qs(`#${prefix}-timezone`).value;
+  const citySelect = qs(`#${prefix}-city`);
+  if (citySelect.value && CITY_TIMEZONE[citySelect.value] === timezone) {
+    selectCustomMethod();
+    return;
+  }
   const city = TIMEZONE_CITY[timezone];
-  if (city) qs(`#${prefix}-city`).value = city;
+  if (city) {
+    const search = qs(`#${prefix}-city-search`);
+    if (search && search.value.trim()) {
+      search.value = "";
+      renderCityOptions(prefix, "", city);
+    } else if ([...citySelect.options].some((opt) => opt.value === city)) {
+      citySelect.value = city;
+    }
+  }
   selectCustomMethod();
 }
 
@@ -2135,6 +2294,9 @@ function setMode(mode) {
     button.classList.toggle("is-on", button.dataset.mode === mode);
   });
   qs(".partner-fields").hidden = mode !== "pair";
+  qs("#b-date").required = mode === "pair";
+  qs("#b-time").required = mode === "pair";
+  qs("#b-city").required = mode === "pair";
   qs("#birth-form h2").textContent = mode === "pair" ? "你的出生信息" : "你的出生信息";
 }
 
@@ -2508,6 +2670,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+initLocationSelectors();
 setMode(routeView() === "pair" ? "pair" : "single");
 render().catch((error) => {
   const status = qs("#form-status");
