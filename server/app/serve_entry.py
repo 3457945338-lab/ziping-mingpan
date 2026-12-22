@@ -12,8 +12,10 @@ Everything else is handled by serve.H unchanged.
 from __future__ import annotations
 
 import os
+import re
 import sys
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 APP = Path(__file__).resolve().parent
 if str(APP) not in sys.path:
@@ -42,6 +44,11 @@ class EntryHandler(serve.H):
     def do_GET(self):
         path = self.path.partition("?")[0]
         if path in ("/", "/index.html", "/app", "/app/") or path.startswith("/go/"):
+            source = parse_qs(urlsplit(self.path).query).get("from", [""])[0]
+            if re.fullmatch(r"[A-Za-z0-9_-]{1,32}", source):
+                serve._log("ENTRY %s from=%s" % (path, source))
+            else:
+                serve._log("ENTRY %s" % path)
             if path in ("/", "/index.html"):
                 slug = "web"
             elif path.startswith("/app"):
