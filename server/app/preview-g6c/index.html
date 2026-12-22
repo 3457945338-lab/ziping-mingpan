@@ -159,7 +159,7 @@
       <div class="form-intro">
         <span class="app-kicker">出生信息</span>
         <h1 class="app-title">填写出生信息</h1>
-        <p class="app-lead">可以直接用样例试排，也可以换成自己的出生时间和地点。</p>
+        <p class="app-lead">请填写出生日期、出生时间和出生地点，生成自己的报告。</p>
         <div class="privacy-note"><strong>当次会话有效 · 文化参考声明</strong><span>输入只保存在当前浏览器会话，用于页面间流转；关闭会话后可清除。报告仅供文化研究与自我反思参考，详见 <a class="g6c-footer__link" href="/preview/g6c/privacy">隐私与免责声明</a>。</span></div>
       </div>
       <div class="form-side">
@@ -170,18 +170,18 @@
           </div>
           <h2>你的出生信息</h2>
           <div class="form-grid">
-            <div class="field field--full"><label for="a-date">出生日期</label><input id="a-date" name="a-date" type="date" value="1992-09-12" required></div>
-            <div class="field"><label for="a-time">出生时间</label><input id="a-time" name="a-time" type="time" value="10:00"></div>
-            <div class="field"><label for="a-city">出生地</label><select id="a-city" name="a-city"><option value="beijing">北京</option><option value="shanghai">上海</option><option value="guangzhou">广州</option><option value="shenzhen">深圳</option><option value="hangzhou">杭州</option><option value="chengdu">成都</option><option value="hong kong">香港</option><option value="taipei">台北</option><option value="tokyo">东京</option><option value="new york">纽约</option><option value="los angeles">洛杉矶</option><option value="london">伦敦</option><option value="sydney">悉尼</option></select></div>
+            <div class="field field--full"><label for="a-date">出生日期</label><input id="a-date" name="a-date" type="date" required></div>
+            <div class="field"><label for="a-time">出生时间</label><input id="a-time" name="a-time" type="time" required></div>
+            <div class="field"><label for="a-city">出生地</label><select id="a-city" name="a-city"><option value="">请选择出生地</option><option value="beijing">北京</option><option value="shanghai">上海</option><option value="guangzhou">广州</option><option value="shenzhen">深圳</option><option value="hangzhou">杭州</option><option value="chengdu">成都</option><option value="hong kong">香港</option><option value="taipei">台北</option><option value="tokyo">东京</option><option value="new york">纽约</option><option value="los angeles">洛杉矶</option><option value="london">伦敦</option><option value="sydney">悉尼</option></select></div>
             <div class="field"><label for="a-timezone">出生时区</label><select id="a-timezone" name="a-timezone"><option value="Asia/Shanghai">中国标准时</option><option value="Asia/Hong_Kong">香港</option><option value="Asia/Taipei">台北</option><option value="Asia/Tokyo">东京</option><option value="America/New_York">纽约</option><option value="America/Los_Angeles">洛杉矶</option><option value="Europe/London">伦敦</option><option value="Australia/Sydney">悉尼</option></select></div>
             <fieldset class="field field--full"><legend>性别</legend><div class="segmented gender-switch"><button type="button" data-gender="female" class="is-on">女</button><button type="button" data-gender="male">男</button></div></fieldset>
           </div>
           <div class="partner-fields" hidden>
             <h2>对方出生信息</h2>
             <div class="form-grid">
-              <div class="field field--full"><label for="b-date">对方出生日期</label><input id="b-date" name="b-date" type="date" value="1990-05-20"></div>
-              <div class="field"><label for="b-time">对方出生时间</label><input id="b-time" name="b-time" type="time" value="10:00"></div>
-              <div class="field"><label for="b-city">对方出生地</label><select id="b-city" name="b-city"><option value="shanghai">上海</option><option value="beijing">北京</option><option value="guangzhou">广州</option><option value="shenzhen">深圳</option><option value="hangzhou">杭州</option><option value="chengdu">成都</option><option value="hong kong">香港</option><option value="taipei">台北</option><option value="tokyo">东京</option><option value="new york">纽约</option><option value="los angeles">洛杉矶</option><option value="london">伦敦</option><option value="sydney">悉尼</option></select></div>
+              <div class="field field--full"><label for="b-date">对方出生日期</label><input id="b-date" name="b-date" type="date" required></div>
+              <div class="field"><label for="b-time">对方出生时间</label><input id="b-time" name="b-time" type="time" required></div>
+              <div class="field"><label for="b-city">对方出生地</label><select id="b-city" name="b-city"><option value="">请选择出生地</option><option value="shanghai">上海</option><option value="beijing">北京</option><option value="guangzhou">广州</option><option value="shenzhen">深圳</option><option value="hangzhou">杭州</option><option value="chengdu">成都</option><option value="hong kong">香港</option><option value="taipei">台北</option><option value="tokyo">东京</option><option value="new york">纽约</option><option value="los angeles">洛杉矶</option><option value="london">伦敦</option><option value="sydney">悉尼</option></select></div>
               <div class="field"><label for="b-timezone">对方出生时区</label><select id="b-timezone" name="b-timezone"><option value="Asia/Shanghai">中国标准时</option><option value="Asia/Hong_Kong">香港</option><option value="Asia/Taipei">台北</option><option value="Asia/Tokyo">东京</option><option value="America/New_York">纽约</option><option value="America/Los_Angeles">洛杉矶</option><option value="Europe/London">伦敦</option><option value="Australia/Sydney">悉尼</option></select></div>
               <fieldset class="field field--full"><legend>对方性别</legend><div class="segmented gender-switch"><button type="button" data-partner-gender="male" class="is-on">男</button><button type="button" data-partner-gender="female">女</button></div></fieldset>
             </div>
@@ -514,25 +514,12 @@
   }).observe(homeLabel, {childList:true});
 
   // Observe rendered outcomes, including failed exports. Never echo a private link.
-  let samplePending = false;
-  document.addEventListener("click", event => {
-    if (event.target.closest("[data-evidence-sample]")) {
-      samplePending = true;
-      notify("正在加载样例命盘…");
-    }
-  }, true);
   const updates = new MutationObserver(records => {
     for (const {target: node} of records) {
       if (!node.isConnected || node.closest("[hidden]")) continue;
       if (node.matches(".export-panel__status") && node.textContent) {
         const failed = node.dataset.state === "error";
         notify(failed ? "操作未完成，请查看面板提示" : node.textContent, failed);
-      } else if (samplePending && node.matches("#evidence-main") && !node.querySelector("#evidence-empty")) {
-        samplePending = false;
-        notify("样例命盘已加载，可查看解读依据");
-      } else if (samplePending && node.matches("#evidence-empty-status") && node.textContent.includes("失败")) {
-        samplePending = false;
-        notify("样例命盘加载失败，请重试", true);
       }
     }
   });

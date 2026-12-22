@@ -11,7 +11,7 @@
 
 ![Home page](docs/screenshot-home.png)
 
-Ziping Mingpan is an open-source learning tool for reading Four Pillars charts. Start with a sample chart — no real birth details needed — then inspect the facts, the rule behind a statement, and the classical source it points to.
+Ziping Mingpan is an open-source learning tool for reading Four Pillars charts. The home page shows a fixed sample chart for learning; a real chart requires birth date, time and place. Then inspect the facts, the rule behind a statement, and the classical source it points to.
 
 ## What it does
 

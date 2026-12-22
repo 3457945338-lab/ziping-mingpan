@@ -18,20 +18,6 @@ const AI_PROVIDER_MODELS = {
   deepseek: ["deepseek-chat", "deepseek-reasoner"],
 };
 
-const SAMPLE_A = {
-  d: "1992-09-12",
-  t: "10:00",
-  c: "beijing",
-  gender: "female",
-};
-
-const SAMPLE_B = {
-  d: "1990-05-20",
-  t: "10:00",
-  c: "shanghai",
-  gender: "male",
-};
-
 const DIMENSION_LABELS = {
   overview: "命格总览",
   personality: "性格与行为",
@@ -798,12 +784,6 @@ function setMethodPreset(preset) {
   qs("#method-summary").textContent = custom
     ? "自定义口径 · 将重排四柱与运程"
     : "当前默认 · 精确节气与时区";
-  if (!custom) {
-    qs("#a-city").value = "beijing";
-    qs("#a-timezone").value = "Asia/Shanghai";
-    qs("#b-city").value = "shanghai";
-    qs("#b-timezone").value = "Asia/Shanghai";
-  }
 }
 
 function selectCustomMethod() {
@@ -1591,12 +1571,10 @@ function renderEvidence() {
       </div>
       <article class="evidence-empty" id="evidence-empty">
         <h2>当前会话还没有可回查的命盘报告</h2>
-        <p>你可以直接加载一份真实样例命盘立即体验证据回查，或者去填写出生信息生成自己的报告。</p>
+        <p>请先填写出生信息生成自己的报告，再在这里逐条核对古籍原文与出处。</p>
         <div class="report-actions">
-          <button class="btn btn--primary" type="button" data-evidence-sample="single">加载样例命盘并查看证据</button>
-          <a class="btn btn--secondary" href="/preview/g6c/form" data-route="form">去填写出生信息</a>
+          <a class="btn btn--primary" href="/preview/g6c/form" data-route="form">去填写出生信息</a>
         </div>
-        <p class="form-status" id="evidence-empty-status" role="status" aria-live="polite"></p>
       </article>`;
     return;
   }
@@ -1652,61 +1630,12 @@ function hydrateCachedReports() {
   }
 }
 
-async function loadSampleEvidence(button) {
-  if (button.disabled) return;
-  button.disabled = true;
-  const status = qs("#evidence-empty-status");
-  if (status) status.textContent = "正在加载样例命盘并准备证据…";
-  try {
-    await loadSampleSingle();
-    history.replaceState({ view: "evidence" }, "", "/preview/g6c/evidence?mode=single");
-    renderEvidence();
-  } catch {
-    if (status) status.textContent = "样例命盘加载失败，请稍后再试或先去填写出生信息。";
-    button.disabled = false;
-  }
-}
-
-async function loadSampleSingle() {
-  setLoading(true, "正在读取真实样例命盘…");
-  try {
-    const [report, chart] = await Promise.all([
-      postJson("/api/report13", { birth: SAMPLE_A, lang: "zh" }),
-      postJson("/api/g6b/chart", { birth: SAMPLE_A }),
-    ]);
-    state.single = report;
-    state.chart = chart;
-    writeJson(KEYS.single, report);
-    writeJson(KEYS.chart, chart);
-    writeJson(KEYS.birth, SAMPLE_A);
-    writeJson(KEYS.mode, "single");
-    state.mode = "single";
-    await discardAiSession();
-  } finally {
-    setLoading(false);
-  }
-}
-
-async function loadSamplePair() {
-  setLoading(true, "正在读取真实样例双盘…");
-  try {
-    state.pair = await postJson("/api/pair13", { a: SAMPLE_A, b: SAMPLE_B, lang: "zh" });
-    writeJson(KEYS.pair, state.pair);
-    writeJson(KEYS.pairBirth, { a: SAMPLE_A, b: SAMPLE_B });
-    writeJson(KEYS.mode, "pair");
-    state.mode = "pair";
-    await discardAiSession();
-  } finally {
-    setLoading(false);
-  }
-}
-
 async function ensureSingle() {
-  if (state.single) return;
+  if (state.single) return true;
   state.single = readJson(KEYS.single);
   state.chart = readJson(KEYS.chart);
-  if (!state.single) await loadSampleSingle();
-  else if (!state.chart?.chart) {
+  if (!state.single) return false;
+  if (!state.chart?.chart) {
     const savedBirth = readJson(KEYS.birth) || {
       d: `${state.single.birth.y}-${String(state.single.birth.m).padStart(2, "0")}-${String(state.single.birth.d).padStart(2, "0")}`,
       t: state.single.birth.h ? `${String(state.single.birth.h).padStart(2, "0")}:00` : "",
@@ -1716,12 +1645,13 @@ async function ensureSingle() {
     state.chart = await postJson("/api/g6b/chart", { birth: savedBirth });
     writeJson(KEYS.chart, state.chart);
   }
+  return true;
 }
 
 async function ensurePair() {
-  if (state.pair) return;
+  if (state.pair) return true;
   state.pair = readJson(KEYS.pair);
-  if (!state.pair) await loadSamplePair();
+  return Boolean(state.pair);
 }
 
 function currentReport(mode) {
@@ -2239,9 +2169,29 @@ async function submitForm(event) {
     qs("#a-date").focus();
     return;
   }
+  if (!a.t) {
+    status.textContent = "请填写你的出生时间。";
+    qs("#a-time").focus();
+    return;
+  }
+  if (!a.c) {
+    status.textContent = "请选择你的出生地点。";
+    qs("#a-city").focus();
+    return;
+  }
   if (state.mode === "pair" && !b.d) {
     status.textContent = "请填写对方的出生日期。";
     qs("#b-date").focus();
+    return;
+  }
+  if (state.mode === "pair" && !b.t) {
+    status.textContent = "请填写对方的出生时间。";
+    qs("#b-time").focus();
+    return;
+  }
+  if (state.mode === "pair" && !b.c) {
+    status.textContent = "请选择对方的出生地点。";
+    qs("#b-city").focus();
     return;
   }
   status.textContent = "";
@@ -2425,10 +2375,16 @@ async function render() {
   setView(view);
   const params = new URLSearchParams(location.search);
   if (view === "single") {
-    await ensureSingle();
+    if (!(await ensureSingle())) {
+      navigate("form", "", true);
+      return;
+    }
     renderSingle(params.get("dim"));
   } else if (view === "pair") {
-    await ensurePair();
+    if (!(await ensurePair())) {
+      navigate("form", "", true);
+      return;
+    }
     renderPair(params.get("dim"));
   } else if (view === "evidence") {
     hydrateCachedReports();
@@ -2445,12 +2401,6 @@ async function render() {
 }
 
 document.addEventListener("click", (event) => {
-  const sampleEvidenceButton = event.target.closest("[data-evidence-sample]");
-  if (sampleEvidenceButton) {
-    event.preventDefault();
-    loadSampleEvidence(sampleEvidenceButton);
-    return;
-  }
   const citation = event.target.closest(".g8ai-citation");
   if (citation) {
     event.preventDefault();
