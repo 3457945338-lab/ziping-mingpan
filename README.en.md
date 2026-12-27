@@ -16,6 +16,8 @@ Ziping Mingpan is an open-source learning tool for reading Four Pillars charts. 
 ## What it does
 
 - Four Pillars charting: year, month, day and hour pillars, Ten Gods, hidden stems, Luck Cycles, annual/monthly cycles and solar-term data.
+- Global locations & true solar time: built-in catalog of **605** birthplaces (**389** prefecture-level and above cities across China, Hong Kong, Macau and Taiwan, plus **216** international country and regional timezone entries covering **220** timezones) with bilingual search.
+- Bilingual UI & reports (Simplified Chinese / English): automatically detects the browser language with a top-bar `EN / 中文` switcher across landing pages, chart forms, 13-topic single/two-chart reports and tools.
 - Single-chart and two-chart views.
 - Evidence: chart facts, rule references and classical Chinese source text. The bundled corpus currently has **4,732** curated segments and **405** citation cards.
 - Explanations across 13 topics, from chart overview and character to relationships, career, wealth, health, family and more.
@@ -76,9 +78,10 @@ This project is for learning about traditional culture. It is not medical, legal
 
 ## Status
 
+- `v0.1.2`: added site-wide English/Chinese auto-detection and `EN / 中文` toggle, expanded the birthplace catalog to **605** locations across **220** timezones, and enforced mandatory birth date, time and place across all entrypoints (including `/legacy` and tool pages).
 - `v0.1.1`: birth date, time and place are required for a chart; prefilled sample values and automatic sample-report loading are removed; the fixed home example is only a teaching sample.
 - `v0.1.0`: public runtime code, classical evidence corpus, deployment templates and backup tool.
-- Next: full regression tests and CI, further data releases, and more documentation. Suggestions are welcome in Discussions.
+- Next: full regression tests and CI, further data releases, and ongoing bilingual refinements. Suggestions are welcome in Discussions.
 
 ## Acknowledgements
 
