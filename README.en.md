@@ -9,9 +9,9 @@
 
 **Website** · [ziping.twocharts.app](https://ziping.twocharts.app/?from=gh-readme)　**Privacy** · [Privacy & disclaimer](https://ziping.twocharts.app/privacy)　**Community** · [Issues](https://github.com/3457945338-lab/ziping-mingpan/issues) · [Discussions](https://github.com/3457945338-lab/ziping-mingpan/discussions)
 
-![Home page](docs/screenshot-home.png)
+![Home page](docs/screenshot-home-en.png)
 
-Ziping Mingpan is an open-source learning tool for reading Four Pillars charts. The home page shows a fixed sample chart for learning; a real chart requires birth date, time and place. Then inspect the facts, the rule behind a statement, and the classical source it points to.
+Ziping Mingpan is an open-source learning tool for reading Four Pillars charts. The home page introduces a teaching sample chart, and the form includes an optional manual "Use Example Details" button for quick exploration; real charts always require solar birth date, local time and birthplace. Then inspect the facts, the rule behind a statement, and the classical source it points to.
 
 ## What it does
 
@@ -22,7 +22,7 @@ Ziping Mingpan is an open-source learning tool for reading Four Pillars charts. 
 - Evidence: chart facts, rule references and classical Chinese source text. The bundled corpus currently has **4,732** curated segments and **405** citation cards.
 - Explanations across 13 topics, from chart overview and character to relationships, career, wealth, health, family and more.
 - Report export and print.
-- Three ways in: direct website entry, channel landing pages (`/go/card`, `/go/poster`, `/go/app`) and a home-screen entry (`/app`). The former root page remains at `/legacy`.
+- Canonical entries & bookmarks: direct landing page `/`, canonical app routes `/app/` `/app/form` `/app/single` `/app/pair` `/app/evidence` `/app/tools/*` `/app/facts/` (keeping `/preview/g6c/*` compatible for older bookmarks), channel landing pages (`/go/<channel>`), and bilingual `/privacy`.
 - Runs locally: core charting and evidence reading need no cloud account.
 
 ## Run locally
@@ -78,6 +78,7 @@ This project is for learning about traditional culture. It is not medical, legal
 
 ## Status
 
+- `v0.1.3`: finished-product polish — single-step landing CTA to `/app/form`, canonical `/app/` routes (keeping `/preview/g6c/*` bookmarks working), full bilingual `/privacy` with international crisis resources, English document titles, Luck Cycle and Q&A drawer layout fixes, `/favicon.ico`, 1200×630 Open Graph cover, bilingual offline page, versioned static asset caching, optional manual "Use Example Details" button (never auto-prefilled), and retirement of public `/legacy` and personal email links.
 - `v0.1.2`: added site-wide English/Chinese auto-detection and `EN / 中文` toggle, expanded the birthplace catalog to **605** locations across **220** timezones, and enforced mandatory birth date, time and place across all entrypoints (including `/legacy` and tool pages).
 - `v0.1.1`: birth date, time and place are required for a chart; prefilled sample values and automatic sample-report loading are removed; the fixed home example is only a teaching sample.
 - `v0.1.0`: public runtime code, classical evidence corpus, deployment templates and backup tool.

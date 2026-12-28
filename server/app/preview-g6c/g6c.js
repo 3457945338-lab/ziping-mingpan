@@ -413,7 +413,7 @@ function aiCitations(payload) {
       <div>
         ${citations
           .map(
-            (item) => `
+            (item, index) => `
               <button
                 class="g8ai-citation"
                 type="button"
@@ -421,8 +421,8 @@ function aiCitations(payload) {
                 data-citation-id="${esc(item.id)}"
                 data-citation-dimension="${esc(item.dimension)}"
                 data-citation-side="${esc(item.side || "single")}"
-                aria-label="${tr("查看", "View ")}${item.kind === "evidence" ? tr("证据", "Evidence") : tr("正文", "Reading")}: ${esc(item.label)}">
-                ${item.kind === "evidence" ? tr("证据", "Source") : tr("正文", "Reading")} · ${esc(item.label)}
+                aria-label="${tr("查看", "View ")}${item.kind === "evidence" ? tr("证据", "Evidence") : tr("正文", "Reading")} ${index + 1}: ${esc(item.label)}" title="${esc(item.label)}">
+                ${item.kind === "evidence" ? tr("证据", "Source") : tr("正文", "Reading")} ${index + 1}
               </button>`,
           )
           .join("")}
@@ -446,12 +446,21 @@ function renderAiMessages() {
         )
         .join("")
     : `<article class="g7ai-message g7ai-message--assistant"><span>${tr("报告助手", "Report Assistant")}</span><p>${tr("可以问当前 13 维报告里的事实、规则依据或现实落点。会话只保存在服务器内存中。", 'Ask about facts, classical evidence, or practical steps in this 13-dimension report. Example: "What should I focus on in my career?"')}</p></article>`;
-  root.scrollTop = root.scrollHeight;
   const body = root.closest(".g8ai-body");
   if (body) {
+    const last = root.lastElementChild;
+    const start = last.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop;
+    const jump = qs("#answer-start");
+    jump.hidden = !state.ai.messages.length || last.offsetHeight + 20 <= body.clientHeight;
+    jump.textContent = tr("从头读", "↑ Start");
+    const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    jump.setAttribute("aria-label", tr("从最新回答开头阅读", "Read the latest reply from the start"));
+    jump.onclick = () => body.scrollTo({
+      top: last.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 8, behavior,
+    });
     body.scrollTo({
-      top: state.ai.messages.length ? body.scrollHeight : 0,
-      behavior: "auto",
+      top: state.ai.messages.length ? (innerWidth <= 480 ? body.scrollHeight : Math.max(0, start - 10)) : 0,
+      behavior: state.ai.messages.length ? behavior : "instant",
     });
   }
 }
@@ -469,7 +478,7 @@ async function discardAiSession({ clearKey = false } = {}) {
   state.ai.lastQuestion = "";
   setAiBusy(false);
   aiStatus("");
-  qs("#g7ai-usage").textContent = "等待建立会话";
+  qs("#g7ai-usage").textContent = tr("等待建立会话", "Ready to start");
   if (clearKey) clearAiKey(true);
   renderAiMessages();
   if (!sessionId) return;
@@ -519,13 +528,13 @@ async function ensureAiSession(mode) {
   }
   await discardAiSession({ clearKey: false });
   const report = mode === "pair" ? state.pair : state.single;
-  if (!report) throw new Error("当前报告还没有生成。");
+  if (!report) throw new Error(tr("当前报告还没有生成。", "Generate a report first."));
   if (state.ai.channel === "byok") {
     if (!state.ai.consent) {
-      throw new Error("首次启用用户自带模型前，请先阅读并确认隐私说明。");
+      throw new Error(tr("首次启用用户自带模型前，请先阅读并确认隐私说明。", "Review and accept the privacy notice before using your own model."));
     }
     state.ai.key = qs("#g8ai-key").value.trim();
-    if (!state.ai.key) throw new Error("请先填写用户自带模型的 API Key。");
+    if (!state.ai.key) throw new Error(tr("请先填写用户自带模型的 API Key。", "Enter your model provider’s API key first."));
     sessionStorage.setItem(KEYS.aiKey, state.ai.key);
   }
   const payload = await postAiJson("/api/g8-03/session", {
@@ -542,11 +551,7 @@ async function ensureAiSession(mode) {
   state.ai.sessionId = payload.session_id;
   state.ai.mode = mode;
   state.ai.identity = identity;
-  qs("#g7ai-usage").textContent = `${payload.provider_label} · ${
-    payload.channel === "byok"
-      ? "模型费用由供应商账户结算"
-      : `今日剩余 ${payload.usage?.daily_remaining ?? 30} 轮`
-  }`;
+  qs("#g7ai-usage").textContent = tr("会话已建立", "Session ready");
 }
 
 async function openAiDrawer(mode) {
@@ -555,21 +560,30 @@ async function openAiDrawer(mode) {
   aiPanelOpen(true);
   aiStatus("");
   await loadAiPolicy();
-  try {
-    await ensureAiSession(mode);
-  } catch (error) {
-    aiStatus(`连续追问不可用：${error.message}`);
-  }
+  // A preview of the drawer must not consume a server session.
+  if (!state.ai.sessionId) qs("#g7ai-usage").textContent = tr("发送问题后开始会话", "Send a question to start.");
 }
 
+window.addEventListener("pagehide", () => {
+  const id = state.ai.sessionId;
+  if (!id) return;
+  state.ai.sessionId = null;
+  fetch("/api/g8-03/clear", {
+    method: "POST", keepalive: true, headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({session_id: id}),
+  }).catch(() => {}); // Server expiration still applies if offline.
+});
+
+let startingQuestion = false;
 async function askAi(question, regenerate = false) {
-  if (state.ai.busy) return;
+  if (state.ai.busy || startingQuestion) return;
   const mode = state.mode === "pair" ? "pair" : "single";
   const text = question.trim();
   if (!regenerate && !text) return;
   aiStatus("");
   let placeholderAdded = false;
   try {
+    startingQuestion = true;
     await ensureAiSession(mode);
     if (!regenerate) {
       state.ai.lastQuestion = text;
@@ -577,7 +591,7 @@ async function askAi(question, regenerate = false) {
       qs("#g7ai-question").value = "";
     }
     setAiBusy(true);
-    appendAiMessage("assistant", "正在核对当前报告的字段、正文段落和证据……");
+    appendAiMessage("assistant", tr("正在核对报告与证据……", "Checking the report and citations…"));
     placeholderAdded = true;
     const payload = await postAiJson(
       "/api/g8-03/ask",
@@ -601,8 +615,13 @@ async function askAi(question, regenerate = false) {
     qs("#g7ai-usage").textContent = aiUsageText(payload);
   } catch (error) {
     if (placeholderAdded) state.ai.messages.pop();
-    appendAiMessage("assistant", `回答失败：${error.message}`);
-    aiStatus(error.message);
+    const reason = error.status === 429 && !state.ai.sessionId
+      ? tr("当前网络的问答会话已满。请在仍打开的旧页面中清空自己的会话，或稍后再试。仍可阅读和下载报告。",
+           "This network has reached its session limit. Clear your own session in an earlier tab or try later. Reading and downloads are still available.")
+      : error.message;
+    if (!regenerate) qs("#g7ai-question").value = text;
+    appendAiMessage("assistant", tr("回答失败：", "Unable to reply: ") + reason);
+    aiStatus(tr("问题已保留，可重试。", "Question retained. Try again."));
     if (
       error.status === 410 ||
       error.code === "session_not_found"
@@ -610,6 +629,7 @@ async function askAi(question, regenerate = false) {
       await discardAiSession({ clearKey: false });
     }
   } finally {
+    startingQuestion = false;
     setAiBusy(false);
   }
 }
@@ -688,7 +708,14 @@ function setView(view) {
   });
   document.documentElement.hidden = false;
   document.documentElement.dataset.view = view;
-  document.title = {
+  const english = {
+    home: "Four Pillars", form: "Birth Details", single: "Single Chart",
+    pair: "Two-Chart Report", evidence: "Classical Evidence",
+    tools: location.pathname.endsWith("/rhythm") ? "Solar Term Rhythm" :
+      location.pathname.endsWith("/pair-sync") ? "Two-Chart Sync" : "Tools",
+    academy: "Ziping Academy",
+  };
+  document.title = isEn() ? (english[view] || "Four Pillars") + " · Ziping Mingpan" : {
     home: "子平命盘 · 十三维综合报告",
     form: "出生信息 · 子平命盘",
     single: "单盘报告 · 子平命盘",
@@ -1157,7 +1184,9 @@ function evidenceCards(items, defaultSide = "single", dimension = "") {
               "这条古籍线索提示一种可能的结构，是否成立还要结合整盘与其他证据。",
               "This classical cue highlights a conditional structural pattern to verify against the full chart.",
             );
-          const readableInterpretationText = en ? readableInterpretation : displayText(readableInterpretation);
+          const readableInterpretationText = en
+            ? readableInterpretation.replace(/\s*\(R-[单双]-[^)]+\)/g, "")
+            : displayText(readableInterpretation);
           const sourceWork = en
             ? String(item.source_work_en || item.source_work || item.source || "").trim()
             : String(item.source_work || item.source || "").trim();
@@ -1534,7 +1563,7 @@ function renderLuck(report) {
     report.method?.luck_start === "exact_jie_minutes";
   const age = report.method_changes?.selected_luck_start_age ?? (exact ? null : 3);
   if (!Number.isFinite(age)) {
-    root.textContent = "未返回起运年龄 · " + luck.join(" ");
+    root.textContent = tr("未返回起运年龄 · ", "Start age unavailable · ") + luck.join(" ");
     return;
   }
   const en = isEn();
@@ -1616,7 +1645,7 @@ function sampleBanner(mode) {
   return `
     <div class="sample-banner" role="note" data-sample-banner="${mode}">
       <div>
-        <strong>${tr("当前为演示样例（仅供功能预览，非本人命盘）", "Demo Sample Chart (Preview Only — Not Your Birth Chart)")}</strong>
+        <strong>${tr("演示样例 · 非本人命盘", "Example chart · Not your birth details")}</strong>
         <span>${tr("排盘须填写完整公历出生日期与出生时间，确保四柱齐全。", "Enter your solar birth date, birth time, and birthplace to generate all four pillars.")}</span>
       </div>
       <a class="btn btn--primary" href="/preview/g6c/form" data-route="form">${tr("填写我的真实生辰", "Enter My Birth Info")}</a>
@@ -1647,7 +1676,7 @@ function renderSingle(dimKey) {
         <h1>${esc(item.label)}</h1>
         <p>${tr(`本维共 ${claims.length} 个正文段；每一段保留命盘事实、规则依据或编辑边界。`, `${claims.length} structured sections in this dimension — each grounded in chart facts, classical rules, or clear boundaries.`)}</p>
         <div class="report-actions">
-          <a class="btn btn--primary" href="/preview/g6b/">${tr("打开完整命盘事实图", "Open Chart Fact Map")}</a>
+          <a class="btn btn--primary" href="/preview/g6b/">${tr("打开完整命盘事实图", "Chart Fact Map (Chinese)")}</a>
           <button class="btn btn--secondary" type="button" data-open-ai="single">${tr("连续追问", "Follow-up Q&A")}</button>
           <button class="btn btn--secondary" type="button" data-g801-save="single">${window.__G801_LOGGED_IN__ ? tr("保存当前报告", "Save Report") : tr("登录后保存到云端", "Sign In to Save")}</button>
           <a class="btn btn--secondary" href="${evidenceLink("single", selected, "")}" data-route="evidence">${tr("查看本维证据", "View Citations")}</a>
@@ -1859,10 +1888,12 @@ function renderEvidence() {
       </div>
       <article class="evidence-empty" id="evidence-empty">
         <h2>${tr("当前会话还没有可回查的命盘报告", "No Chart Report in This Session Yet")}</h2>
-        <p>${tr("请先填写出生信息生成自己的报告，再在这里逐条核对古籍原文与出处。", "Enter your birth details to generate your report first, then verify classical citations here.")}</p>
+        <p>${tr("你可以点击下方按钮加载一份示例命盘体验证据回查，或者去填写出生信息生成自己的报告。", "Explore citations with an example chart, or enter your birth details to generate your own.")}</p>
         <div class="report-actions">
-          <a class="btn btn--primary" href="/preview/g6c/form" data-route="form">${tr("去填写出生信息", "Enter Birth Info")}</a>
+          <button class="btn btn--primary" type="button" data-evidence-sample="single">${tr("加载示例命盘并查看证据", "Explore Example Citations")}</button>
+          <a class="btn btn--secondary" href="/preview/g6c/form" data-route="form">${tr("去填写出生信息", "Enter Birth Info")}</a>
         </div>
+        <p class="form-status" id="evidence-empty-status" role="status" aria-live="polite"></p>
       </article>`;
     return;
   }
@@ -1922,19 +1953,19 @@ async function loadSampleEvidence(button) {
   if (button.disabled) return;
   button.disabled = true;
   const status = qs("#evidence-empty-status");
-  if (status) status.textContent = "正在加载样例命盘并准备证据…";
+  if (status) status.textContent = tr("正在加载示例命盘并准备证据…", "Loading the example and its sources…");
   try {
     await loadSampleSingle();
     history.replaceState({ view: "evidence" }, "", "/preview/g6c/evidence?mode=single");
     renderEvidence();
   } catch {
-    if (status) status.textContent = "样例命盘加载失败，请稍后再试或先去填写出生信息。";
+    if (status) status.textContent = tr("示例命盘加载失败，请稍后再试或先去填写出生信息。", "Could not load the example. Try again or enter birth details.");
     button.disabled = false;
   }
 }
 
 async function loadSampleSingle() {
-  setLoading(true, tr("正在读取真实样例命盘…", "Loading demo sample chart..."));
+  setLoading(true, tr("正在读取示例命盘…", "Loading example chart..."));
   try {
     const [report, chart] = await Promise.all([
       postJson("/api/report13", { birth: SAMPLE_A, lang: currentLang() }),
@@ -1955,7 +1986,7 @@ async function loadSampleSingle() {
 }
 
 async function loadSamplePair() {
-  setLoading(true, tr("正在读取真实样例双盘…", "Loading demo pair chart..."));
+  setLoading(true, tr("正在读取示例双盘…", "Loading example pair..."));
   try {
     state.pair = await postJson("/api/pair13", { a: SAMPLE_A, b: SAMPLE_B, lang: currentLang() });
     writeJson(KEYS.pair, state.pair);
@@ -2090,7 +2121,7 @@ async function responseError(response) {
 
 async function requestReportHtml(mode) {
   const report = currentReport(mode);
-  if (!report) throw new Error("当前报告还没有生成。");
+  if (!report) throw new Error(tr("当前报告还没有生成。", "Generate a report first."));
   const response = await fetch("/api/export/report", {
     method: "POST",
     headers: { "Content-Type": "application/json; charset=utf-8" },
@@ -2357,7 +2388,7 @@ function drawPersonPanel(ctx, report, bazi, label, x, y, width, height) {
 
 function downloadChartPng(mode) {
   const report = currentReport(mode);
-  if (!report) return Promise.reject(new Error("当前报告还没有生成。"));
+  if (!report) return Promise.reject(new Error(tr("当前报告还没有生成。", "Generate a report first.")));
   const canvas = document.createElement("canvas");
   canvas.width = 1600;
   canvas.height = 1000;
@@ -2561,7 +2592,7 @@ function fillSampleBirth() {
   }
   const status = qs("#form-status");
   if (status) {
-    status.textContent = "已填入演示样例（非本人真实生辰），可直接修改或点击生成免费报告。";
+    status.textContent = tr("已填入示例生辰，可修改后生成报告。", "Example details added. Edit them or generate a report.");
   }
 }
 
@@ -2687,7 +2718,7 @@ function reportBirthToForm(birth, timezone = "Asia/Shanghai") {
         Number.isInteger(birth?.d))
     )
   ) {
-    throw new Error("请先生成单盘或双盘报告后再保存。");
+    throw new Error(tr("请先生成单盘或双盘报告后再保存。", "Generate a single or paired report before saving."));
   }
   const date =
     typeof birth?.d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(birth.d)
@@ -2725,7 +2756,7 @@ function hasCurrentReport(mode) {
 
 function currentCloudPayload(mode) {
   if (!hasCurrentReport(mode)) {
-    throw new Error("请先生成单盘或双盘报告后再保存。");
+    throw new Error(tr("请先生成单盘或双盘报告后再保存。", "Generate a single or paired report before saving."));
   }
   if (mode === "single") {
     const saved =
@@ -2925,7 +2956,7 @@ qs("#g8ai-key").addEventListener("input", () => {
 qs("#g8ai-clear-key").addEventListener("click", async () => {
   await discardAiSession({ clearKey: false });
   clearAiKey(true);
-  aiStatus("页面内 Key 已清空，当前使用本地证据引擎。");
+  aiStatus(tr("页面内 Key 已清空，当前使用本地证据引擎。", "Key cleared. Using local evidence."));
 });
 qs("#g8ai-consent").addEventListener("change", () => {
   qs("#g8ai-consent-confirm").disabled =
@@ -2936,7 +2967,7 @@ qs("#g8ai-consent-confirm").addEventListener("click", () => {
   state.ai.consent = true;
   sessionStorage.setItem(KEYS.aiConsent, "1");
   syncAiControls();
-  aiStatus("隐私说明已确认。请填写你自己的官方模型 Key。");
+  aiStatus(tr("隐私说明已确认。请填写你自己的官方模型 Key。", "Privacy notice accepted. Enter your own provider key."));
   qs("#g8ai-key").focus({ preventScroll: true });
 });
 qs("#g7ai-question").addEventListener("keydown", (event) => {

@@ -151,7 +151,7 @@
     if (logo) {
       setHtml(logo, '<span class="mark mark--initial" aria-hidden="true">子</span>Ziping Mingpan');
     }
-    setText(document.querySelector(".legacy-link"), "Legacy");
+    setText(document.querySelector(".skip-link"), "Skip to main content");
     setText(document.querySelector('.nav__link[data-route="home"]'), "Home");
     setText(document.querySelector('.nav__link[data-route="single"]'), "Single");
     setText(document.querySelector('.nav__link[data-route="pair"]'), "Pair");
@@ -174,11 +174,11 @@
     setText(document.querySelector(".home-thesis"), "A chart is not only about romance — it maps a whole way of living.");
     setText(document.querySelector(".home-lead"), "Calculate your Four Pillars from birth time to read career, relationships, and life rhythms. Every reading links back to chart facts and classical Chinese sources.");
     setText(document.querySelector('.home-actions a[data-route="form"]'), "Start Free Chart");
-    setText(document.querySelector('.home-actions a[href="/preview/g6b/"]'), "View Chart Fact Map");
+    setText(document.querySelector('.home-actions a[href="/preview/g6b/"]'), "Chart Fact Map (Chinese)");
     const factDds = document.querySelectorAll(".home-facts dd");
     setText(factDds[0], "Life Dimensions");
-    setText(factDds[1], "Reading Sections");
-    setText(factDds[2], "Classical Citations");
+    setText(factDds[1], "Reading Sections (Chinese edition)");
+    setText(factDds[2], "Rule References (Chinese edition)");
     setText(document.querySelector(".home-proof"), "Free Single & Two-Chart Reports · Cultural Study Only");
 
     // Home sample plate
@@ -283,7 +283,7 @@
     }
     setText(document.querySelector(".form-note"), "Birth date, birth time, and birthplace are all required so all four pillars (Year, Month, Day, Hour) are calculated accurately.");
     setText(document.querySelector('#birth-form button[type="submit"]'), "Generate Free Report");
-    setText(document.querySelector("#fill-sample-birth"), "Fill Demo Sample");
+    setText(document.querySelector("#fill-sample-birth"), "Use Example Details");
 
     // Report rail kickers & back links
     setText(document.querySelector('[data-view="single"] .report-rail .app-kicker'), "Single · 13 Dims");
@@ -328,7 +328,7 @@
       setText(firstMsgP, 'Ask about facts, classical evidence, or practical steps in this 13-dimension report. Example: "What should I focus on in my career?"');
     }
     setText(document.querySelector('label[for="g7ai-question"]'), "Ask a Follow-up");
-    setAttr(document.querySelector("#g7ai-question"), "placeholder", "Ask a question grounded in this report");
+    setAttr(document.querySelector("#g7ai-question"), "placeholder", "Ask about your report");
     setText(document.querySelector("#g7ai-send"), "Send");
     setText(document.querySelector("#g7ai-regenerate"), "Regenerate");
     setText(document.querySelector("#g7ai-clear"), "Clear Session & Key");
@@ -351,7 +351,7 @@
     const footerSpans = document.querySelectorAll(".g6c-footer .wrap > span");
     setText(footerSpans[0], "Ziping Mingpan · 13-Dimension Four Pillars Analysis (Cultural Study & Reflection)");
     setText(footerSpans[1], "Not medical, legal, financial, relationship, or safety advice. Unsigned inputs stay in this browser session only.");
-    setText(document.querySelector(".g6c-footer__link"), "Privacy & Disclaimer");
+    document.querySelectorAll(".g6c-footer__link").forEach(link => setText(link, "Privacy & Disclaimer"));
   }
 
   function placeLabel(value) {
@@ -408,6 +408,11 @@
     setLang(lang, silent = false) {
       const next = String(lang || "").toLowerCase().startsWith("en") ? "en" : "zh";
       currentLang = next;
+      const url = new URL(location.href);
+      if (url.searchParams.has("lang")) {
+        url.searchParams.set("lang", next);
+        history.replaceState(history.state, "", url);
+      }
       try { localStorage.setItem(STORAGE_KEY, next); } catch {}
       applyStaticI18n();
       if (!silent) {

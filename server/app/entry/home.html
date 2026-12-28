@@ -1,11 +1,39 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>子平命盘 · 从四柱读起</title><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon192.png"><link rel="icon" href="/icon192.png"><meta name="theme-color" content="#102c2b">
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>子平命盘 · 四柱排盘与解读</title>
+<meta name="theme-color" content="#102a29"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon192.png"><link rel="icon" href="/icon192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="子平命盘 · Ziping Four Pillars">
+<meta property="og:description" content="从生辰到命盘，逐条回查古籍。Explore your Four Pillars and trace readings to classical sources.">
+<meta property="og:url" content="@@ORIGIN@@/">
+<meta property="og:image" content="@@COVER@@">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="子平命盘 · Ziping Four Pillars">
+<meta name="twitter:description" content="Explore 13 dimensions of your chart with classical sources.">
+<meta name="twitter:image" content="@@COVER@@">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0c2424;color:#f7efdc;font:16px/1.65 "Microsoft YaHei",sans-serif}main{max-width:810px;margin:auto;padding:clamp(18px,5vw,44px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding-bottom:18px;border-bottom:1px solid #40605a}a{color:inherit;text-underline-offset:5px}small,footer,p{color:#b8d1c9}h1,h2,b{font-family:KaiTi,STKaiti,serif;font-weight:400}b{font-size:25px;letter-spacing:3px}h1{font-size:clamp(30px,6vw,50px);line-height:1.3;margin:26px 0 12px}p{margin:8px 0 22px}section{background:#f8f1df;color:#173433;border-radius:16px;padding:20px;margin:24px 0}section p{color:#405954;font-size:14px;margin-bottom:0}.chart{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}.chart div{border-right:1px solid #d8cbb5}.chart div:last-child{border:none}.chart span{font:32px/1.2 KaiTi,serif;display:block}.chart i{color:#aa3424;font-style:normal}strong{color:#a33528}.action,button{border:1px solid #63887c;padding:12px 14px;border-radius:9px;text-align:center;text-decoration:none;flex:1;min-width:118px;cursor:pointer;background:transparent;color:inherit;font:inherit}.main{background:#ecca8e;color:#102b27;border-color:#ecca8e;font-weight:bold}.hdr-right{display:flex;align-items:center;gap:10px}.lang-btn{flex:none;min-width:54px;padding:6px 12px;font-size:13px;font-weight:600;color:#ecca8e;border-color:#63887c}summary{padding:14px 0;color:#ecca8e;cursor:pointer}details{margin-top:12px}footer{border-top:1px solid #40605a;padding-top:15px;font-size:13px}footer a{padding:9px 0}a:focus-visible,button:focus-visible{outline:3px solid #efac55} [hidden]{display:none}
-</style></head><body><main><header><b id="brand">子平命盘</b><div class="hdr-right"><small id="channel">@@CHANNEL@@</small><button class="lang-btn" id="entry-lang" type="button" aria-label="Switch language">EN</button></div></header>
-<h1 id="hero-title">看懂八字，先找日主</h1><p id="hero-lead">先看一张示例盘，了解日主；正式排盘需填写出生日期、时间和地点。</p>
-<section><div class="chart"><div><em class="pl">年柱</em><span>壬<br>申</span></div><div><em class="pl">月柱</em><span>乙<br>巳</span></div><div><em class="pl">日柱</em><span><i>甲</i><br>申</span></div><div><em class="pl">时柱</em><span>甲<br>子</span></div></div><p id="sample-note">日柱是甲申。上面的天干 <strong>甲</strong> 就是日主。月干乙与甲同属木，阴阳不同，称为劫财。</p></section>
-<div class="row"><a class="action main" id="cta-app" href="/preview/g6c/">进入新版</a><a class="action" id="cta-form" href="/preview/g6c/form">开始排盘</a></div>
-<details id="install"><summary id="install-sum">如何添加到手机主屏？</summary><p id="install-body">iPhone 请用 Safari 打开，轻点分享，再选“添加到主屏幕”。安卓请在浏览器菜单中选择“安装应用”或“添加到主屏幕”。如果没有该选项，可收藏网页继续使用。排盘需要连接服务。</p><button hidden id="add">添加到主屏</button></details>
-<footer><a id="f-privacy" href="/privacy">隐私说明</a><a id="f-legacy" href="/preview/g6a/">旧版演示</a><a id="f-gh" href="https://github.com/3457945338-lab/ziping-mingpan" rel="noopener">GitHub 开源</a><span id="f-note">传统文化学习参考</span></footer>
+*{box-sizing:border-box}body{margin:0;background:#102a29;color:#fbf3df;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{width:min(1120px,90%);margin:auto}header,footer,.brand,.actions{display:flex;align-items:center;gap:14px}header,footer{justify-content:space-between;padding:22px 0;border-bottom:1px solid #41605b}.brand{font:26px KaiTi,serif;letter-spacing:.06em;gap:10px}.brand img{width:42px}a{color:inherit;text-underline-offset:5px}button,.cta,summary{cursor:pointer;font:inherit}button,.cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 18px;border:1px solid #74968a;border-radius:9px;background:transparent;text-decoration:none;color:inherit}.cta{background:#f3ce90;color:#153330;border-color:#f3ce90;font-weight:650}button:hover,a:hover{filter:brightness(1.12)}:focus-visible{outline:3px solid #f59950;outline-offset:3px}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:clamp(32px,7vw,95px) 0}h1{font:clamp(36px,4.3vw,62px)/1.18 KaiTi,Georgia,serif;margin:16px 0}p{color:#c7dbd1;margin:12px 0 24px}.cap{color:#edc889;letter-spacing:.12em;font-size:13px}.actions{flex-wrap:wrap;gap:10px}.note,footer{font-size:14px;color:#b6d0c6}.note{margin:16px 0 0}
+article{background:#f6f0e0;color:#143d35;border-radius:16px;padding:clamp(15px,3vw,34px);box-shadow:0 16px 48px #001a184d;position:relative}h2{margin:0;font:26px/1.35 KaiTi,Georgia,serif}.chart{display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0;text-align:center;border-block:1px solid #cdc9b7;padding:14px 0;font-size:14px}.chart div+div{border-left:1px solid #d7d1bb}.chart b{display:block;font:clamp(30px,4vw,48px)/1.25 KaiTi,serif;margin-top:7px}em{color:#ab3b27;font-style:normal}article p{color:#35564e;margin:0}article a{display:inline-block;padding:12px 0 5px;font-weight:600}
+details{border-top:1px solid #41605b}summary{padding:16px 0}footer{border-block:1px solid #41605b;border-bottom:0;flex-wrap:wrap}footer a{padding:9px 0}[hidden]{display:none!important}
+@media(max-width:760px){.hero{display:block;padding:24px 0}article{margin-top:26px}header{padding:12px 0}.brand{font-size:21px;letter-spacing:0}.brand img{width:32px}button,.cta{padding:9px 12px;font-size:15px}.actions>*{flex:auto}h1{margin:10px 0}p{margin-bottom:18px}.chart{margin:14px 0}.note{margin-top:12px}article p{font-size:15px}}
+:lang(en) body,html:lang(en) button,html:lang(en) .cta{font-family:system-ui,"Segoe UI",sans-serif}
+html:lang(en) :is(h1,.brand,.brand span,article h2){font-family:Georgia,"Times New Roman","Noto Serif",serif;letter-spacing:normal}
+</style></head><body data-entry="@@CHANNEL@@"><main>
+<header><div class="brand"><img alt="" src="/icon192.png"><span data-en="Ziping">子平命盘</span></div><button id="language" type="button">English</button></header>
+<section class="hero"><div>
+<div class="cap" data-en="FOUR PILLARS · CLASSICAL SOURCES">四柱排盘　/　古籍解读</div>
+<h1 data-en="Read your Four Pillars chart">从生辰到命盘</h1>
+<p data-en="Enter a date, local time and birthplace to explore your chart. Start with a sample if you don’t know the time.">填写公历生日、出生时间和地点，查看四柱、藏干与大运流年。时辰不确定，可以先看示例。</p>
+<div class="actions"><a class="cta" href="/app/form" data-en="Start Your Chart">开始排盘</a><button id="example" data-en="See an example">先看示例</button></div>
+<p class="note" data-en="No account needed. Explore one chart or compare two.">无需注册，可看单盘或双盘。</p></div>
+<article id="example-card" tabindex="-1"><h2 data-en="Example · Find the Day Master">示例盘 · 找到日主</h2>
+<div class="chart"><div><span data-en="Year">年柱</span><b>壬<br>申</b></div><div><span data-en="Month">月柱</span><b>乙<br>巳</b></div><div><span data-en="Day">日柱</span><b><em>甲</em><br>申</b></div><div><span data-en="Hour">时柱</span><b>甲<br>子</b></div></div>
+<p data-en="The day column reads 甲申. Its top character, 甲 (Jia Wood), is the Day Master. It is the reference point for comparing the other stems.">日柱是甲申，上面的天干「甲」就是日主。读十神时，先找这个字，再与其他天干比较。</p>
+<a href="/app/" data-en="Explore Features →">浏览功能与示例 →</a></article></section>
+<details><summary data-en="What do I need to enter?">排盘前要准备什么？</summary><p data-en="Use the date and time at the place of birth. Check the city and time zone before submitting. Do not guess an unknown time. Use the sample button in the form to try a separate example.">请用出生地当地的公历日期和时间，提交前确认地点及时区。记不清时辰时不要随意猜，可用表单中的“填入示例生辰”体验另一组数据。</p></details>
+<details id="install"><summary data-en="Add to your home screen">怎么添加到手机主屏？</summary><p data-en="On iPhone use Safari → Share → Add to Home Screen. On Android use the browser menu → Install app or Add to Home screen. This web app needs a connection.">iPhone 用 Safari 打开，选择分享、添加到主屏幕。安卓用浏览器菜单里的安装应用或添加到主屏幕。网页应用需联网使用。</p><button hidden id="add" data-en="Install web app">添加到主屏</button></details>
+<details><summary data-en="Privacy">我的资料会保存吗？</summary><p data-en="Calculation uses the server. Closing a tab does not delete saved account history. Review the privacy notice before sharing.">排盘需要服务器计算。关掉页面不等于删除已保存的账号历史。分享前请查看隐私说明，反馈问题时不要附带生辰或完整报告。</p></details>
+<footer><a href="/privacy" data-en="Privacy & Disclaimer">隐私说明</a><span data-en="For cultural study and reflection.">传统文化学习与自我观察参考</span></footer>
 </main><script src="/entry.js"></script></body></html>

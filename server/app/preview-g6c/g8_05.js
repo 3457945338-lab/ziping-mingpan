@@ -697,11 +697,27 @@ function renderRhythm(root) {
 
   const submit = node("button", "btn btn--primary", tr("计算节律", "Calculate Rhythm"));
   submit.type = "submit";
+  const sampleBtn = node("button", "btn btn--secondary", tr("填入示例生辰", "Use Example Details"));
+  sampleBtn.type = "button";
+  sampleBtn.id = "g805-rhythm-sample";
   const actions = node("div", "g805-actions");
-  actions.append(submit);
+  actions.append(submit, sampleBtn);
   const status = statusLine();
   append(form, atLabel, actions, status);
   root.append(form);
+
+  sampleBtn.addEventListener("click", () => {
+    const s = byId("g805-rhythm-city-search");
+    if (s) s.value = "";
+    populateG805CityOptions(byId("g805-rhythm-city"), g805LocationCatalog(), "", G805_SAMPLES.a.c);
+    byId("g805-rhythm-date").value = G805_SAMPLES.a.d;
+    byId("g805-rhythm-time").value = G805_SAMPLES.a.t;
+    byId("g805-rhythm-timezone").value = G805_SAMPLES.a.timezone;
+    setStatus(status, tr(
+      "已填入示例生辰（非本人真实生辰），可直接修改或点击计算节律。",
+      "Example details added (not your birth details). Edit freely or click Calculate Rhythm.",
+    ));
+  });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -937,12 +953,32 @@ function renderPair(root) {
   });
   const submit = node("button", "btn btn--primary", tr("查看同频事实", "Compare Charts"));
   submit.type = "submit";
+  const sampleBtn = node("button", "btn btn--secondary", tr("填入示例生辰", "Use Example Details"));
+  sampleBtn.type = "button";
+  sampleBtn.id = "g805-pair-sample";
   const actions = node("div", "g805-actions");
-  actions.append(submit);
+  actions.append(submit, sampleBtn);
   const status = statusLine();
   status.id = "g805-pair-status";
   append(form, actions, status);
   root.append(form);
+
+  sampleBtn.addEventListener("click", () => {
+    const catalog = g805LocationCatalog();
+    ["a", "b"].forEach((prefix) => {
+      const sample = G805_SAMPLES[prefix];
+      const s = byId(`g805-pair-${prefix}-city-search`);
+      if (s) s.value = "";
+      populateG805CityOptions(byId(`g805-pair-${prefix}-city`), catalog, "", sample.c);
+      byId(`g805-pair-${prefix}-date`).value = sample.d;
+      byId(`g805-pair-${prefix}-time`).value = sample.t;
+      byId(`g805-pair-${prefix}-timezone`).value = sample.timezone;
+    });
+    setStatus(status, tr(
+      "已填入示例生辰（非本人真实生辰），可直接修改或点击查看同频事实。",
+      "Example details added (not real birth details). Edit freely or click Compare Charts.",
+    ));
+  });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();

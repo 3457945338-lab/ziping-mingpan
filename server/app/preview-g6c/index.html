@@ -54,7 +54,7 @@
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#app">跳到主要内容</a>
-    <div class="version-links"><a class="nav__logo" href="/preview/g6c/" data-route="home"><span class="mark mark--initial" aria-hidden="true">子</span>子平命盘</a><a class="legacy-link" href="/preview/g6a/">进入旧版</a></div>
+    <div class="version-links"><a class="nav__logo" href="/preview/g6c/" data-route="home"><span class="mark mark--initial" aria-hidden="true">子</span>子平命盘</a></div>
     <nav class="nav__links" aria-label="主导航">
       <div class="nav__item"><a class="nav__link" href="/preview/g6c/" data-route="home">首页</a></div>
       <div class="nav__item"><a class="nav__link" href="/preview/g6c/single" data-route="single">单盘</a></div>
@@ -88,8 +88,8 @@
         </div>
         <dl class="home-facts" aria-label="报告规模">
           <div><dt>13</dt><dd>个生活维度</dd></div>
-          <div><dt>329</dt><dd>段正文</dd></div>
-          <div><dt>104</dt><dd>条规则证据</dd></div>
+          <div><dt>329</dt><dd>段正文（中文）</dd></div>
+          <div><dt>104</dt><dd>条规则依据（中文）</dd></div>
         </dl>
         <p class="home-proof">单盘与双盘均免费 · 仅供文化参考</p>
       </div>
@@ -150,7 +150,7 @@
 
   <section class="g6c-view g6c-home-modes" data-view="home" hidden>
     <div class="wrap home-modes">
-      <article><div class="mode-visual mode-visual--single" aria-hidden="true"><span>命格</span><i></i><b>13 维</b></div><b>单盘</b><p>完整 13 维、325+ 段正文、104 条证据和五类命盘事实图。</p></article>
+      <article><div class="mode-visual mode-visual--single" aria-hidden="true"><span>命格</span><i></i><b>13 维</b></div><b>单盘</b><p>完整 13 维、325+ 段正文（中文）、104 条证据和五类命盘事实图。</p></article>
       <article><div class="mode-visual mode-visual--pair" aria-hidden="true"><span>A</span><i></i><span>B</span></div><b>双盘</b><p>保留双方各自机制，同时解释共同互动、摩擦、行动和安全边界。</p></article>
       <article><div class="mode-visual mode-visual--evidence" aria-hidden="true"><span>判断</span><i></i><span>证据</span><i></i><span>来源</span></div><b>证据</b><p>事实回到字段，规则回到原文和定位，建议与边界明确标记。</p></article>
     </div>
@@ -161,7 +161,7 @@
       <div class="form-intro">
         <span class="app-kicker">出生信息</span>
         <h1 class="app-title">填写出生信息</h1>
-        <p class="app-lead">请填写出生日期、出生时间和出生地点，生成自己的报告。</p>
+        <p class="app-lead">请填写出生日期、出生时间和出生地点，生成自己的报告；首次体验也可点击下方按钮填入示例生辰。</p>
         <div class="privacy-note"><strong>当次会话有效 · 文化参考声明</strong><span>输入只保存在当前浏览器会话，用于页面间流转；关闭会话后可清除。报告仅供文化研究与自我反思参考，详见 <a class="g6c-footer__link" href="/preview/g6c/privacy">隐私与免责声明</a>。</span></div>
       </div>
       <div class="form-side">
@@ -212,7 +212,7 @@
             </div>
           </details>
           <p class="form-note">出生日期、出生时间与出生地点均为必填，确保年、月、日、时四柱齐全方可排盘。</p>
-          <div class="form-actions"><button class="btn btn--primary btn--wide" type="submit">生成免费报告</button></div>
+          <div class="form-actions form-actions--pair"><button class="btn btn--primary btn--wide" type="submit">生成免费报告</button><button class="btn btn--secondary" type="button" id="fill-sample-birth">填入示例生辰</button></div>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -253,6 +253,7 @@
   <aside class="g7ai-drawer" id="g7ai-panel" role="dialog" aria-modal="false" aria-labelledby="g7ai-title" hidden>
     <header class="g7ai-head">
       <div><span class="app-kicker">当前报告内</span><h2 id="g7ai-title">连续追问</h2></div>
+      <button type="button" id="answer-start" hidden></button>
       <button class="g7ai-icon" id="g7ai-close" type="button" aria-label="关闭连续追问">关闭</button>
     </header>
     <div class="g8ai-channel-switch" role="group" aria-label="回答通道">
@@ -524,12 +525,22 @@
   }).observe(homeLabel, {childList:true});
 
   // Observe rendered outcomes, including failed exports. Never echo a private link.
+  let samplePending = false;
+  document.addEventListener("click", event => {
+    if (event.target.closest("[data-evidence-sample]")) {
+      samplePending = true;
+      notify("正在加载样例命盘…");
+    }
+  }, true);
   const updates = new MutationObserver(records => {
     for (const {target: node} of records) {
       if (!node.isConnected || node.closest("[hidden]")) continue;
       if (node.matches(".export-panel__status") && node.textContent) {
         const failed = node.dataset.state === "error";
         notify(failed ? "操作未完成，请查看面板提示" : node.textContent, failed);
+      } else if (samplePending && node.matches("#evidence-main") && !node.querySelector("#evidence-empty")) {
+        samplePending = false;
+        notify("样例命盘已加载，可查看解读依据");
       }
     }
   });
