@@ -78,6 +78,7 @@ This project is for learning about traditional culture. It is not medical, legal
 
 ## Status
 
+- `v0.1.4`: unified warm paper, ink and vermilion editorial styling across the landing page (asymmetric hero and three-column guide), main app (defaulting to paper theme with ink toggle), chart fact map, and privacy page, with refined English typography and 390/320 narrow-screen alignment.
 - `v0.1.3`: finished-product polish — single-step landing CTA to `/app/form`, canonical `/app/` routes (keeping `/preview/g6c/*` bookmarks working), full bilingual `/privacy` with international crisis resources, English document titles, Luck Cycle and Q&A drawer layout fixes, `/favicon.ico`, 1200×630 Open Graph cover, bilingual offline page, versioned static asset caching, optional manual "Use Example Details" button (never auto-prefilled), and retirement of public `/legacy` and personal email links.
 - `v0.1.2`: added site-wide English/Chinese auto-detection and `EN / 中文` toggle, expanded the birthplace catalog to **605** locations across **220** timezones, and enforced mandatory birth date, time and place across all entrypoints (including `/legacy` and tool pages).
 - `v0.1.1`: birth date, time and place are required for a chart; prefilled sample values and automatic sample-report loading are removed; the fixed home example is only a teaching sample.

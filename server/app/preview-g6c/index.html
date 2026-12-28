@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="ink" data-type="software" data-radius="soft" data-buttons="solid">
+<html lang="zh-CN" data-theme="paper" data-type="software" data-radius="soft" data-buttons="solid">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/icon192.png">
 <title>子平命盘 · 十三维综合报告</title>
 <meta name="description" content="真实排盘、十三维综合报告、逐段证据与命盘事实图。">
 <link rel="stylesheet" href="/preview/g6a/assets/system.css">
@@ -21,7 +21,8 @@
   const root = document.documentElement;
   const key = "ziping-theme";
   try {
-    if (localStorage.getItem(key) === "paper") root.dataset.theme = "paper";
+    const savedTheme = localStorage.getItem(key);
+    if (savedTheme === "ink" || savedTheme === "paper") root.dataset.theme = savedTheme;
   } catch { /* Storage is optional in private browsing. */ }
   document.addEventListener("DOMContentLoaded", () => {
     const button = document.querySelector("#theme");

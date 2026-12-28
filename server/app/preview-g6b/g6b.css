@@ -759,3 +759,17 @@
     flex-direction: column;
   }
 }
+
+:root {
+  --p-bg: #f6f2ea;
+  --p-surface: #fbf9f4;
+  --p-ink: #1b2420;
+  --p-muted: #58635d;
+  --p-accent: #a63426;
+  --line: rgba(27, 36, 32, 0.13);
+  --font-display: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+}
+.chart-card, .chart-person, .relation-node, .mobile-dimension-nav button {
+  background: var(--p-surface);
+  border-radius: 2px;
+}

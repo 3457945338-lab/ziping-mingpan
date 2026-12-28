@@ -79,16 +79,17 @@ _PRIVACY_HTML = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/icon192.png">
 <title>隐私与免责声明 · 子平命盘</title>
 <style>
 :root {
-  --bg: #f6efe9;
-  --surface: #fffaf7;
-  --ink: #251b17;
-  --muted: #655850;
-  --accent: #9e2f20;
-  --line: #ddd1c8;
+  --bg: #f6f2ea;
+  --surface: #fbf9f4;
+  --ink: #1b2420;
+  --muted: #58635d;
+  --accent: #a63426;
+  --line: rgba(27, 36, 32, 0.14);
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
 }
 * { box-sizing: border-box; }
 body {
@@ -134,9 +135,15 @@ body {
   text-decoration: none;
 }
 .privacy-btn--primary {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #fff;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+.privacy-hero h1, .privacy-card h2, .privacy-brand {
+  font-family: var(--serif);
+}
+.privacy-btn, .privacy-card {
+  border-radius: 2px;
 }
 .privacy-hero {
   margin-top: 24px;
@@ -1107,7 +1114,9 @@ class H(BaseHTTPRequestHandler):
                 )
             )
             return
-        if _p in ("/robots.txt", "/robots.txt/"):
+        if _p == "/icon192.png":
+            self._send(200, (HTML.parent / "entry/icon192.png").read_bytes(), "image/png")
+        elif _p in ("/robots.txt", "/robots.txt/"):
             if PUBLIC_INDEXING:
                 body = (
                     "User-agent: *\n"

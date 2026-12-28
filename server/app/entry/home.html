@@ -1,8 +1,13 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="zh-CN" data-theme="paper" data-type="software" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>子平命盘 · 四柱排盘与解读</title>
-<meta name="theme-color" content="#102a29"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon192.png"><link rel="icon" href="/icon192.png">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon192.png">
+<link rel="icon" href="/icon192.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="子平命盘 · Ziping Four Pillars">
 <meta property="og:description" content="从生辰到命盘，逐条回查古籍。Explore your Four Pillars and trace readings to classical sources.">
@@ -13,27 +18,555 @@
 <meta name="twitter:description" content="Explore 13 dimensions of your chart with classical sources.">
 <meta name="twitter:image" content="@@COVER@@">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#102a29;color:#fbf3df;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{width:min(1120px,90%);margin:auto}header,footer,.brand,.actions{display:flex;align-items:center;gap:14px}header,footer{justify-content:space-between;padding:22px 0;border-bottom:1px solid #41605b}.brand{font:26px KaiTi,serif;letter-spacing:.06em;gap:10px}.brand img{width:42px}a{color:inherit;text-underline-offset:5px}button,.cta,summary{cursor:pointer;font:inherit}button,.cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 18px;border:1px solid #74968a;border-radius:9px;background:transparent;text-decoration:none;color:inherit}.cta{background:#f3ce90;color:#153330;border-color:#f3ce90;font-weight:650}button:hover,a:hover{filter:brightness(1.12)}:focus-visible{outline:3px solid #f59950;outline-offset:3px}
-.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:clamp(32px,7vw,95px) 0}h1{font:clamp(36px,4.3vw,62px)/1.18 KaiTi,Georgia,serif;margin:16px 0}p{color:#c7dbd1;margin:12px 0 24px}.cap{color:#edc889;letter-spacing:.12em;font-size:13px}.actions{flex-wrap:wrap;gap:10px}.note,footer{font-size:14px;color:#b6d0c6}.note{margin:16px 0 0}
-article{background:#f6f0e0;color:#143d35;border-radius:16px;padding:clamp(15px,3vw,34px);box-shadow:0 16px 48px #001a184d;position:relative}h2{margin:0;font:26px/1.35 KaiTi,Georgia,serif}.chart{display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0;text-align:center;border-block:1px solid #cdc9b7;padding:14px 0;font-size:14px}.chart div+div{border-left:1px solid #d7d1bb}.chart b{display:block;font:clamp(30px,4vw,48px)/1.25 KaiTi,serif;margin-top:7px}em{color:#ab3b27;font-style:normal}article p{color:#35564e;margin:0}article a{display:inline-block;padding:12px 0 5px;font-weight:600}
-details{border-top:1px solid #41605b}summary{padding:16px 0}footer{border-block:1px solid #41605b;border-bottom:0;flex-wrap:wrap}footer a{padding:9px 0}[hidden]{display:none!important}
-@media(max-width:760px){.hero{display:block;padding:24px 0}article{margin-top:26px}header{padding:12px 0}.brand{font-size:21px;letter-spacing:0}.brand img{width:32px}button,.cta{padding:9px 12px;font-size:15px}.actions>*{flex:auto}h1{margin:10px 0}p{margin-bottom:18px}.chart{margin:14px 0}.note{margin-top:12px}article p{font-size:15px}}
-:lang(en) body,html:lang(en) button,html:lang(en) .cta{font-family:system-ui,"Segoe UI",sans-serif}
-html:lang(en) :is(h1,.brand,.brand span,article h2){font-family:Georgia,"Times New Roman","Noto Serif",serif;letter-spacing:normal}
-</style></head><body data-entry="@@CHANNEL@@"><main>
-<header><div class="brand"><img alt="" src="/icon192.png"><span data-en="Ziping">子平命盘</span></div><button id="language" type="button">English</button></header>
-<section class="hero"><div>
-<div class="cap" data-en="FOUR PILLARS · CLASSICAL SOURCES">四柱排盘　/　古籍解读</div>
-<h1 data-en="Read your Four Pillars chart">从生辰到命盘</h1>
-<p data-en="Enter a date, local time and birthplace to explore your chart. Start with a sample if you don’t know the time.">填写公历生日、出生时间和地点，查看四柱、藏干与大运流年。时辰不确定，可以先看示例。</p>
-<div class="actions"><a class="cta" href="/app/form" data-en="Start Your Chart">开始排盘</a><button id="example" data-en="See an example">先看示例</button></div>
-<p class="note" data-en="No account needed. Explore one chart or compare two.">无需注册，可看单盘或双盘。</p></div>
-<article id="example-card" tabindex="-1"><h2 data-en="Example · Find the Day Master">示例盘 · 找到日主</h2>
-<div class="chart"><div><span data-en="Year">年柱</span><b>壬<br>申</b></div><div><span data-en="Month">月柱</span><b>乙<br>巳</b></div><div><span data-en="Day">日柱</span><b><em>甲</em><br>申</b></div><div><span data-en="Hour">时柱</span><b>甲<br>子</b></div></div>
-<p data-en="The day column reads 甲申. Its top character, 甲 (Jia Wood), is the Day Master. It is the reference point for comparing the other stems.">日柱是甲申，上面的天干「甲」就是日主。读十神时，先找这个字，再与其他天干比较。</p>
-<a href="/app/" data-en="Explore Features →">浏览功能与示例 →</a></article></section>
-<details><summary data-en="What do I need to enter?">排盘前要准备什么？</summary><p data-en="Use the date and time at the place of birth. Check the city and time zone before submitting. Do not guess an unknown time. Use the sample button in the form to try a separate example.">请用出生地当地的公历日期和时间，提交前确认地点及时区。记不清时辰时不要随意猜，可用表单中的“填入示例生辰”体验另一组数据。</p></details>
-<details id="install"><summary data-en="Add to your home screen">怎么添加到手机主屏？</summary><p data-en="On iPhone use Safari → Share → Add to Home Screen. On Android use the browser menu → Install app or Add to Home screen. This web app needs a connection.">iPhone 用 Safari 打开，选择分享、添加到主屏幕。安卓用浏览器菜单里的安装应用或添加到主屏幕。网页应用需联网使用。</p><button hidden id="add" data-en="Install web app">添加到主屏</button></details>
-<details><summary data-en="Privacy">我的资料会保存吗？</summary><p data-en="Calculation uses the server. Closing a tab does not delete saved account history. Review the privacy notice before sharing.">排盘需要服务器计算。关掉页面不等于删除已保存的账号历史。分享前请查看隐私说明，反馈问题时不要附带生辰或完整报告。</p></details>
-<footer><a href="/privacy" data-en="Privacy & Disclaimer">隐私说明</a><span data-en="For cultural study and reflection.">传统文化学习与自我观察参考</span></footer>
-</main><script src="/entry.js"></script></body></html>
+:root{
+  --paper:#f6f2ea;
+  --paper-alt:#efe9dd;
+  --paper-card:#fbf9f4;
+  --ink:#1b2420;
+  --ink-soft:#4b5650;
+  --ink-muted:#737d77;
+  --line:rgba(27,36,32,.13);
+  --line-strong:rgba(27,36,32,.26);
+  --vermilion:#a63426;
+  --vermilion-dark:#843d30;
+  --vermilion-soft:rgba(166,52,38,.07);
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","SimSun",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%;overflow-x:clip}
+body{
+  margin:0;
+  min-height:100dvh;
+  background:
+    radial-gradient(960px 540px at 85% 0%,rgba(232,223,205,.55),transparent 65%),
+    var(--paper);
+  color:var(--ink);
+  font:16px/1.72 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--vermilion);outline-offset:3px}
+[hidden]{display:none!important}
+
+.wrap{
+  width:min(1160px,100%);
+  margin:0 auto;
+  padding:0 clamp(18px,4.5vw,48px);
+}
+
+/* 顶栏：极简出版物报头 */
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+}
+.brand img{
+  width:32px;
+  height:32px;
+  border-radius:4px;
+  display:block;
+  flex:none;
+}
+.brand-name{
+  font:600 21px/1.1 var(--serif);
+  letter-spacing:.12em;
+  white-space:nowrap;
+}
+.brand-sep{
+  width:1px;
+  height:14px;
+  background:var(--line-strong);
+  flex:none;
+}
+.brand-sub{
+  font-size:12px;
+  letter-spacing:.16em;
+  color:var(--ink-muted);
+  white-space:nowrap;
+}
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  flex:none;
+}
+#language{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  min-width:74px;
+  padding:6px 14px;
+  font-size:13px;
+  letter-spacing:.04em;
+  color:var(--ink);
+  border:1px solid var(--line-strong);
+  border-radius:2px;
+  background:rgba(251,249,244,.65);
+  transition:background .2s,border-color .2s;
+}
+#language:hover{background:var(--paper-card);border-color:var(--ink)}
+
+/* 主视区：不对称书版双栏 */
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(28px,3.2vw,48px);
+  padding:clamp(36px,6vh,68px) 0;
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:12px;
+  letter-spacing:.18em;
+  color:var(--ink-soft);
+  text-transform:uppercase;
+}
+.kicker::before{
+  content:"";
+  width:18px;
+  height:1px;
+  background:var(--vermilion-dark);
+  flex:none;
+}
+h1{
+  margin:16px 0 0;
+  font:600 clamp(38px,5.1vw,70px)/1.22 var(--serif);
+  letter-spacing:.05em;
+  color:var(--ink);
+}
+.lead{
+  margin:18px 0 0;
+  max-width:29em;
+  text-wrap:balance;
+  font-size:16px;
+  line-height:1.85;
+  color:var(--ink-soft);
+}
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:stretch;
+  gap:26px;
+  margin-top:28px;
+}
+.cta,.btn-ghost{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:48px;
+  white-space:nowrap;
+  padding:11px 24px;
+  border-radius:2px;
+  font-size:15px;
+  letter-spacing:.05em;
+  transition:background .2s,border-color .2s,color .2s,transform .2s;
+}
+.cta{
+  min-width:180px;
+  background:var(--ink);
+  color:var(--paper);
+  border:1px solid var(--ink);
+  font-weight:500;
+}
+.cta:hover{background:#283630;border-color:#283630}
+.cta svg{transition:transform .2s}
+.cta:hover svg{transform:translateX(3px)}
+.btn-ghost{
+  padding-inline:0;
+  color:var(--ink-soft);
+  position:relative;
+}
+.btn-ghost::before{
+  content:"";
+  position:absolute;
+  inset:calc(50% + .88em) 0 auto;
+  height:1px;
+  background:currentColor;
+}
+.btn-ghost::after{content:"→";font:16px/1 var(--sans)}
+.btn-ghost:hover{color:var(--ink)}
+@media(max-width:900px){
+  .btn-ghost::after{content:"↓"}
+}
+.meta-note{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:14px 0 0;
+  font-size:13px;
+  color:var(--ink-muted);
+}
+.meta-note::before{
+  content:"";
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--line-strong);
+  flex:none;
+}
+
+/* 右侧示例命盘：宋版乌丝栏纸面拓片 */
+.specimen{
+  position:relative;
+  background:var(--paper-card);
+  border:1px solid var(--line-strong);
+  padding:clamp(22px,2.3vw,32px);
+  border-radius:2px;
+  transition:border-color .25s,box-shadow .25s;
+}
+.specimen:focus{outline:none}
+.specimen.is-focused{
+  border-color:var(--vermilion);
+  box-shadow:0 0 0 4px var(--vermilion-soft);
+}
+.specimen h2{
+  margin:0;
+  font:600 clamp(17px,1.6vw,20px)/1.35 var(--serif);
+  letter-spacing:.05em;
+  color:var(--ink);
+}
+
+/* 四柱界格 */
+.chart{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  margin:18px 0 16px;
+  border-bottom:1px solid var(--line);
+}
+.pillar{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:12px 4px 16px;
+  position:relative;
+}
+.pillar+.pillar{border-left:1px solid var(--line)}
+
+.pillar-label{
+  font-size:12px;
+  letter-spacing:.12em;
+  color:var(--ink-muted);
+  margin-bottom:6px;
+  white-space:nowrap;
+}
+.pillar-day .pillar-label{color:var(--ink);font-weight:600}
+.stem,.branch{
+  font:600 clamp(26px,3vw,36px)/1.12 var(--serif);
+  color:var(--ink);
+  display:grid;
+  place-items:center;
+}
+.stem{width:clamp(40px,4.5vw,52px);aspect-ratio:1}
+.stem-day{
+  color:var(--vermilion);
+  border:1.5px solid var(--vermilion);
+  border-radius:50%;
+  background:var(--paper-card);
+  font-style:normal;
+}
+.branch{margin-top:8px}
+.specimen-foot{
+  display:flex;
+  align-items:flex-end;
+  gap:clamp(32px,3vw,44px);
+}
+.specimen-desc{
+  margin:0;
+  font-size:14px;
+  line-height:1.75;
+  color:var(--ink-soft);
+}
+.specimen-link{
+  white-space:nowrap;
+  flex:none;
+  margin-left:auto;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:14px;
+  font-weight:500;
+  color:var(--ink);
+  padding:0;
+  border-bottom:1px solid var(--line-strong);
+  transition:color .2s,border-color .2s;
+}
+.specimen-link:hover{color:var(--vermilion);border-bottom-color:var(--vermilion)}
+
+/* 凡例区：替代三条折叠横线的三栏出版物说明 */
+.guide{
+  padding:30px 0 36px;
+  border-top:1px solid var(--line);
+}
+.guide-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:20px;
+}
+.guide-kicker{
+  font-size:12px;
+  letter-spacing:.18em;
+  color:var(--ink-muted);
+  text-transform:uppercase;
+}
+.guide-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(22px,3.5vw,44px);
+}
+.guide-item{
+  min-width:0;
+}
+.guide-num{
+  display:block;
+  margin-bottom:8px;
+  font:18px/1.25 Georgia,serif;
+  letter-spacing:.06em;
+  color:var(--vermilion-dark);
+}
+.guide-item h3{
+  margin:0 0 9px;
+  font:600 17px/1.4 var(--serif);
+  letter-spacing:.03em;
+  color:var(--ink);
+}
+.guide-item p{
+  margin:0;
+  font-size:15px;
+  line-height:1.75;
+  color:#39443e;
+  text-wrap:balance;
+}
+/* 手机主屏安装：克制的内嵌披露 */
+#install summary{
+  list-style:none;
+  cursor:pointer;
+}
+#install summary::-webkit-details-marker{display:none}
+#install summary h3{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#install summary h3::after{
+  content:"+";
+  color:var(--ink-soft);
+  font:normal 18px/1 var(--sans);
+}
+#install[open] summary h3::after{content:"−"}
+#install[open]+p{display:none}
+#add{
+  margin-top:14px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:8px 16px;
+  font-size:14px;
+  border:1px solid var(--ink);
+  border-radius:2px;
+  background:var(--paper-card);
+  color:var(--ink);
+  transition:background .2s,color .2s;
+}
+#add:hover{background:var(--ink);color:var(--paper)}
+
+/* 页脚版权栏 */
+footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px 24px;
+  padding:16px 0 24px;
+  border-top:1px solid var(--line);
+  font-size:13px;
+  color:var(--ink-muted);
+}
+.foot-links{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:18px;
+}
+footer a{
+  padding:6px 0;
+  color:var(--ink-soft);
+  border-bottom:1px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+footer a:hover{color:var(--ink);border-bottom-color:var(--line-strong)}
+
+/* 英文排版独立字体栈与字距 */
+html:lang(en) body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+html:lang(en) :is(h1,.brand-name,.specimen h2,.guide-item h3){
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  letter-spacing:-.01em;
+}
+html:lang(en) h1{font-size:clamp(38px,4.6vw,64px)}
+html:lang(en) .brand-name{letter-spacing:.03em}
+html:lang(en) .pillar-label{letter-spacing:.04em;font-size:11px}
+
+/* 响应式：平板与手机（390px / 320px 零溢出） */
+@media(min-width:901px) and (max-width:1050px){
+  html:lang(en) .actions>*{padding-inline:12px;letter-spacing:0;gap:6px}
+}
+@media(max-width:900px){
+  .wrap{max-width:660px}
+  .hero{
+    grid-template-columns:1fr;
+    gap:26px;
+    padding:28px 0 32px;
+  }
+  .guide-grid{
+    grid-template-columns:1fr;
+    gap:24px;
+  }
+}
+@media(max-width:560px){
+  .brand-sep,.brand-sub{display:none}
+  header{padding:13px 0}
+  .guide{padding:24px 0}
+  .guide-grid{gap:20px}
+  .guide-head{margin-bottom:14px}
+  html:lang(en) .kicker{font-size:10px;letter-spacing:.09em}
+  html:lang(en) .actions{gap:14px}
+  html:lang(en) .actions>*{padding-inline:4px;font-size:clamp(13px,3.7vw,15px);letter-spacing:0;gap:5px}
+  html:lang(en) .cta{width:51%}
+  html:lang(en) .cta svg{display:none}
+  html:lang(en) .specimen h2{font-size:16px}
+  .specimen-link{white-space:nowrap;font-size:13px}
+  .brand-name{font-size:19px;letter-spacing:.08em}
+  .brand img{width:28px;height:28px}
+  h1{margin-top:14px}
+  .lead{margin-top:16px;font-size:15px}
+  .actions{margin-top:22px;gap:22px}
+  .cta{min-width:0;width:55%;padding-inline:10px}
+  .specimen{padding:18px 16px}
+  .specimen-foot{display:grid;gap:14px}
+  .chart{margin:16px 0 14px}
+  .pillar{padding:14px 2px 12px}
+  .branch{margin-top:5px}
+}
+</style>
+</head>
+<body data-entry="@@CHANNEL@@">
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img alt="" src="/icon192.png">
+      <span class="brand-name" data-en="Ziping">子平命盘</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-sub" data-en="Four Pillars">四柱 · 古籍</span>
+    </div>
+    <div class="nav-right">
+      <button id="language" type="button">English</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="kicker" data-en="Four Pillars · Classical Sources">四柱排盘 · 逐条回查古籍</div>
+        <h1 data-en="Read your Four Pillars chart">从生辰到命盘</h1>
+        <p class="lead" data-en="Enter your birth date, local time, and birthplace to view your Four Pillars, hidden stems, and luck cycles. Unsure of the exact hour? Start with the example chart.">输入生辰与出生地，查看四柱、藏干与大运流年。如果不确定出生时辰，可以先看示例了解排盘。</p>
+        <div class="actions">
+          <a class="cta" href="/app/form">
+            <span data-en="Start Your Chart">开始排盘</span>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9.5 4.2 13.3 8l-3.8 3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <button id="example" class="btn-ghost" type="button" data-en="See an example">先看示例</button>
+        </div>
+        <p class="meta-note" data-en="No account needed. Explore one chart or compare two.">无需注册，支持单盘与双盘对照。</p>
+      </div>
+
+      <article id="example-card" class="specimen" tabindex="-1">
+        <h2 data-en="Example · Find the Day Master">示例盘 · 找到日主</h2>
+        <div class="chart" role="group" aria-label="示例四柱：年柱壬申、月柱乙巳、日柱甲申、时柱甲子">
+          <div class="pillar">
+            <span class="pillar-label" data-en="Year">年柱</span>
+            <span class="stem">壬</span>
+            <span class="branch">申</span>
+          </div>
+          <div class="pillar">
+            <span class="pillar-label" data-en="Month">月柱</span>
+            <span class="stem">乙</span>
+            <span class="branch">巳</span>
+          </div>
+          <div class="pillar pillar-day">
+            <span class="pillar-label" data-en="Day">日柱</span>
+            <em class="stem stem-day">甲</em>
+            <span class="branch">申</span>
+          </div>
+          <div class="pillar">
+            <span class="pillar-label" data-en="Hour">时柱</span>
+            <span class="stem">甲</span>
+            <span class="branch">子</span>
+          </div>
+        </div>
+
+        <div class="specimen-foot">
+          <p class="specimen-desc" data-en="The circled 甲 is your Day Master in this example. Compare the other stems with it to read the Ten Gods.">圈中的「甲」是日主。把其他天干与日主比较，就能看出它们各自对应的十神。</p>
+          <a class="specimen-link" href="/app/" data-en="All features →">全部功能 →</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="guide" class="guide" aria-label="使用须知">
+      <div class="guide-head">
+        <span class="guide-kicker" data-en="Before You Begin">排盘须知</span>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-item">
+          <span class="guide-num">01</span>
+          <h3 data-en="What do I need to enter?">排盘前要准备什么？</h3>
+          <p data-en="Use the local birth date and time. Check the city and time zone. If unsure of the hour, try the example.">准备好出生地当地的公历日期和时间，确认城市与时区。时辰记不清时，可先试用示例生辰。</p>
+        </div>
+
+        <div class="guide-item">
+          <span class="guide-num">02</span>
+          <h3 data-en="Privacy & data handling">我的资料会保存吗？</h3>
+          <p data-en="The server calculates your chart. Closing a tab does not erase saved history. Avoid sharing birth details or a full report.">排盘由服务器计算。关闭页面不会删除已保存的历史。反馈时请勿附上生辰或完整报告。</p>
+        </div>
+
+        <div class="guide-item">
+          <span class="guide-num">03</span>
+          <details id="install">
+            <summary><h3 data-en="Add to your home screen">怎么添加到手机主屏？</h3></summary>
+            <p data-en="On iPhone, open Safari and choose Share, then Add to Home Screen. On Android, choose Install app or Add to Home screen from the browser menu. A connection is required.">iPhone 用 Safari 打开，点“分享”再选“添加到主屏幕”。安卓在浏览器菜单选择“安装应用”或“添加到主屏幕”。使用时需联网。</p>
+            <button hidden id="add" type="button" data-en="Install web app">添加到主屏</button>
+          </details>
+          <p data-en="Add a shortcut from your phone’s browser to open your chart in one tap. An internet connection is required.">在手机浏览器中将本站添加到主屏，下次就能从图标直接进入。使用时需联网。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-links">
+      <a href="/privacy" data-en="Privacy & Disclaimer">隐私说明</a>
+      <a href="/app/" data-en="Features & Samples">功能与示例</a>
+    </div>
+    <span data-en="For cultural study and reflection.">传统文化学习与自我观察参考</span>
+  </footer>
+</div>
+<script src="/entry.js"></script>
+</body>
+</html>

@@ -6,8 +6,8 @@
   "start_url": "/go/app",
   "scope": "/",
   "display": "standalone",
-  "theme_color": "#102c2b",
-  "background_color": "#0c2424",
+  "theme_color": "#f6f2ea",
+  "background_color": "#f6f2ea",
   "icons": [
     {
       "src": "/icon192.png",
